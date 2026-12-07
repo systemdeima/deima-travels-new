@@ -1389,5 +1389,12 @@ body[data-mode=island] .tripApp .taFeat li{background:#ECFBF7}
 .top .btn.myTrip svg{width:16px;height:16px}
 @media(max-width:900px){.tripApp .taIn{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.tripApp .taFeat{gap:8px}.tripApp .taFeat li{padding:10px;grid-template-columns:30px minmax(0,1fr)}.tripApp .taFeat svg{width:30px;height:30px;padding:6px}.tripApp .hActs{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.top .btn.myTrip{display:none}}
-@media(max-width:1500px){.top .btn.myTrip{padding:0 12px!important;gap:0}.top .btn.myTrip span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media(max-width:1920px){.top .btn.myTrip{padding:0 12px!important;gap:0}.top .btn.myTrip span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 .top .btn.myTrip{position:relative}
+.top .nav{gap:clamp(14px,1.6vw,26px)!important}.top .nav a{white-space:nowrap;flex:none;padding-left:0!important;padding-right:0!important}
+@media(max-width:1700px){.top .clock{display:none!important}}
+@media(max-width:1180px){.top .nav{gap:12px!important}.top .nav a{font-size:13.5px!important}}
+.top .nav a[data-to=plan]{display:none!important}
+.top .lang{width:136px}
+@media(max-width:2100px){.top .clock{display:none!important}}
+.top .nav{overflow:visible;min-width:max-content}
