@@ -108,7 +108,7 @@ function show(m,opts={}){
  gate.hidden=m!=='gate';top.hidden=m==='gate';shared.hidden=m==='gate';
  $('#world').hidden=m!=='world';$('#island').hidden=m!=='island';
  $$('.dirSw [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
- if(m!=='gate'){J.mode=m;save();setPackHead();playHero(m);if($('#posts'))drawPosts();tab('packs');xmas()}else{gate.classList.remove('going');$$('.door').forEach(d=>d.classList.remove('pick'));stopHeroes()}
+ if(m!=='gate'){J.mode=m;save();setPackHead();const pg=$('#packGrid');if(pg){pg.scrollLeft=0;pg._railUpd&&setTimeout(pg._railUpd,60)}playHero(m);if($('#posts'))drawPosts();tab('packs');xmas()}else{gate.classList.remove('going');$$('.door').forEach(d=>d.classList.remove('pick'));stopHeroes()}
  renderPass();syncNav();barH();
  const h=m==='gate'?'':m;if(location.hash.replace('#','')!==h&&!opts.keepHash)history.pushState(null,'',h?'#'+h:location.pathname+location.search);
  if(!opts.noScroll)window.scrollTo({top:0,behavior:'auto'});
@@ -598,6 +598,17 @@ $$('#signature [data-pk]').forEach(b=>b.onclick=()=>window.DeimaPackages&&window
 /* keep every jump landing exactly under the sticky bar, whatever its height (Christmas bar, phone, app) */
 function barH(){const t=$('#topbar');document.documentElement.style.setProperty('--barH',((t&&!t.hidden?t.offsetHeight:0)+8)+'px')}
 if(window.ResizeObserver)new ResizeObserver(barH).observe($('#topbar'));addEventListener('resize',barH);
+
+/* =================================================================== RAILS: one row, arrows on wide screens */
+function railify(el,head){if(!el||el.classList.contains('rail'))return;el.classList.add('rail');
+ if(!head)return;const nav=document.createElement('div');nav.className='railNav';
+ nav.innerHTML=`<small>Swipe or use the arrows</small><button type="button" class="prev" aria-label="Previous">${ic('arrow')}</button><button type="button" class="next" aria-label="Next">${ic('arrow')}</button>`;
+ head.appendChild(nav);const [pv,nx]=nav.querySelectorAll('button');
+ const step=()=>Math.max(300,el.clientWidth*.8);
+ pv.onclick=()=>el.scrollBy({left:-step(),behavior:RM?'auto':'smooth'});nx.onclick=()=>el.scrollBy({left:step(),behavior:RM?'auto':'smooth'});
+ const upd=()=>{pv.disabled=el.scrollLeft<8;nx.disabled=el.scrollLeft+el.clientWidth>=el.scrollWidth-8;nav.hidden=el.scrollWidth<=el.clientWidth+8};
+ el.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,300);el._railUpd=upd}
+railify($('#packGrid'),$('#packages .lead')?(()=>{const h=document.createElement('div');h.className='railHead';$('#packages .lead').after(h);return h})():null);
 
 /* =================================================================== INIT */
 renderMissions();renderServices();renderBeyond();renderTimeline();buildMap();initFinders();initPlan();

@@ -1048,3 +1048,128 @@ body[data-mode=world] .tripsB .pkGo{color:#7DD3FC!important}
 .tb .soon{color:#334155!important;background:#E2E8F0!important}
 @media(max-width:640px){.xm-hero .kick,.xm-hero h2{padding-right:132px}}
 @media(max-width:760px){.welcomeBack{left:12px;right:12px;transform:none;white-space:normal;font-size:13px;padding:6px 6px 6px 14px}.welcomeBack span{flex:1}}
+
+/* =================================================================== v5: SCROLL LESS, SHOW EVERYTHING
+   Pattern: long stacks become swipe rails (one row, next card peeking), dense lists become compact grids,
+   decorative-only blocks step aside on phones. Nothing is removed; it is laid out sideways instead of downwards. */
+/* phone/tablet fixes for the wide Sri Lanka hero (it was squeezing the text into a thin column) */
+@media(max-width:980px){.iHero .hIn{grid-template-columns:minmax(0,1fr)!important;max-width:none}.iHero .hR.frames{display:none}}
+/* tighter rhythm */
+.band{padding:clamp(44px,5vw,80px) max(5vw,20px)}
+.wHero,.pHero{min-height:min(calc(100svh - 64px),820px)}
+.mHead h2,.tripsHead h2,.isleHead h2,.appGrid h2,.whyGrid h2,.cIn h2{font-size:clamp(28px,3.2vw,46px)}
+/* --- rails --- */
+.rail{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:2px;gap:16px;padding:6px 2px 14px;scrollbar-width:none;grid-template-columns:none!important}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start;flex:0 0 auto}
+.railBox{position:relative}
+.railNav{display:flex;gap:8px;align-items:center}
+.railNav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
+.tripsB .railNav button{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+body[data-mode=island] .tripsB .railNav button{background:#fff;border-color:var(--line);color:var(--ink)}
+.railNav button:disabled{opacity:.35;cursor:default}
+.railNav svg{width:18px;height:18px}.railNav .prev svg{transform:rotate(180deg)}
+.railNav small{font:600 12px var(--bf);opacity:.75;margin-right:4px;white-space:nowrap}
+/* packages: one row on every screen */
+#packGrid.rail{margin-top:6px}
+#packGrid.rail>.pk{width:min(360px,84vw)}
+#packGrid.rail>.pk.feat{width:min(820px,88vw);grid-column:auto}
+.tripsHead{align-items:center}
+/* group companies + contact: compact */
+.ents{grid-template-columns:repeat(4,minmax(0,1fr))}
+.group{margin-top:22px}.aboutRow{padding-top:18px}
+/* app band: quick picks in one row on wide screens */
+@media(min-width:981px){.appB .quick{grid-template-columns:repeat(4,minmax(0,1fr))!important}.phoneWrap{min-height:380px}}
+/* footer tighter */
+.siteFoot{padding-top:96px}.skyline.foot{top:14px;height:60px}.newsBox{margin-bottom:26px}
+@media(max-width:980px){
+ /* every multi-card list becomes a swipe rail on phones and tablets */
+ .svcs,.route3,.know,.ents,.tlDays,.appB .quick,.matches,.gCards,.offices{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 20px 12px;margin:14px -20px 0;scrollbar-width:none;grid-template-columns:none!important}
+ .svcs::-webkit-scrollbar,.route3::-webkit-scrollbar,.know::-webkit-scrollbar,.ents::-webkit-scrollbar,.tlDays::-webkit-scrollbar,.appB .quick::-webkit-scrollbar,.offices::-webkit-scrollbar{display:none}
+ .svcs>*,.route3>*,.know>*,.ents>*,.tlDays>*,.appB .quick>*,.matches>*,.gCards>*,.offices>*{flex:0 0 78%;scroll-snap-align:start}
+ .svc{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:14px}
+ .tlDays::before{display:none}.tlDays>li{flex-basis:64%}
+ .offices>*{flex-basis:84%}
+ .whyArt{display:none!important}
+ .phoneWrap{display:none!important}
+ .feats{grid-template-columns:repeat(2,minmax(0,1fr))!important;display:grid}
+ .feats button{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
+ .feats .cIc{width:38px;height:38px}
+ .tabs2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+ .tabs2 button{flex:none}
+ .tripsHead{gap:12px}
+ .railNav{display:none}
+ /* hero on phones: content-sized, stats as a 2x2 tile */
+ .wHero,.pHero,.iHero{min-height:auto}
+ .hIn{padding-top:28px}
+ .wHero .hR{display:none}
+ .wHero .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:6px 20px 24px;width:auto}
+ .wHero .stats>span{border-left:0!important;border-top:0!important;padding:10px 12px}
+ .wHero .stats>.nowChip{display:none}
+ .hFoot{padding-bottom:84px}
+ .ivoryFind .stats{gap:6px 18px}
+ /* island map: shorter map, filters in single swipe rows */
+ .mapBox svg{max-height:46vh}
+ .chipsI,.monRow{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding-bottom:4px}
+ .chipsI button,.monRow button{flex:none}.monRow button{min-width:46px}
+ .placeCard{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important}
+ .placeCard .pic{min-height:0}
+ /* plan + contact */
+ .planForm{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .planForm .f:first-child,.planForm .btn{grid-column:1/-1!important}
+ .posts{display:flex!important;overflow-x:auto;gap:8px;scrollbar-width:none}
+ .post{flex:none}
+ .group .aboutRow{flex-direction:row;align-items:center}
+ .aboutRow img{height:36px}
+ /* footer: two compact columns, quick links live in the tab bar */
+ .siteFoot .foot{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px}
+ .siteFoot .fBrand{grid-column:1/-1}
+ .siteFoot .fCol:nth-child(2){display:none}
+ .siteFoot .fCol{display:flex;flex-direction:row;flex-wrap:wrap;gap:0 14px}
+ .siteFoot .fCol b{width:100%}
+ .siteFoot .fCol button,.siteFoot .fCol span{min-height:32px;padding:4px 0}
+ .siteFoot{padding-top:84px}
+}
+@media(max-width:560px){
+ .mHead p{font-size:15px}
+ .placeCard{grid-template-columns:minmax(0,1fr)!important}.placeCard .pic{height:140px}
+ .siteFoot .foot{grid-template-columns:minmax(0,1fr)!important}
+}
+.railHead{display:flex;justify-content:flex-end;margin:-34px 0 4px}
+#packages .lead{margin-bottom:8px}
+@media(max-width:980px){.railHead{display:none}}
+/* plan + contact in one band */
+.planGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;gap:40px;align-items:start}
+.pTalk .hActs{margin-top:18px}
+.planB .offices{display:grid;gap:8px;margin-top:20px}
+.planB .office{background:rgba(6,18,48,.5);border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.82);padding:10px 14px}
+body[data-mode=island] .planB .office{background:rgba(3,40,38,.55)}
+.planB .office b{color:#fff}.planB .office .cIc{width:38px;height:38px;background:rgba(255,255,255,.14);color:#fff}
+.pForm{display:grid;gap:14px}
+.pForm .posts{display:flex;flex-wrap:wrap;gap:8px}
+.pForm .post{flex:none}
+.contactB#group{padding-top:36px;padding-bottom:36px}
+.contactB#group .group{margin-top:0}.contactB#group .aboutRow{border-top:0;padding-top:0}
+@media(max-width:980px){.planGrid{grid-template-columns:minmax(0,1fr)!important;gap:22px}.planB .offices{margin-top:14px}}
+/* shorter Sri Lanka hero on wide screens */
+.iHero{min-height:min(calc(100svh - 64px),820px)}
+.iHero .hR.frames{height:min(64vh,600px)}
+/* phones: doors a little shorter, quick links 2x2 */
+@media(max-width:760px){.door{aspect-ratio:16/12.5}.gQuick{grid-template-columns:repeat(2,minmax(0,1fr))!important}.gQuick button{border-left:0!important;border-top:0!important;padding:12px}.gQuick small{display:none}.mapBox svg{max-height:40vh}}
+@media(min-width:981px){.whyArt{aspect-ratio:auto;height:440px}body[data-mode=island] .whyArt{height:460px}.whyGrid{align-items:start}.mapBox svg{max-height:62vh}.isleGrid{margin-top:18px}.appMore{margin-top:18px}.know{margin-top:22px}}
+@media(max-width:980px){
+ .svcs,.route3,.know,.ents,.tlDays,.matches,.gCards,#beyondRail,.rail2{scroll-padding-left:20px}
+ #packGrid.rail{margin:6px -20px 0;padding:6px 20px 16px;scroll-padding-left:20px;gap:14px}
+ #packGrid.rail>.pk,#packGrid.rail>.pk.feat{width:84vw}
+ #packGrid .pk.feat{display:flex;flex-direction:column}
+ #packGrid .pk.feat .pkArt{min-height:200px;order:0}
+ #packGrid .pk.feat .pkBody{padding:18px}
+ #packGrid .pk.feat h3{font-size:28px}
+ #packGrid .pkStrip{display:none}
+ .appB .quick{display:grid!important;grid-template-columns:minmax(0,1fr)!important;margin:12px 0 0!important;padding:0!important;overflow:visible}
+ .appB .quick>*{flex:none}
+ .planB .offices{display:grid!important;margin:14px 0 0!important;padding:0!important;overflow:visible}
+ .planB .offices>*{flex:none}
+ .rail2{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+}
+body[data-mode=island] #packGrid .pk[data-zone=world],body[data-mode=world] #packGrid .pk[data-zone=island]{display:none!important}
