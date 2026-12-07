@@ -957,3 +957,8 @@ body[data-mode=island] [id],body[data-mode=island] .stage{scroll-margin-top:80px
 .ahBox{width:min(520px,100%);display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px 14px;align-items:center;background:#fff;color:#0B1B3F;border-radius:22px;padding:16px;box-shadow:0 24px 60px rgba(11,42,111,.3)}
 .ahBox img{border-radius:14px}.ahBox b{font:800 16px var(--hf)}.ahBox p{margin:2px 0 0;color:#4F5D7A;font-size:14px}
 .ahActs{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+body[data-mode=world] .tripsB .grad,body[data-mode=world] .tripsB h2 em,.tline .grad,.planB .grad{background:var(--gradD);-webkit-background-clip:text;background-clip:text}
+html{scroll-padding-top:0}
+[id],.stage{scroll-margin-top:92px}
+body[data-mode=island] [id],body[data-mode=island] .stage{scroll-margin-top:64px}
+@media(max-width:760px){[id],.stage{scroll-margin-top:72px}body[data-mode=island] [id],body[data-mode=island] .stage{scroll-margin-top:60px}}
