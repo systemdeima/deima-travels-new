@@ -1367,3 +1367,10 @@ html[lang=ja] .tcKick,html[lang=ko] .tcKick{letter-spacing:.04em}
 @media (prefers-reduced-motion:reduce){.tourRing,.tourCard{transition:none}}
 #packGrid .pkGo{color:#0B1B3F!important;min-height:var(--bS)!important}
 @media(max-width:760px){#packGrid .pkGo{padding:0 10px}}
+/* v7.1 brand logos: colour on light bars, white on dark */
+.brand .lgW{display:none}
+.top .brand .lgC,.gate[data-look=dark] .gNav .brand .lgC{display:none}
+.top .brand .lgW,.gate[data-look=dark] .gNav .brand .lgW{display:block}
+.gNav .brand img,.top .brand img{height:44px!important;width:auto}
+@media(max-width:760px){.gNav .brand img,.top .brand img{height:34px!important}}
+.fBrand img{height:52px;width:auto}
