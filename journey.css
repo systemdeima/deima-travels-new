@@ -996,3 +996,14 @@ body[data-mode=island] [id],body[data-mode=island] .stage{scroll-margin-top:64px
 .tlDays li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px 14px 16px;backdrop-filter:blur(8px)}
 .tlDays::before{top:38px;left:38px;right:38px}
 .tlN{margin-bottom:8px}
+/* v4.6: hero arches as a large fanned triptych */
+.iHero .hIn{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.frames{height:min(68vh,600px);max-width:none;width:100%}
+.frame{aspect-ratio:3/4.4}
+.frame.f1{width:33%!important;left:0;top:16%;z-index:1}
+.frame.f2{width:40%!important;left:30%;top:0;z-index:2}
+.frame.f3{width:33%!important;right:0;left:auto;top:22%;z-index:1}
+.frame.f2 figcaption{font-size:15px}
+@media(max-width:1180px){.frames{height:min(60vh,500px)}}
+/* labels on dark bands stay light */
+body[data-mode] .tline .kick,body[data-mode=world] .tripsB .kick,body[data-mode] .planB .kick{color:var(--onDark)}
