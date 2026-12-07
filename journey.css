@@ -884,3 +884,4 @@ body[data-mode=world] .sendBox .reach button{background:#fff}
 .svc b,.feats b,.route3 b,.kCard b,.office b,.ent b,.gQuick b{font-family:var(--hf);font-weight:700;letter-spacing:-.01em}
 body[data-mode=island] .tripsB .pkIncl svg{background:var(--grad)!important;color:#fff!important}
 .tripsB .pkIncl svg{background:var(--grad);color:#fff}
+html[lang=ja] .hL h1{font-size:clamp(40px,4.4vw,70px)}
