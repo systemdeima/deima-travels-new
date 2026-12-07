@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deima Travels</title>
+<meta name="description" content="Deima Travels, Colombo. Flights, visas and holidays abroad for Sri Lankans, and tours across Sri Lanka for visitors. One desk for the whole trip.">
+<meta name="theme-color" content="#06262C">
+<link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=2">
+<link rel="stylesheet" href="builder.css?v=8">
+<link rel="stylesheet" href="explore.css?v=21">
+<link rel="stylesheet" href="journey.css?v=4">
+</head>
+<body data-mode="gate">
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-plane" viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5Z"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5L19 7"/></symbol>
+ <symbol id="i-swap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></g></symbol>
+ <symbol id="i-pass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></g></symbol>
+ <symbol id="i-temple" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M8 10a4 4 0 0 1 8 0M6 21V14h12v7M4 21h16M6 14l-1-4h14l-1 4M10 21v-4h4v4"/></g></symbol>
+ <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/></g></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4"/></g></symbol>
+ <symbol id="i-beach" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 19h18M6 19c1.5-3.5 4.5-6 8.5-6.5M14 12.5 11.8 4.5M11.8 4.5c3-1 6 .3 7.2 3.2M11.8 4.5C8.8 3.8 6 5.6 5.6 8.6"/></g></symbol>
+ <symbol id="i-city" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 21V9h5v12M8 21V4h8v17M16 21v-9h5v9M11 8h2M11 12h2M11 16h2"/></g></symbol>
+ <symbol id="i-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20 8.5 9l4 6.5L15.5 11 22 20zM7 11.5l1.5 1 1.5-1"/></g></symbol>
+ <symbol id="i-culture" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 21h16M6 21v-9M10 21v-9M14 21v-9M18 21v-9M3 12h18L12 4z"/></g></symbol>
+ <symbol id="i-fun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="10" r="7"/><path d="M12 3v14M5 10h14M7 5l10 10M17 5 7 15M9 21h6M12 17v4"/></g></symbol>
+ <symbol id="i-food" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2.2 2.2-2.2 7 0 9v9"/></g></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g></symbol>
+ <symbol id="i-two" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><path d="M2 20c0-3.5 2.7-6 6-6 1.6 0 3 .6 4 1.5 1-.9 2.4-1.5 4-1.5 3.3 0 6 2.5 6 6"/></g></symbol>
+ <symbol id="i-family" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="6" r="2.6"/><circle cx="17" cy="6" r="2.6"/><circle cx="12" cy="12" r="2"/><path d="M3 21v-5a4 4 0 0 1 8 0M13 16a4 4 0 0 1 8 0v5M9.5 21v-2.5a2.5 2.5 0 0 1 5 0V21"/></g></symbol>
+ <symbol id="i-gang" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.3"/><circle cx="19" cy="9" r="2.3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2M1.5 19a4 4 0 0 1 4-4M22.5 19a4 4 0 0 0-4-4"/></g></symbol>
+ <symbol id="i-office" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h18v12H3zM8 8V5h8v3M3 13h18"/></g></symbol>
+ <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h16a2 2 0 0 1 2 2v10H3zM3 7l12-4v4M17 13h.01"/></g></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16v15H4zM4 9h16M8 3v4M16 3v4"/></g></symbol>
+ <symbol id="i-bed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 19V6M3 14h18v5M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="1.6"/></g></symbol>
+ <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 17h14M6 17l1.5-6h9l1.5 6M7 17v2M17 17v2"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/></g></symbol>
+ <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l4-4 4 2 3-2 4 1 5 3M2 12l6 6c1 1 2 1 3 0l1-1 1 1c1 1 2 1 3 0l5-5M9 14l3 3M12 12l3 3"/></g></symbol>
+ <symbol id="i-ring" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="14" r="6"/><path d="M9 4h6l-3 4z"/></g></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+ <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/></g></symbol>
+ <symbol id="i-paw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="10" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 11c-3 0-6 4-6 7 0 2 2 3 3.5 2.4 1.5-.6 3.5-.6 5 0C16 21 18 20 18 18c0-3-3-7-6-7z"/></g></symbol>
+ <symbol id="i-wave" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M7 11c0-4 3-7 8-7-2 2-2 5 0 7"/></symbol>
+ <symbol id="i-lotus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20c-4 0-8-2-9-6 3 0 6 1 9 6zm0 0c4 0 8-2 9-6-3 0-6 1-9 6zm0 0c-3-3-3-9 0-13 3 4 3 10 0 13z"/></g></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+ <symbol id="i-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/></g></symbol>
+ <symbol id="i-cash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18v12H3zM7 12h.01M17 12h.01"/><circle cx="12" cy="12" r="2.5"/></g></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></g></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.8A8 8 0 1 1 21 12Z"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></symbol>
+</svg>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g></symbol>
+ <symbol id="i-ur" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></g></symbol>
+ <symbol id="i-head" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="7" rx="1.5"/><rect x="17" y="13" width="4" height="7" rx="1.5"/><path d="M19 20c0 1-2 2-5 2"/></g></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+ <!-- Sri Lankan motifs -->
+ <symbol id="m-lotus" viewBox="0 0 64 40"><g fill="currentColor"><path d="M32 2c6 8 6 20 0 30-6-10-6-22 0-30z"/><path d="M32 32C24 26 16 14 14 6c10 2 17 12 18 26z" opacity=".85"/><path d="M32 32c8-6 16-18 18-26-10 2-17 12-18 26z" opacity=".85"/><path d="M32 34C22 32 8 24 2 16c12 0 24 8 30 18z" opacity=".65"/><path d="M32 34c10-2 24-10 30-18-12 0-24 8-30 18z" opacity=".65"/><rect x="18" y="35" width="28" height="3" rx="1.5" opacity=".6"/></g></symbol>
+ <symbol id="m-moon" viewBox="0 0 240 122"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 120A116 116 0 0 1 236 120"/><path d="M10 120A110 110 0 0 1 230 120"/><path d="M34 120A86 86 0 0 1 206 120"/><path d="M40 120A80 80 0 0 1 200 120"/><path d="M62 120A58 58 0 0 1 178 120"/><path d="M68 120A52 52 0 0 1 172 120"/><path d="M98 120A22 22 0 0 1 142 120"/><path d="M34.0 120.0Q12.3 112.3 34.9 107.8"/><path d="M34.9 107.8Q14.5 97.0 37.5 95.8"/><path d="M37.5 95.8Q18.8 82.3 41.8 84.3"/><path d="M41.8 84.3Q25.2 68.2 47.7 73.5"/><path d="M47.7 73.5Q33.5 55.3 55.0 63.7"/><path d="M55.0 63.7Q43.6 43.6 63.7 55.0"/><path d="M63.7 55.0Q55.3 33.5 73.5 47.7"/><path d="M73.5 47.7Q68.2 25.2 84.3 41.8"/><path d="M84.3 41.8Q82.3 18.8 95.8 37.5"/><path d="M95.8 37.5Q97.0 14.5 107.8 34.9"/><path d="M107.8 34.9Q112.3 12.3 120.0 34.0"/><path d="M120.0 34.0Q127.7 12.3 132.2 34.9"/><path d="M132.2 34.9Q143.0 14.5 144.2 37.5"/><path d="M144.2 37.5Q157.7 18.8 155.7 41.8"/><path d="M155.7 41.8Q171.8 25.2 166.5 47.7"/><path d="M166.5 47.7Q184.7 33.5 176.3 55.0"/><path d="M176.3 55.0Q196.4 43.6 185.0 63.7"/><path d="M185.0 63.7Q206.5 55.3 192.3 73.5"/><path d="M192.3 73.5Q214.8 68.2 198.2 84.3"/><path d="M198.2 84.3Q221.2 82.3 202.5 95.8"/><path d="M202.5 95.8Q225.5 97.0 205.1 107.8"/><path d="M205.1 107.8Q227.7 112.3 206.0 120.0"/><path d="M96.0 119.9Q78.3 124.8 70.8 111.3Q82.5 101.2 97.4 111.9"/><path d="M97.5 111.7Q79.1 110.3 76.7 95.0Q91.2 89.5 101.5 104.7"/><path d="M101.7 104.5Q84.9 96.9 87.9 81.7Q103.3 81.4 107.9 99.3"/><path d="M108.1 99.2Q94.9 86.3 102.9 73.0Q117.5 78.1 115.7 96.4"/><path d="M115.9 96.3Q108.0 79.8 120.0 70.0Q132.0 79.8 124.1 96.3"/><path d="M124.3 96.4Q122.5 78.1 137.1 73.0Q145.1 86.3 131.9 99.2"/><path d="M132.1 99.3Q136.7 81.4 152.1 81.7Q155.1 96.9 138.3 104.5"/><path d="M138.5 104.7Q148.8 89.5 163.3 95.0Q160.9 110.3 142.5 111.7"/><path d="M142.6 111.9Q157.5 101.2 169.2 111.3Q161.7 124.8 144.0 119.9"/><path d="M2 120H238"/></g><g fill="currentColor"><circle cx="51.3" cy="114.0" r="2.2"/><circle cx="53.4" cy="102.1" r="2.2"/><circle cx="57.5" cy="90.8" r="2.2"/><circle cx="63.5" cy="80.4" r="2.2"/><circle cx="71.2" cy="71.2" r="2.2"/><circle cx="80.4" cy="63.5" r="2.2"/><circle cx="90.8" cy="57.5" r="2.2"/><circle cx="102.1" cy="53.4" r="2.2"/><circle cx="114.0" cy="51.3" r="2.2"/><circle cx="126.0" cy="51.3" r="2.2"/><circle cx="137.9" cy="53.4" r="2.2"/><circle cx="149.2" cy="57.5" r="2.2"/><circle cx="159.6" cy="63.5" r="2.2"/><circle cx="168.8" cy="71.2" r="2.2"/><circle cx="176.5" cy="80.4" r="2.2"/><circle cx="182.5" cy="90.8" r="2.2"/><circle cx="186.6" cy="102.1" r="2.2"/><circle cx="188.7" cy="114.0" r="2.2"/></g></symbol>
+<symbol id="m-sky" viewBox="0 0 1200 112" preserveAspectRatio="xMidYMax meet"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 110H1200"/>
+<path d="M40 110h120M50 110v-7h100v7M60 103v-6h80v6M64 97C64 62 136 62 136 97M86 66h28v-10h-28zM90 56l10-44 10 44M100 12v-6"/>
+<path d="M232 110c2-26 6-48 12-66M244 44c-14-3-26 3-32 12M244 44c-6-10-17-14-29-11M244 44c10-10 23-10 31-3M244 44c12 0 22 8 26 17M244 44c2-10 0-18-6-24"/>
+<path d="M282 110c0-20-2-36-6-50M276 60c-10-2-19 3-23 10M276 60c-4-8-12-11-21-9M276 60c8-7 17-6 23-1M276 60c8 1 15 7 18 13"/>
+<path d="M330 110q10-12 20 0q10-12 20 0M372 110C382 104 388 92 392 70C396 50 402 38 418 34L478 32C496 34 504 46 508 66C512 90 520 104 540 110M540 110q10-12 20 0q10-12 20 0M420 34v-6h56v6M440 28v-4M456 28v-4"/>
+<path d="M630 110V76h120v34M622 76l68-26 68 26M650 50V38h80v12M642 38l48-20 48 20M690 18v-8M650 76v34M690 76v34M730 76v34"/>
+<path d="M870 110l6-70h20l6 70M871 40h30v-8h-30zM878 32v-10h16v10M886 22v-6M874 72h24M875 56h22M906 26l28-6M906 30l28 4"/>
+<path d="M930 110q15-9 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0"/>
+<path d="M1060 110V72M1048 82h24M1060 72v-14M1054 64h12M1060 58a5 5 0 1 0 0-10a5 5 0 1 0 0 10M1068 62l18 22"/>
+<path d="M1120 110V78M1110 88h20M1120 78v-12M1120 66a4 4 0 1 0 0-8a4 4 0 1 0 0 8"/></g></symbol>
+<symbol id="m-lotusL" viewBox="0 0 64 40"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M32 3c6 8 6 19 0 29-6-10-6-21 0-29z"/><path d="M32 32C24 26 17 15 15 7c10 2 16 12 17 25z"/><path d="M32 32c8-6 15-17 17-25-10 2-16 12-17 25z"/><path d="M32 34C22 32 9 25 3 17c12 0 23 7 29 17z"/><path d="M32 34c10-2 23-9 29-17-12 0-23 7-29 17z"/><path d="M14 38h36"/></g></symbol>
+<symbol id="m-orn" viewBox="0 0 160 16"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M2 8h56M102 8h56"/><path d="M80 2c4 3 4 9 0 12-4-3-4-9 0-12zM80 8c-6-4-12-4-16 0 4 4 10 4 16 0zM80 8c6-4 12-4 16 0-4 4-10 4-16 0z"/></g><g fill="currentColor"><circle cx="62" cy="8" r="1.6"/><circle cx="98" cy="8" r="1.6"/></g></symbol>
+</svg>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- =============================================================== GATE -->
+<section class="gate" id="gate" aria-label="Choose your direction">
+ <div class="gBg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1653959747793-c7c3775665f0?auto=format&fit=crop&w=2200&q=75" alt="" onerror="this.remove()"></div>
+ <header class="gNav glassBar">
+  <a class="brand" href="#" aria-label="Deima Travels"><img src="assets/deima-travels-lockup.png" alt="Deima Travels" width="200" height="50"></a>
+  <nav class="gLinks" aria-label="Quick links"><button type="button" data-jump="world:packs">Journeys</button><button type="button" data-jump="world:flight">Flights</button><button type="button" data-jump="world:visa">Visas</button><button type="button" data-jump="island:route">Sri Lanka</button></nav>
+  <div class="lang"><svg><use href="#i-globe"/></svg><select class="langPick" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></div>
+  <button class="btn acc sm" type="button" data-sheet=""><span>Talk to a planner</span><svg><use href="#i-arrow"/></svg></button>
+ </header>
+ <div class="gHead">
+  <p class="eyebrow"><span lang="si">ආයුබෝවන්</span><i></i><span lang="ta">வணக்கம்</span><i></i><span>Welcome</span></p>
+  <h1>Leaving the island,<br><em>or landing on it?</em></h1>
+  <p class="gSub">Choose your direction. One team in Colombo takes care of the rest, from the first idea to the flight home.</p>
+ </div>
+ <div class="doors">
+  <svg class="gPath" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M60 100 C 300 10, 700 10, 940 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 8" vector-effect="non-scaling-stroke"/></svg>
+  <span class="gPin" aria-hidden="true"><svg><use href="#i-pin"/></svg><b>CMB</b></span>
+  <button class="door out" type="button" data-go="world" aria-label="Leaving the island: I live in Sri Lanka and want to travel abroad">
+   <span class="dPic" data-pics="1595184979141-090792f6b578:Maldives|1528164344705-47542687000d:Japan|1544625237-5d2ae46de481:Singapore" data-fall="maldives"></span>
+   <span class="dNow" aria-hidden="true"></span>
+   <span class="dBody">
+    <small class="dWay">Colombo <svg><use href="#i-plane"/></svg> The world</small>
+    <b>I'm flying out</b>
+    <small class="dSub">I live in Sri Lanka, and my passport has waited long enough.</small>
+    <span class="dCta">Explore the world <svg><use href="#i-arrow"/></svg></span>
+   </span>
+  </button>
+  <button class="door in" type="button" data-go="island" aria-label="Landing on the island: I am visiting Sri Lanka">
+   <span class="dPic" data-pics="1612862862126-865765df2ded:Sigiriya|1566296314736-6eaac1ca0cb9:Ella|1619974643633-12acfdcedd16:Nuwara Eliya" data-fall="ella"></span>
+   <span class="dNow" aria-hidden="true"></span>
+   <span class="dBody">
+    <small class="dWay">The world <svg><use href="#i-plane"/></svg> Colombo</small>
+    <b>I'm visiting Sri Lanka</b>
+    <small class="dSub">Tea hills, leopards and quiet golden beaches, planned by locals.</small>
+    <span class="dCta">Discover Sri Lanka <svg><use href="#i-arrow"/></svg></span>
+   </span>
+  </button>
+ </div>
+ <div class="gQuick glass">
+  <button type="button" data-jump="world:flight"><span class="qi"><svg><use href="#i-plane"/></svg></span><span><b>A flight ticket</b><small>Any airline, best fare</small></span></button>
+  <button type="button" data-jump="world:visa"><span class="qi"><svg><use href="#i-pass"/></svg></span><span><b>Visa help</b><small>Visit, study or business</small></span></button>
+  <button type="button" data-jump="world:packs"><span class="qi"><svg><use href="#i-spark"/></svg></span><span><b>Ready-made trips</b><small>Fixed dates, flights sorted</small></span></button>
+  <button type="button" data-jump="island:route"><span class="qi"><svg><use href="#i-map"/></svg></span><span><b>Sri Lanka trip builder</b><small>Design your own route</small></span></button>
+ </div>
+ <div class="welcomeBack" id="welcomeBack" hidden><span id="wbText">Welcome back!</span><button type="button" id="wbGo">Continue</button><button type="button" class="x" id="wbX" aria-label="Dismiss">✕</button></div>
+</section>
+
+<!-- =============================================================== TOP BAR -->
+<header class="top" id="topbar" hidden>
+ <div class="xmasBar" id="xmasBar" hidden><button type="button" data-xmas><svg class="star" aria-hidden="true"><use href="#i-spark"/></svg><span>Christmas in Bangkok</span><span class="xl"> · 23–27 Dec · from LKR 175,000</span><i></i><b id="xmasCount"></b></button></div>
+ <div class="topIn">
+  <a class="brand" href="#" data-home aria-label="Deima Travels, back to the start"><img src="assets/deima-travels-lockup.png" alt="Deima Travels" width="200" height="50"></a>
+  <div class="dirSw" role="group" aria-label="Which way are you travelling?">
+   <button type="button" data-mode="world" aria-pressed="false"><svg><use href="#i-plane"/></svg><span>Going abroad</span></button>
+   <button type="button" data-mode="island" aria-pressed="false"><svg><use href="#m-lotus"/></svg><span>Visiting Sri Lanka</span></button>
+  </div>
+  <nav class="nav" id="nav" aria-label="Main">
+   <a href="#plan" data-to="plan">Plan</a>
+   <a href="#trips" data-to="trips">Journeys</a>
+   <a href="#isle" data-to="isle" class="islandOnly">Island map</a>
+   <a href="#app" data-to="app" class="worldOnly">Airline tools</a>
+   <a href="#services" data-to="services">Why Deima</a>
+   <a href="#contact" data-to="contact">Contact</a>
+  </nav>
+  <div class="topR">
+   <div class="lang"><svg><use href="#i-globe"/></svg><select class="langPick" id="langSel" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></div>
+   <div class="clock" translate="no"><small id="tzName">LOCAL</small><b id="localTime">--:--</b><small id="localDate"></small></div>
+   <button class="btn acc" type="button" data-sheet="">Plan your trip <svg><use href="#i-arrow"/></svg></button>
+   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<!-- =============================================================== WORLD (outbound) -->
+<main id="world" class="page" hidden>
+ <section class="pHero wHero" aria-label="Travel abroad from Sri Lanka">
+  <div class="slides" data-slides="1527095655060-4026c4af2b25:Switzerland:Lakes and Alps|1514282401047-d79a71a590e8:Maldives:1h 20m from Colombo|1557093793-d149a38a1be8:Bali:Indonesia|1490806843957-31f4c9a91c65:Japan:Fuji and Kyoto|1745750434535-5943ef2fd31a:Dubai:4h 30m from Colombo"></div>
+  <div class="hIn">
+   <div class="hL">
+    <p class="eyebrow">Deima Travels <i></i> Colombo</p>
+    <h1>The world is<br><em>waiting for you</em></h1>
+    <p class="sub">Flights, visas and holidays abroad, arranged by one team at home. Tell us the basics and we ask only what we need.</p>
+    <form class="finder glass" data-finder="world">
+     <label><span class="fi"><svg><use href="#i-spark"/></svg></span><span class="ft"><small>I need</small><select name="m"></select></span></label>
+     <label><span class="fi"><svg><use href="#i-cal"/></svg></span><span class="ft"><small>When</small><select name="w"></select></span></label>
+     <label><span class="fi"><svg><use href="#i-user"/></svg></span><span class="ft"><small>Travellers</small><select name="p"></select></span></label>
+     <button class="go" type="submit"><span>Start</span><svg><use href="#i-arrow"/></svg></button>
+    </form>
+   </div>
+   <div class="hR">
+    <span class="kick">Featured escapes</span>
+    <div class="dots dCards" role="group" aria-label="Choose the view"></div>
+   </div>
+  </div>
+  <div class="stats glass"><span><svg><use href="#i-globe"/></svg><span><b data-stat="countries">18</b><small>Country guides</small></span></span><span><svg><use href="#i-clock"/></svg><span><b>Same day</b><small>Replies, Mon–Sat</small></span></span><span><svg><use href="#i-plane"/></svg><span><b>15</b><small>Airlines compared</small></span></span><span class="nowChip"><svg><use href="#i-pin"/></svg><span><b class="nowName"></b><small class="nowSub"></small></span></span></div>
+ </section>
+ <section class="band planBand" id="plan-world">
+  <div class="wrap mGrid">
+   <div class="mHead"><span class="kick">Start here</span><h2>What brings you <em>abroad?</em></h2><p>Choose one. We ask two or three quick questions, never a long form.</p></div>
+   <div class="rail2 missions" role="group" aria-label="What brings you abroad?" data-missions="world"></div>
+  </div>
+  <div class="jWrap"><div class="stages" id="stagesWorld"></div><div class="jEmpty" id="emptyWorld"></div></div>
+ </section>
+</main>
+
+<!-- =============================================================== ISLAND (inbound) -->
+<main id="island" class="page" hidden>
+ <section class="pHero iHero" aria-label="Visit Sri Lanka">
+  <div class="slides" data-slides="1704797390901-e1d20bd46647:Sigiriya:Cultural Triangle|1578519050142-afb511e518de:Ella:Hill country|1580910527739-556eb89f9d65:Mirissa:South coast|1665849050430-5e8c16bacf7e:Kandy:Temple of the Tooth"></div>
+  <div class="hIn">
+   <div class="hL">
+    <p class="script">Ayubowan</p>
+    <h1>Discover<br><em>Sri Lanka</em></h1>
+    <p class="tagline">The pearl of the Indian Ocean</p>
+    <svg class="orn" aria-hidden="true"><use href="#m-orn"/></svg>
+    <p class="sub">Tea hills, leopards and endless beaches. A local planner shapes every stop: driver, hotels, safaris and the right season.</p>
+    <div class="hActs"><button class="btn gold" type="button" data-to="plan">Plan my journey <svg><use href="#i-arrow"/></svg></button><button class="btn outline" type="button" data-to="packages">View tours</button></div>
+   </div>
+   <div class="hR frames" aria-hidden="true">
+    <figure class="frame f1"><img src="https://images.unsplash.com/photo-1593335663758-4da70281a917?auto=format&fit=crop&w=600&q=70" alt="" onerror="this.remove()"><figcaption>Tea country</figcaption></figure>
+    <figure class="frame f2"><img src="https://images.unsplash.com/photo-1674556275189-e78fd6223e6d?auto=format&fit=crop&w=600&q=70" alt="" onerror="this.remove()"><figcaption>Udawalawe elephants</figcaption></figure>
+    <figure class="frame f3"><img src="https://images.unsplash.com/photo-1539500473478-f181d31c3906?auto=format&fit=crop&w=600&q=70" alt="" onerror="this.remove()"><figcaption>Weligama Bay</figcaption></figure>
+   </div>
+  </div>
+  <div class="hFoot"><div class="dots" role="group" aria-label="Choose featured place"></div><span class="nowChip"><svg><use href="#i-pin"/></svg><span><b class="nowName"></b><small class="nowSub"></small></span></span></div>
+  <svg class="skyline" aria-hidden="true"><use href="#m-sky"/></svg>
+ </section>
+ <section class="ivoryFind">
+  <form class="finder ivory" data-finder="island">
+   <label><span class="fi"><svg><use href="#i-spark"/></svg></span><span class="ft"><small>I'd like</small><select name="m"></select></span></label>
+   <label><span class="fi"><svg><use href="#i-cal"/></svg></span><span class="ft"><small>Arriving</small><select name="w"></select></span></label>
+   <label><span class="fi"><svg><use href="#i-user"/></svg></span><span class="ft"><small>Travellers</small><select name="p"></select></span></label>
+   <button class="go" type="submit"><span>Begin</span><svg><use href="#i-arrow"/></svg></button>
+  </form>
+  <div class="stats"><span><svg><use href="#i-pin"/></svg><span><b data-stat="places">21</b><small>Places on our map</small></span></span><span><svg><use href="#i-car"/></svg><span><b>Private</b><small>Chauffeur guides</small></span></span><span><svg><use href="#i-sun"/></svg><span><b>Two coasts</b><small>Sunshine all year</small></span></span></div>
+ </section>
+ <section class="band planBand" id="plan-island">
+  <svg class="moonBg" aria-hidden="true"><use href="#m-moon"/></svg>
+  <div class="wrap mGrid">
+   <div class="mHead"><span class="kick">Start here</span><h2>How would you like <em>to travel?</em></h2><p>Choose one. Two or three quick taps and a local planner takes it from there.</p></div>
+   <div class="rail2 missions" role="group" aria-label="How would you like to travel?" data-missions="island"></div>
+  </div>
+  <div class="jWrap"><div class="stages" id="stagesIsland"></div><div class="jEmpty" id="emptyIsland"></div></div>
+ </section>
+ <section class="band tline" id="signature">
+  <svg class="moonBg" aria-hidden="true"><use href="#m-moon"/></svg>
+  <div class="wrap">
+   <div class="tlHead"><div><span class="kick">Signature journey</span><h2>Cultural Triangle <em>in six days</em></h2></div><p>Our most requested route: rock fortresses, cave temples, elephants and Kandy. Every day can be changed.</p></div>
+   <ol class="tlDays" id="tlDays"></ol>
+   <div class="hActs"><button class="btn gold" type="button" data-pk="lka">See the full itinerary <svg><use href="#i-arrow"/></svg></button><button class="btn outline light" type="button" data-tour-ask="lka">Tailor this journey</button></div>
+  </div>
+ </section>
+ <section class="band isle" id="isle">
+  <div class="wrap">
+   <div class="isleHead"><div><span class="kick">Tap the map</span><h2>Find <em>your Sri Lanka</em></h2></div><p class="lead">Pick what you love and when you're coming. The map lights up what fits and shows when each place is at its best.</p></div>
+   <div class="isleGrid">
+    <div class="mapBox"><svg id="lkMap" viewBox="0 0 400 630" role="group" aria-label="Map of Sri Lanka with places to visit"></svg><span class="mapNote"><i class="k1"></i>Fits your picks <i class="k2"></i>On your route</span></div>
+    <div class="isleSide">
+     <div class="filt"><b class="lab">I'm into</b><div class="chipsI" id="intChips"></div></div>
+     <div class="filt"><b class="lab">Coming in</b><div class="monRow" id="monChips"></div></div>
+     <div class="placeCard" id="placeCard"></div>
+     <div class="routeBox" id="routeBox"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<!-- =============================================================== SHARED -->
+<div id="shared" hidden>
+<section class="band tripsB" id="trips">
+ <div class="wrap">
+  <div class="tripsHead"><div><span class="kick" id="packKick">Smart packages</span><h2 id="packT">Curated trips for <em>every explorer</em></h2></div>
+   <div class="tabs2" role="tablist" aria-label="Trips">
+    <button type="button" role="tab" data-tab="packs" aria-selected="true"><svg><use href="#i-spark"/></svg><span class="worldOnly">Ready-made trips</span><span class="islandOnly">Sri Lanka tours</span></button>
+    <button type="button" role="tab" data-tab="custom" aria-selected="false" class="worldOnly"><svg><use href="#i-edit"/></svg>Make it your own</button>
+    <button type="button" role="tab" data-tab="globe" aria-selected="false" class="worldOnly"><svg><use href="#i-globe"/></svg>Spin the globe</button>
+    <button type="button" role="tab" data-tab="beyond" aria-selected="false" class="islandOnly"><svg><use href="#i-plane"/></svg>Add a second country</button>
+   </div>
+  </div>
+  <div class="tabP" data-panel="packs" id="packages">
+   <p class="lead" id="packL">Fixed dates, flights sorted. Tap for the full itinerary and map.</p>
+       <div class="packGrid" id="packGrid"></div>
+  </div>
+  <div class="tabP worldOnly" data-panel="custom" hidden>
+       <form class="cq" id="cq" novalidate>
+      <div class="cqHead"><p class="eyebrow">Custom quote</p><h3>Make it your own</h3><p>Pick the basics. We price the best options and reply the same working day.</p></div>
+      <div class="cqGrid">
+        <label class="cqTo">Where<input id="cqTo" placeholder="e.g. Japan, South Korea" autocomplete="off"></label>
+        <label>When<select id="cqWhen"></select></label>
+        <div class="cqPax"><span class="cqL">Travellers</span><div class="cqStep"><button type="button" data-pax="a" data-d="-1" aria-label="Fewer adults">−</button><b id="cqA">2</b><span>Adults</span><button type="button" data-pax="a" data-d="1" aria-label="More adults">+</button></div><div class="cqStep"><button type="button" data-pax="k" data-d="-1" aria-label="Fewer children">−</button><b id="cqK">0</b><span>Children</span><button type="button" data-pax="k" data-d="1" aria-label="More children">+</button></div></div>
+        <div><span class="cqL">Style</span><div class="seg" id="cqStyle" role="radiogroup" aria-label="Style"><button type="button" role="radio" aria-checked="false" data-v="Budget">Budget</button><button type="button" role="radio" aria-checked="true" data-v="Comfort">Comfort</button><button type="button" role="radio" aria-checked="false" data-v="Luxury">Luxury</button></div></div>
+        <div class="cqInc"><span class="cqL">Include</span><div class="chipsX" id="cqInc"><button type="button" aria-pressed="true" data-v="Flights">Flights</button><button type="button" aria-pressed="true" data-v="Hotels">Hotels</button><button type="button" aria-pressed="false" data-v="Visa">Visa</button><button type="button" aria-pressed="false" data-v="Transfers">Transfers</button><button type="button" aria-pressed="false" data-v="Tours">Tours</button><button type="button" aria-pressed="false" data-v="Insurance">Insurance</button></div></div>
+        <label>Your name<input id="cqName" autocomplete="name"></label>
+        <label>WhatsApp / phone<input id="cqPhone" type="tel" autocomplete="tel" placeholder="+94 77 123 4567"></label>
+        <label>Email<input id="cqEmail" type="email" autocomplete="email" placeholder="Phone or email, at least one"></label>
+        <input class="hp" id="cqHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="cqFlex"><input type="checkbox" id="cqFlex" checked><span><b>Flexible by ±3 days</b><small>Often the biggest saving</small></span></label>
+      </div>
+      <div class="cqActs"><button class="btn" type="submit">Get my custom quote</button><button class="btn line" type="button" data-tool="builder">Sri Lanka? Build it day by day</button></div>
+      <p class="qStat" id="cqStat" hidden role="status" aria-live="polite"></p><p class="qNote">By sending, you agree Deima Travels may contact you about this request.</p>
+      <div class="cqOut" id="cqOut" hidden><b>Your request</b><pre id="cqText"></pre><div class="cqOutActs"><a class="btn wa sm" id="cqWa" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="btn line sm" id="cqCopy">Copy</button><span id="cqCopied"></span></div></div>
+    </form>
+  </div>
+  <div class="tabP worldOnly explore" data-panel="globe" id="explore" hidden>
+       <div class="exTop">
+      <div><p class="eyebrow">Explore the world</p><h2>Where to next?</h2></div>
+      <div class="dsearch" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="dSearch" type="search" placeholder="Search a country, city or place" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="dResults" aria-autocomplete="list" aria-label="Search destinations">
+        <ul class="dResults" id="dResults" role="listbox" hidden></ul>
+      </div>
+    </div>
+    <div class="popular" id="popular" aria-label="Popular destinations"></div>
+    <div class="exGrid">
+      <div class="globeWrap" id="globeWrap">
+        <svg id="globe" viewBox="0 0 600 600" role="img" aria-label="Interactive globe. Use the search box to find each destination."></svg>
+        <div class="gctl"><button type="button" id="gIn" aria-label="Zoom in">+</button><button type="button" id="gOut" aria-label="Zoom out">−</button><button type="button" id="gReset" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button></div>
+        <div class="gtip" id="gtip" hidden></div>
+        <div class="gtoast" id="gtoast" hidden role="status"></div>
+        <p class="ghint">Drag to spin · tap a green country</p>
+      </div>
+      <div class="screen">
+        <div class="monitor" id="monitor" aria-live="polite"></div>
+        <div class="tray" id="tray" aria-label="My route"></div>
+      </div>
+    </div>
+  </div>
+  <div class="tabP islandOnly" data-panel="beyond" id="beyond" hidden>
+   <p class="lead">The Maldives is 80 minutes away. India, Dubai and Singapore make easy add-ons. One planner handles both legs.</p>
+   <div class="rail2" id="beyondRail"></div>
+  </div>
+ </div>
+</section>
+<div class="xm" id="xm" hidden role="dialog" aria-modal="true" aria-labelledby="xmT"></div>
+<div class="pkm" id="pkm" hidden role="dialog" aria-modal="true" aria-labelledby="pkT"></div>
+
+<section class="band worldOnly appB" id="app">
+ <div class="wrap appGrid">
+  <div><span class="kick">Travel smarter</span><h2>Everything you need in <em>one app</em></h2><p class="lead">Bingo by Deima is your travel buddy. And right here, Airline Studio compares airlines, true costs and seats before you book.</p><div class="hActs"><button class="btn blue" type="button" data-ad><svg><use href="#i-play"/></svg>Watch the Bingo video</button></div></div>
+  <div class="phoneWrap"><div class="phone2"><video muted loop playsinline preload="none" poster="videos/singapore.jpg" data-inview aria-hidden="true"><source src="videos/bingo-ad.mp4" type="video/mp4"></video></div></div>
+  <div class="feats">
+   <button type="button" data-studio="airlines"><span class="cIc b"><svg><use href="#i-plane"/></svg></span><span><b>Choose an airline</b><small>Compare up to three</small></span></button>
+   <button type="button" data-studio="fares"><span class="cIc b"><svg><use href="#i-cash"/></svg></span><span><b>True cost</b><small>Budget vs full-service</small></span></button>
+   <button type="button" data-studio="seats"><span class="cIc b"><svg><use href="#i-bed"/></svg></span><span><b>Best seats</b><small>Tap the seat map</small></span></button>
+   <button type="button" data-studio="planning"><span class="cIc b"><svg><use href="#i-cal"/></svg></span><span><b>Plan in 6 steps</b><small>When and how to book</small></span></button>
+  </div>
+ </div>
+ <div class="wrap appMore"><div class="quick" id="quickPick"></div><div class="logoRail" id="logoRail" aria-hidden="true"></div>
+  <details class="tipsD"><summary>Tips &amp; tricks from our planners</summary><div class="tipRail" id="tipRail"></div></details></div>
+</section>
+
+<section class="band whyB" id="services">
+ <div class="wrap whyGrid">
+  <div class="whyArt" aria-hidden="true"><img class="worldShow" src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=900&q=70" alt="" onerror="this.remove()"><img class="islandShow" src="https://images.unsplash.com/photo-1593335663758-4da70281a917?auto=format&fit=crop&w=900&q=70" alt="" onerror="this.remove()"><span class="whyNote glass"><b>More than a trip</b><small>One folder, one number to call, the whole way.</small></span></div>
+  <div>
+   <span class="kick">Why Deima</span>
+   <h2>One desk for <em>the whole trip</em></h2>
+   <div class="svcs" id="svcs"></div>
+   <ol class="route3"><li><b>Tell us where</b><span>A few taps, or just dates and a budget.</span></li><li><b>We plan and book</b><span>Clear options with prices. You pick.</span></li><li><b>You travel, we stay on call</b><span>One folder. One number to call.</span></li></ol>
+  </div>
+ </div>
+ <div class="wrap islandOnly know" id="know">
+  <div class="kCard"><span class="cIc"><svg><use href="#i-pass"/></svg></span><span><b>Entry permit</b><small>Most visitors apply online before flying. Rules change, so we confirm yours.</small></span></div>
+  <div class="kCard"><span class="cIc"><svg><use href="#i-sun"/></svg></span><span><b>Best time</b><small>South &amp; west Dec–Apr. East coast May–Sep.</small></span></div>
+  <div class="kCard"><span class="cIc"><svg><use href="#i-cash"/></svg></span><span><b>Money</b><small>Sri Lankan rupee (LKR). Cards in cities, cash for tuk-tuks.</small></span></div>
+  <div class="kCard"><span class="cIc"><svg><use href="#i-clock"/></svg></span><span><b>Time &amp; plugs</b><small>UTC+5:30. Bring a universal adapter.</small></span></div>
+ </div>
+</section>
+
+<section class="planB" id="planNow">
+ <div class="planBg"><img src="https://images.unsplash.com/photo-1559038300-07cb5d6c3d27?auto=format&fit=crop&w=2000&q=70" alt="" class="islandShow" onerror="this.src='videos/ella.jpg'"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=2000&q=70" alt="" class="worldShow" onerror="this.src='videos/maldives.jpg'"></div>
+ <div class="wrap planGrid">
+  <div><span class="kick">Plan your trip</span><h2>Your next journey<br><em>starts here</em></h2><p>Tell us your dream and we'll shape the trip around it.</p></div>
+  <form class="planForm" id="planForm" novalidate>
+   <label class="f"><span>Destination</span><input name="to" placeholder="Where do you want to go?" autocomplete="off"></label>
+   <label class="f"><span>Travel date</span><input name="date" type="date"></label>
+   <label class="f"><span>Travellers</span><select name="pax"><option>1 adult</option><option selected>2 adults</option><option>Family (2 + kids)</option><option>Group (6+)</option><option>Corporate team</option></select></label>
+   <label class="f"><span>Your budget</span><select name="budget"><option value="">Select budget</option><option>Easy on the wallet</option><option>Comfortable</option><option>Treat ourselves</option></select></label>
+   <button class="btn acc" type="submit">Plan my trip <svg><use href="#i-arrow"/></svg></button>
+  </form>
+  <div class="posts" id="posts" aria-label="Quick ideas"></div>
+ </div>
+</section>
+
+<section class="band contactB" id="contact">
+ <div class="wrap cIn">
+  <div><span class="kick">Say hello</span><h2>Talk to a <em>travel planner</em></h2><p class="lead">Free quotes, back the same working day.</p>
+   <div class="hActs"><button class="btn blue" type="button" data-sheet="">Start an enquiry <svg><use href="#i-arrow"/></svg></button><a class="btn wa" href="https://wa.me/94110000000" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp us</a></div></div>
+  <div class="offices">
+   <div class="office"><span class="cIc b"><svg><use href="#i-pin"/></svg></span><span><b>Head office, Colombo</b>No 483, Galle Road, Colombo 3</span></div>
+   <div class="office"><span class="cIc b"><svg><use href="#i-pin"/></svg></span><span><b>Embilipitiya branch</b>Embilipitiya, Sri Lanka</span></div>
+   <div class="office"><span class="cIc b"><svg><use href="#i-phone"/></svg></span><span><b>Phone and WhatsApp</b>+94 11 000 0000 · travels@deimagroup.com</span></div>
+  </div>
+ </div>
+ <div class="wrap group"><div class="aboutRow"><img src="assets/logo-dark.png" alt="Deima Group logo"><div><b>Part of Deima Group</b><span>Visas, tickets and careers, planned together.</span></div></div>
+  <div class="ents">
+   <div class="ent here"><b>Deima Travels</b><span>Air tickets, visas, packaged tours, hotels and corporate travel.</span></div>
+   <div class="ent"><b>Deima Consultancy</b><span>Overseas job placement. SLBFE licence no. 3533.</span></div>
+   <div class="ent"><b>Deima Language Academy</b><span>Language classes for study, work and life abroad.</span></div>
+   <div class="ent"><b>Deima Campus</b><span>Digital and career skills courses. Coming 2027.</span></div>
+  </div></div>
+</section>
+
+<footer class="siteFoot">
+ <svg class="skyline foot" aria-hidden="true"><use href="#m-sky"/></svg>
+ <div class="newsBox"><span><b>Get exclusive travel deals</b><small>New trips, fare drops and offers on WhatsApp. No spam.</small></span><a class="btn acc" href="https://wa.me/94110000000?text=Hi%20Deima%20Travels%2C%20please%20add%20me%20to%20your%20travel%20deals%20list." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Send me deals</a></div>
+ <div class="foot">
+  <div class="fBrand"><img src="assets/deima-travels-lockup.png" alt="Deima Travels"><p>Flights, visas, holidays and Sri Lanka tours, planned by one team in Colombo.</p></div>
+  <div class="fCol"><b>Quick links</b><button type="button" data-home>Start again</button><button type="button" data-mode-go="world">Going abroad</button><button type="button" data-mode-go="island">Visiting Sri Lanka</button><button type="button" data-sheet="">Get a quote</button></div>
+  <div class="fCol"><b>Destinations</b><button type="button" data-guide="mv">Maldives</button><button type="button" data-guide="th">Thailand</button><button type="button" data-guide="ae">Dubai</button><button type="button" data-guide="jp">Japan</button><button type="button" data-guide="lk">Sri Lanka</button></div>
+  <div class="fCol"><b>Contact us</b><span>+94 11 000 0000</span><span>travels@deimagroup.com</span><span>No 483, Galle Road, Colombo 3</span></div>
+ </div>
+ <p class="note">© 2026 Deima Travels, a Deima Group company · Colombo, Sri Lanka. Concept site. Location videos from Pixabay; other photos from Unsplash. Bangkok photo: Chainwit., Wikimedia Commons, CC BY 4.0. Phone, email and same-day quote promise are placeholders to confirm before launch.</p>
+</footer>
+</div>
+
+<div class="studio" id="studio" hidden role="dialog" aria-modal="true" aria-label="Airline Studio">
+  <div class="studioBox">
+    <div class="studioBar">
+      <div class="studioBrand"><span class="appDot"></span><b>Airline Studio</b></div>
+      <div class="studioTabs" role="tablist" aria-label="Airline Studio sections">
+        <button type="button" role="tab" data-tab="airlines">Airlines</button><button type="button" role="tab" data-tab="fares">True cost</button><button type="button" role="tab" data-tab="seats">Seats</button><button type="button" role="tab" data-tab="planning">Plan</button>
+      </div>
+      <button type="button" class="studioX" id="studioX" aria-label="Close Airline Studio">×</button>
+    </div>
+    <div class="studioBody" id="studioBody">
+<section class="band air-sec" id="airlines">
+  <div class="wrap">
+    <p class="eyebrow">Choose your airline</p>
+    <h2>Which airline is right for this trip?</h2>
+    <p class="lead">Pick a region. Compare up to three.</p>
+    <div class="regTabs" id="regTabs" role="tablist" aria-label="Region"></div>
+    <div class="tlegend"><span><span class="pill full">Full-service</span>bag, meals and seat included</span><span><span class="pill hybrid">Hybrid</span>choose a fare with or without extras</span><span><span class="pill budget">Budget</span>low fare, pay for every extra</span></div>
+    <div class="airGrid" id="airGrid"></div>
+    <div class="cmp" id="cmp" aria-live="polite"></div>
+    <p class="note2">Ratings are our planners' general guide. Routes, planes and fare rules change by season; your planner confirms what is flying before you book.</p>
+  </div>
+</section>
+<section class="band" id="fares">
+  <div class="wrap">
+    <p class="eyebrow">Budget or full-service?</p>
+    <h2>The cheapest ticket isn't always the cheapest trip</h2>
+    
+    <div class="fareGrid">
+      <div class="ftable"><table>
+        <thead><tr><th scope="col"></th><th scope="col">Budget</th><th scope="col">Hybrid</th><th scope="col">Full-service</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Checked bag</th><td><span class="mk2 n">✕</span>Paid extra</td><td><span class="mk2 p">~</span>On some fares</td><td><span class="mk2 y">✓</span>Usually included</td></tr>
+          <tr><th scope="row">Seat choice</th><td><span class="mk2 n">✕</span>Paid, or random</td><td><span class="mk2 p">~</span>Depends on fare</td><td><span class="mk2 y">✓</span>Free at check-in</td></tr>
+          <tr><th scope="row">Meals</th><td><span class="mk2 n">✕</span>Buy on board</td><td><span class="mk2 p">~</span>Some fares</td><td><span class="mk2 y">✓</span>Included</td></tr>
+          <tr><th scope="row">Entertainment</th><td><span class="mk2 n">✕</span>Bring your own</td><td><span class="mk2 p">~</span>Varies</td><td><span class="mk2 y">✓</span>Seat-back screens</td></tr>
+          <tr><th scope="row">Date changes</th><td><span class="mk2 n">✕</span>Fee + fare difference</td><td><span class="mk2 p">~</span>Fee on cheap fares</td><td><span class="mk2 y">✓</span>Flexible fares available</td></tr>
+          <tr><th scope="row">Legroom</th><td><span class="mk2 n">✕</span>Tightest</td><td><span class="mk2 p">~</span>Standard</td><td><span class="mk2 y">✓</span>Standard or better</td></tr>
+          <tr><th scope="row">Best for</th><td>Short trips, light bags</td><td>Mid-range trips</td><td>Long-haul, families, big bags</td></tr>
+        </tbody></table></div>
+      <div class="calc">
+        <h3>True-cost check</h3>
+        <p>Example fares in US dollars, to show how extras add up. These are not live prices.</p>
+        <label>Route<select id="cRoute"></select></label>
+        <div class="toggles" id="cTog" role="group" aria-label="Extras you need"></div>
+        <div id="cBars"></div>
+        <div class="ckey"><span><i class="seg-base"></i>Fare</span><span><i class="seg-bag"></i>Bag</span><span><i class="seg-seat"></i>Seat</span><span><i class="seg-meal"></i>Meal</span><span><i class="seg-chg"></i>Change</span><span><i class="seg-full"></i>All-in fare</span></div>
+        <div class="verdict" id="cVerdict" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band seatSec" id="seats">
+  <div class="wrap">
+    <div class="seatTop">
+      <div><p class="eyebrow">Best seats on board</p><h2 id="seatTitle">Seat guide</h2></div>
+      <label>Airline<select id="seatAir"></select></label>
+    </div>
+    <div class="prios" id="prios" role="group" aria-label="What matters most to you?"></div>
+    <p class="prioNote" id="prioNote" aria-live="polite"></p>
+    <div class="seatGrid">
+      <div class="planeBox"><div class="plane" id="plane"></div></div>
+      <aside class="sinfo" id="sinfo" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+<section class="band" id="planning">
+  <div class="wrap">
+    <p class="eyebrow">How to plan a flight</p>
+    <h2>The best way to plan, in six steps</h2>
+    
+    <div class="steps"><div class="track" id="track" role="tablist" aria-label="Planning steps"></div><div class="stepBody" id="stepBody"></div></div>
+  </div>
+</section>
+    </div>
+  </div>
+</div>
+
+<div class="dock2" id="dock" aria-live="polite">
+ <div class="pass">
+  <div class="pRoute"><div><small id="pFromL">From</small><b id="pFrom">CMB</b></div><svg><use href="#i-plane"/></svg><div><small id="pToL">To</small><b id="pTo">???</b></div></div>
+  <div class="pFields" id="pFields"></div>
+  <div class="pGo"><button class="btn acc" type="button" data-sheet="">Send to a planner <svg><use href="#i-arrow"/></svg></button><button class="x" type="button" id="dockX" aria-label="Hide boarding pass">✕</button></div>
+ </div>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="sheetBox" id="sheetBox"></div></div>
+
+<button class="adCard" id="adCard" type="button" aria-label="Watch the Bingo app video from Deima Travels"><video muted loop playsinline autoplay preload="metadata" aria-hidden="true"><source src="videos/bingo-ad.mp4" type="video/mp4"></video><span class="adLab">Ad · New app</span><span class="adFoot"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="11"/><path d="M10 8l6 4-6 4z" fill="#0F1B38"/></svg>Bingo by Deima</span></button>
+<button class="adX" id="adX" type="button" aria-label="Hide ad">×</button>
+<div class="adM" id="adM" hidden role="dialog" aria-modal="true" aria-label="Bingo app video"><div class="adBox"><span class="adBrand">Bingo · a Deima Travels app</span><button class="adClose" type="button" aria-label="Close video">×</button><video id="adVideo" controls playsinline preload="none"><source src="videos/bingo-ad.mp4" type="video/mp4"></video></div></div>
+
+<script src="lkpath.js"></script>
+<script src="quote.js?v=2"></script>
+<script src="builder.js?v=7"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="explore.js?v=20"></script>
+<script src="packages.js?v=10"></script>
+<script src="journey.js?v=4"></script>
+<script src="i18n.js?v=17"></script>
+</body>
+</html>
