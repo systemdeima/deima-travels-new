@@ -1173,3 +1173,7 @@ body[data-mode=island] .planB .office{background:rgba(3,40,38,.55)}
  .rail2{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
 }
 body[data-mode=island] #packGrid .pk[data-zone=world],body[data-mode=world] #packGrid .pk[data-zone=island]{display:none!important}
+.pForm .planForm{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.pForm .planForm .f:first-child{grid-column:1/-1!important}
+.pForm .planForm .btn{grid-column:auto!important;align-self:end}
+@media(max-width:980px){.pForm .planForm .btn{grid-column:1/-1!important}}
