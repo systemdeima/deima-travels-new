@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=43">
 <link rel="stylesheet" href="builder.css?v=43">
 <link rel="stylesheet" href="explore.css?v=43">
-<link rel="stylesheet" href="journey.css?v=70">
+<link rel="stylesheet" href="journey.css?v=71">
 </head>
 <body data-mode="gate">
 <!-- icon sprite -->
@@ -96,7 +96,7 @@
  </header>
  <div class="gHead">
   <p class="eyebrow"><span lang="si">ආයුබෝවන්</span><i></i><span lang="ta">வணக்கம்</span><i></i><span>Welcome</span></p>
-  <h1>Leaving the island,<br> <em>or landing on it?</em></h1>
+  <h1>Leaving the island,<br><em>or landing on it?</em></h1>
   <p class="gSub">Choose your direction. One team in Colombo takes care of the rest, from the first idea to the flight home.</p>
  </div>
  <div class="doors">
@@ -154,7 +154,7 @@
   <div class="topR">
    <div class="lang"><svg><use href="#i-globe"/></svg><select class="langPick" id="langSel" aria-label="Language" translate="no"><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></div>
    <div class="clock" translate="no"><small id="tzName">LOCAL</small><b id="localTime">--:--</b><small id="localDate"></small></div>
-   <a class="btn line myTrip" href="https://deimagroup.pages.dev/traveller" target="_blank" rel="noopener" data-trav><svg><use href="#i-pass"/></svg><span>My trip</span></a>
+   <a class="btn line myTrip" title="My trip (Deima Traveller app)" aria-label="My trip" href="https://deimagroup.pages.dev/traveller" target="_blank" rel="noopener" data-trav><svg><use href="#i-pass"/></svg><span>My trip</span></a>
    <button class="btn acc" type="button" data-sheet="">Plan your trip <svg><use href="#i-arrow"/></svg></button>
    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -168,23 +168,21 @@
   <div class="hIn">
    <div class="hL">
     <span class="quip">Bags out, Sri Lanka!</span>
-    <h1>The world is<br> <em>waiting for you</em></h1>
+    <h1>The world is<br><em>waiting for you</em></h1>
     <p class="sub">Flights, visas and holidays abroad, arranged by one team at home. Tell us the basics and we ask only what we need.</p>
+    <form class="finder glass" data-finder="world">
+     <label><span class="fi"><svg><use href="#i-spark"/></svg></span><span class="ft"><small>I need</small><select name="m"></select></span></label>
+     <label><span class="fi"><svg><use href="#i-cal"/></svg></span><span class="ft"><small>When</small><select name="w"></select></span></label>
+     <label><span class="fi"><svg><use href="#i-user"/></svg></span><span class="ft"><small>Travellers</small><select name="p"></select></span></label>
+     <button class="go" type="submit"><span>Start</span><svg><use href="#i-arrow"/></svg></button>
+    </form>
    </div>
    <div class="hR">
     <span class="kick">Featured escapes</span>
     <div class="dots dCards" role="group" aria-label="Choose the view"></div>
    </div>
   </div>
- </section>
- <section class="ivoryFind wFind">
-  <form class="finder ivory" data-finder="world">
-   <label><span class="fi"><svg><use href="#i-spark"/></svg></span><span class="ft"><small>I need</small><select name="m"></select></span></label>
-   <label><span class="fi"><svg><use href="#i-cal"/></svg></span><span class="ft"><small>When</small><select name="w"></select></span></label>
-   <label><span class="fi"><svg><use href="#i-user"/></svg></span><span class="ft"><small>Travellers</small><select name="p"></select></span></label>
-   <button class="go" type="submit"><span>Start</span><svg><use href="#i-arrow"/></svg></button>
-  </form>
-  <div class="stats"><span><svg><use href="#i-globe"/></svg><span><b data-stat="countries">18</b><small>Country guides</small></span></span><span><svg><use href="#i-clock"/></svg><span><b>Same day</b><small>Replies, Mon–Sat</small></span></span><span><svg><use href="#i-plane"/></svg><span><b>15</b><small>Airlines compared</small></span></span><span class="nowChip"><svg><use href="#i-pin"/></svg><span><b class="nowName"></b><small class="nowSub"></small></span></span></div>
+  <div class="stats glass"><span><svg><use href="#i-globe"/></svg><span><b data-stat="countries">18</b><small>Country guides</small></span></span><span><svg><use href="#i-clock"/></svg><span><b>Same day</b><small>Replies, Mon–Sat</small></span></span><span><svg><use href="#i-plane"/></svg><span><b>15</b><small>Airlines compared</small></span></span><span class="nowChip"><svg><use href="#i-pin"/></svg><span><b class="nowName"></b><small class="nowSub"></small></span></span></div>
  </section>
  <section class="band planBand" id="plan-world">
   <div class="wrap mGrid">
@@ -202,7 +200,7 @@
   <div class="hIn">
    <div class="hL">
     <p class="script">Ayubowan</p>
-    <h1>Discover<br> <em>Sri Lanka</em></h1>
+    <h1>Discover<br><em>Sri Lanka</em></h1>
     <p class="tagline">The pearl of the Indian Ocean</p>
     <svg class="orn" aria-hidden="true"><use href="#m-orn"/></svg>
     <p class="sub">Tea hills, leopards and endless beaches. A local planner shapes every stop: driver, hotels, safaris and the right season.</p>
@@ -381,7 +379,7 @@
 <section class="planB" id="contact">
  <div class="planBg"><img src="https://images.unsplash.com/photo-1559038300-07cb5d6c3d27?auto=format&fit=crop&w=2000&q=70" alt="" class="islandShow" onerror="this.src='videos/ella.jpg'"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=2000&q=70" alt="" class="worldShow" onerror="this.src='videos/maldives.jpg'"></div>
  <div class="wrap planGrid">
-  <div class="pTalk"><span class="kick">Plan your trip · Say hello</span><h2>Your next journey<br> <em>starts here</em></h2><p>Tell us your dream and we'll shape the trip around it. Free quotes, back the same working day.</p><span class="quip">Let's go!</span>
+  <div class="pTalk"><span class="kick">Plan your trip · Say hello</span><h2>Your next journey<br><em>starts here</em></h2><p>Tell us your dream and we'll shape the trip around it. Free quotes, back the same working day.</p><span class="quip">Let's go!</span>
    <div class="hActs"><button class="btn acc" type="button" data-sheet="">Start an enquiry <svg><use href="#i-arrow"/></svg></button><a class="btn wa" href="https://wa.me/94110000000" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp us</a></div>
    <div class="offices">
     <div class="office"><span class="cIc b"><svg><use href="#i-pin"/></svg></span><span><b>Head office, Colombo</b>No 483, Galle Road, Colombo 3</span></div>
@@ -524,14 +522,14 @@
 <div class="adM" id="adM" hidden role="dialog" aria-modal="true" aria-label="Bingo app video"><div class="adBox"><span class="adBrand">Bingo · a Deima Travels app</span><button class="adClose" type="button" aria-label="Close video">×</button><video id="adVideo" controls playsinline preload="none"><source src="videos/bingo-ad.mp4" type="video/mp4"></video></div></div>
 
 <script src="lkpath.js"></script>
-<script src="quote.js?v=44"></script>
+<script src="quote.js?v=45"></script>
 <script src="builder.js?v=43"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="explore.js?v=43"></script>
 <script src="packages.js?v=43"></script>
-<script src="journey.js?v=67"></script>
-<script src="tour.js?v=3" defer></script>
-<script src="i18n.js?v=45"></script>
+<script src="journey.js?v=68"></script>
+<script src="tour.js?v=4" defer></script>
+<script src="i18n.js?v=46"></script>
 </body>
 </html>

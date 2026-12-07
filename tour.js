@@ -10,7 +10,7 @@ const SETS={
   {t:['.gNav .lang'],h:'English, 日本語 or 한국어',p:'Switch language here and the whole journey switches with you.'},
   {t:['.gNav .btn','.appNav [data-sheet]','.appNav'],h:'A real planner, on standby',p:'Stuck at any point? Our Colombo team replies, usually before your tea cools.'}
  ],
- world:[{t:['.wFind .finder','#plan-world'],h:'Start with the essentials',p:'Tell us where from, where to and when. We handle the fine print: fares, visas and the seat with the better view.'}],
+ world:[{t:['#world .finder','#plan-world'],h:'Start with the essentials',p:'Tell us where from, where to and when. We handle the fine print: fares, visas and the seat with the better view.'}],
  island:[{t:['.ivoryFind .finder','#plan-island'],h:'Sri Lanka, built your way',p:'Choose your days and interests. We draw the route and send a driver who knows the shortcuts.'}]
 };
 const KEY='deimaTour';
