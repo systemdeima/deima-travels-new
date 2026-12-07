@@ -1398,3 +1398,59 @@ body[data-mode=island] .tripApp .taFeat li{background:#ECFBF7}
 .top .lang{width:136px}
 @media(max-width:2100px){.top .clock{display:none!important}}
 .top .nav{overflow:visible;min-width:max-content}
+/* ===== v9: My trip panel (Deima Traveller account inside the website) ===== */
+.mtOv{position:fixed;inset:0;z-index:9000;background:rgba(8,18,44,.45);display:flex;justify-content:flex-end}
+.mtOv[hidden]{display:none}
+html.mtOpen{overflow:hidden}
+.mtBox{width:min(480px,100%);height:100%;background:#F4F8FF;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(8,18,44,.25);animation:mtIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes mtIn{from{transform:translateX(40px);opacity:0}}
+.mtTop{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--grad,#1E6FE8);color:#fff;padding-top:max(14px,env(safe-area-inset-top))}
+body[data-mode=island] .mtTop{background:linear-gradient(135deg,#0F766E,#0E9F6E)}
+.mtTitle{display:grid;grid-template-columns:auto auto;column-gap:10px;align-items:center}.mtTitle svg{grid-row:span 2;width:28px;height:28px;padding:5px;border-radius:9px;background:rgba(255,255,255,.18)}
+.mtTitle b{font:800 17px var(--hf)}.mtTitle small{font:500 12px var(--bf);opacity:.85}
+.mtX{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:16px;cursor:pointer}
+.mtTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px;background:#fff;border-bottom:1px solid #DCE6F7}
+.mtTabs[hidden]{display:none}
+.mtTabs button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;border-radius:12px;padding:7px 4px;color:#5B6B86;font:600 11.5px var(--bf);cursor:pointer;line-height:1.15;text-align:center}
+.mtTabs svg{width:20px;height:20px}
+.mtTabs button[aria-pressed=true]{background:#EAF2FF;color:#1E6FE8}
+body[data-mode=island] .mtTabs button[aria-pressed=true]{background:#E6F7F3;color:#0F766E}
+.mtBody{flex:1;overflow:auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom));display:grid;gap:12px;align-content:start;-webkit-overflow-scrolling:touch}
+.mtHero{border-radius:18px;padding:16px;background:linear-gradient(135deg,#0B1B3F,#1E3A8A);color:#fff}
+.mtHero .mtRef{display:inline-block;font:700 11px var(--bf);letter-spacing:.06em;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+.mtHero b{display:block;font:800 20px/1.2 var(--hf)}.mtHero p{margin:6px 0 0;opacity:.9;font-size:14px}.mtHero strong{color:#FCD34D}
+.mtCard{background:#fff;border:1px solid #DCE6F7;border-radius:16px;padding:14px}
+.mtCard h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:800 15px var(--hf);color:#0B1B3F}.mtCard h4 svg{width:18px;height:18px;color:#1E6FE8}
+.mtCard p{margin:0 0 4px;color:#0B1B3F;font-size:14px}.mtCard small{color:#5B6B86;font-size:12.5px;line-height:1.4}
+.mtRow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EEF2F8}.mtRow:first-of-type{border-top:0}
+.mtGrow{flex:1;min-width:0;display:grid}.mtGrow b{font:700 14px var(--bf);color:#0B1B3F}.mtGrow small{display:block}
+.mtAv{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#EAF2FF;color:#1E6FE8;font:800 12px var(--bf);flex:none}
+.mtBtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1E6FE8;color:#fff;flex:none;text-decoration:none}
+.mtBtn svg{width:17px;height:17px}.mtBtn.wa{background:#25D366;color:#063b1b}.mtBtn.txt{width:auto;border-radius:999px;padding:0 14px;font:700 14px var(--bf)}
+.mtChip{font:700 11.5px var(--bf);border-radius:999px;padding:3px 9px;background:#EEF2F8;color:#33415C;white-space:nowrap}
+.mtChip.ok{background:#DCFCE7;color:#166534}.mtChip.warn{background:#FEF3C7;color:#92400E}
+.mtDot{width:9px;height:9px;border-radius:50%;flex:none}.mtDot.ok{background:#16A34A}.mtDot.warn{background:#F59E0B}
+.mtDue{margin-top:8px!important}
+.mtKv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #EEF2F8;font-size:14px}.mtKv:first-child{border-top:0}.mtKv span{color:#5B6B86}
+.mtPre{white-space:pre-wrap}
+.mtSub{font:600 13px var(--bf);color:#33415C}
+.mtDay{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;background:#fff;border:1px solid #DCE6F7;border-radius:14px;padding:12px}
+.mtDay i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#EAF2FF;color:#1E6FE8;font:800 13px var(--bf);font-style:normal}
+.mtDay.now{border-color:#1E6FE8;box-shadow:0 0 0 2px rgba(30,111,232,.15)}.mtDay.now i{background:#1E6FE8;color:#fff}
+.mtDay b{font:700 14px var(--bf);color:#0B1B3F}.mtDay p{margin:3px 0;font-size:13.5px;color:#33415C}.mtDay small{color:#5B6B86;font-size:12.5px}
+.mtLink{display:table;margin-top:8px;font:700 13.5px var(--bf);color:#1E6FE8;text-decoration:none}
+.mtMuted{color:#5B6B86!important;font-size:13.5px}.mtCenter{text-align:center;padding:30px 0}
+.mtSign{background:#fff;border:1px solid #DCE6F7;border-radius:18px;padding:20px;display:grid;gap:10px}
+.mtSign h3{margin:0;font:800 20px var(--hf);color:#0B1B3F}
+.mtForm{display:grid;gap:10px}.mtForm label{display:grid;gap:5px}.mtForm label span{font:600 13px var(--bf);color:#33415C}
+.mtForm input{height:46px;border:1px solid #C9D6EA;border-radius:12px;padding:0 12px;font:500 15px var(--bf);color:#0B1B3F;background:#fff}
+.mtForm input:focus{outline:none;border-color:#1E6FE8;box-shadow:0 0 0 3px rgba(30,111,232,.18)}
+.mtErr{color:#B91C1C;font:600 13px var(--bf);margin:0;min-height:0}.mtErr:empty{display:none}
+.mtSign .btn{width:100%}
+.mtAlt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.mtAlt a{font:700 13px var(--bf);color:#1E6FE8;text-decoration:none}
+.mtFine{font-size:12px;color:#5B6B86;margin:0}
+.mtFoot{display:flex;justify-content:center;gap:22px;padding-top:4px}
+.mtLinkBtn{border:0;background:none;color:#5B6B86;font:600 13px var(--bf);cursor:pointer;text-decoration:underline}
+.mtBadge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#F59E0B;color:#0B1B3F;font:800 10.5px/20px var(--bf);font-style:normal;text-align:center;box-shadow:0 0 0 2px #fff}
+.appNav a[data-trav-open]{position:relative}.appNav .mtBadge{top:2px;right:calc(50% - 22px)}
+@media(max-width:760px){.mtBox{width:100%;animation-name:mtUp}@keyframes mtUp{from{transform:translateY(30px);opacity:0}}}

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=43">
 <link rel="stylesheet" href="builder.css?v=43">
 <link rel="stylesheet" href="explore.css?v=43">
-<link rel="stylesheet" href="journey.css?v=771">
+<link rel="stylesheet" href="journey.css?v=8771">
 </head>
 <body data-mode="gate">
 <!-- icon sprite -->
@@ -154,7 +154,7 @@
   <div class="topR">
    <div class="lang"><svg><use href="#i-globe"/></svg><select class="langPick" id="langSel" aria-label="Language" translate="no"><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></div>
    <div class="clock" translate="no"><small id="tzName">LOCAL</small><b id="localTime">--:--</b><small id="localDate"></small></div>
-   <a class="btn line myTrip" title="My trip (Deima Traveller app)" aria-label="My trip" href="https://deimagroup.pages.dev/traveller" target="_blank" rel="noopener" data-trav><svg><use href="#i-pass"/></svg><span>My trip</span></a>
+   <a class="btn line myTrip" title="My trip" aria-label="My trip" href="https://deimagroup.pages.dev/traveller" data-trav-open><svg><use href="#i-pass"/></svg><span>My trip</span></a>
    <button class="btn acc" type="button" data-sheet="">Plan your trip <svg><use href="#i-arrow"/></svg></button>
    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -345,9 +345,9 @@
  <div class="wrap taIn">
   <div class="taL">
    <span class="kick">Already booked?</span>
-   <h2>Manage your trip in <em>Deima Traveller</em></h2>
-   <p class="lead">Once you book, your whole trip lives in one app: day-by-day plan, hotels and pickups, your driver or guide, and help in one tap.</p>
-   <div class="hActs"><a class="btn acc" href="https://deimagroup.pages.dev/traveller" target="_blank" rel="noopener" data-trav>Open Deima Traveller <svg><use href="#i-arrow"/></svg></a><a class="btn line" href="https://deimagroup.pages.dev/traveller?activate=1" target="_blank" rel="noopener" data-trav>First time? Activate with your code</a></div>
+   <h2>Your trip, <em>right here</em></h2>
+   <p class="lead">Once you book, your whole trip is right here under My trip: day-by-day plan, hotels and pickups, your driver or guide, and help in one tap. Same account as the Deima Traveller app.</p>
+   <div class="hActs"><a class="btn acc" href="https://deimagroup.pages.dev/traveller" data-trav-open>Open My trip <svg><use href="#i-arrow"/></svg></a><a class="btn line" href="https://deimagroup.pages.dev/traveller?activate=1" target="_blank" rel="noopener" data-trav>First time? Activate with your code</a></div>
    <p class="taNote">Your activation code arrives by e-mail from Deima Travels after you book.</p>
   </div>
   <ul class="taFeat">
@@ -415,7 +415,7 @@
  <div class="newsBox"><span><b>Get exclusive travel deals</b><small>New trips, fare drops and offers on WhatsApp. No spam.</small></span><a class="btn acc" href="https://wa.me/94110000000?text=Hi%20Deima%20Travels%2C%20please%20add%20me%20to%20your%20travel%20deals%20list." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Send me deals</a></div>
  <div class="foot">
   <div class="fBrand"><img src="assets/deima-logo-white.png?v=1" alt="Deima Travels" width="150" height="48"><p>Flights, visas, holidays and Sri Lanka tours, planned by one team in Colombo.</p></div>
-  <div class="fCol"><b>Quick links</b><button type="button" data-app>Get the app</button><button type="button" data-tour>Show me around</button><a href="https://deimagroup.pages.dev/traveller" target="_blank" rel="noopener" data-trav>My trip (Deima Traveller)</a><button type="button" data-home>Start again</button><button type="button" data-mode-go="world">Going abroad</button><button type="button" data-mode-go="island">Visiting Sri Lanka</button><button type="button" data-sheet="">Get a quote</button></div>
+  <div class="fCol"><b>Quick links</b><button type="button" data-app>Get the app</button><button type="button" data-tour>Show me around</button><a href="https://deimagroup.pages.dev/traveller" data-trav-open>My trip</a><button type="button" data-home>Start again</button><button type="button" data-mode-go="world">Going abroad</button><button type="button" data-mode-go="island">Visiting Sri Lanka</button><button type="button" data-sheet="">Get a quote</button></div>
   <div class="fCol"><b>Destinations</b><button type="button" data-guide="mv">Maldives</button><button type="button" data-guide="th">Thailand</button><button type="button" data-guide="ae">Dubai</button><button type="button" data-guide="jp">Japan</button><button type="button" data-guide="lk">Sri Lanka</button></div>
   <div class="fCol"><b>Contact us</b><span>+94 11 000 0000</span><span>travels@deimagroup.com</span><span>No 483, Galle Road, Colombo 3</span></div>
  </div>
@@ -504,7 +504,7 @@
  <button type="button" data-mode-go="world"><svg><use href="#i-plane"/></svg><span>Abroad</span></button>
  <button type="button" data-mode-go="island"><svg><use href="#m-lotus"/></svg><span>Sri Lanka</span></button>
  <button type="button" data-sheet="" class="mid"><svg><use href="#i-spark"/></svg><span>Plan</span></button>
- <a href="https://deimagroup.pages.dev/traveller" target="_blank" rel="noopener" data-trav><svg><use href="#i-pass"/></svg><span>My trip</span></a>
+ <a href="https://deimagroup.pages.dev/traveller" data-trav-open><svg><use href="#i-pass"/></svg><span>My trip</span></a>
  <a href="https://wa.me/94110000000" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>Chat</span></a>
 </nav>
 <div class="appHint" id="appHint" hidden role="dialog" aria-label="Install the Deima Travels app"><div class="ahBox"><img src="assets/app/icon-192.png?v=2" alt="" width="56" height="56"><div><b>Get the Deima Travels app</b><p id="ahText">Add it to your home screen: it opens full screen, loads fast and keeps your trip saved.</p></div><div class="ahActs"><button type="button" class="btn sm" id="ahGo">Install</button><button type="button" class="btn line sm" id="ahX">Not now</button></div></div></div>
@@ -529,7 +529,8 @@
 <script src="explore.js?v=43"></script>
 <script src="packages.js?v=43"></script>
 <script src="journey.js?v=68"></script>
+<script src="mytrip.js?v=2" defer></script>
 <script src="tour.js?v=4" defer></script>
-<script src="i18n.js?v=46"></script>
+<script src="i18n.js?v=946"></script>
 </body>
 </html>
