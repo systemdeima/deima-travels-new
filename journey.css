@@ -1009,3 +1009,9 @@ body[data-mode=island] [id],body[data-mode=island] .stage{scroll-margin-top:64px
 body[data-mode] .tline .kick,body[data-mode=world] .tripsB .kick,body[data-mode] .planB .kick{color:var(--onDark)}
 .ivoryFind .stats small{color:var(--soft)!important}.ivoryFind .stats b{color:var(--ink)}
 .iHero .hR.frames{width:100%;max-width:660px;justify-self:end}
+.iHero .hIn{max-width:1440px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.iHero .hR.frames{max-width:780px;height:min(74vh,680px)}
+.frame.f1{width:35%!important;top:18%}
+.frame.f2{width:42%!important;left:29%;top:2%}
+.frame.f3{width:35%!important;top:26%}
+@media(max-width:1180px){.iHero .hR.frames{height:min(62vh,520px)}}
