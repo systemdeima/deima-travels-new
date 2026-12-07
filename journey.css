@@ -1177,3 +1177,148 @@ body[data-mode=island] #packGrid .pk[data-zone=world],body[data-mode=world] #pac
 .pForm .planForm .f:first-child{grid-column:1/-1!important}
 .pForm .planForm .btn{grid-column:auto!important;align-self:end}
 @media(max-width:980px){.pForm .planForm .btn{grid-column:1/-1!important}}
+
+/* =================================================================== v6: EVERY PANEL VISIBLE AT ONCE
+   No sideways rails. Cards shrink instead: two size systems, one for the website (>=981px) and one for the app/phone
+   (<=760px), with a tablet step in between. The start page always fits one screen. */
+
+/* ---------- start page: exactly one screen, PC and phone ---------- */
+.gate{height:100svh;min-height:560px;max-height:100svh}
+.gHead{padding-top:clamp(10px,2.4vh,30px)}
+.gHead h1{font-size:clamp(32px,min(5vw,7.2vh),70px)}
+.gSub{margin-top:clamp(6px,1.4vh,14px);font-size:clamp(14px,1.9vh,17px)}
+.doors{flex:1 1 auto;min-height:0;padding-top:clamp(22px,4vh,46px);padding-bottom:0;align-items:stretch}
+.door{aspect-ratio:auto!important;height:100%;min-height:0}
+.gQuick{margin:clamp(12px,2.4vh,26px) auto clamp(12px,2.4vh,26px);flex:none}
+.gQuick button{min-height:0;padding:clamp(8px,1.4vh,16px) 18px}
+@media(max-width:760px){
+ .gate{height:calc(100svh - 72px - env(safe-area-inset-bottom));min-height:0}
+ .isApp .gate{height:calc(100svh - 72px - env(safe-area-inset-bottom))}
+ .gNav{margin:10px 12px 0;padding:6px 6px 6px 12px}.gNav .lang{min-height:36px}.gNav .lang select{min-height:32px;font-size:13px}.gNav .btn{height:36px!important;min-height:36px!important;padding:0 12px}
+ .gHead{padding:8px 16px 0}.gHead .eyebrow{margin-bottom:4px;font-size:10px}.eyebrow [lang=si],.eyebrow [lang=ta]{font-size:12px}
+ .gHead h1{font-size:clamp(24px,7.4vw,32px);line-height:1.02}
+ .gSub{display:none}
+ .doors{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:1fr 1fr;gap:10px;padding:12px 12px 0}
+ .door{border-radius:20px!important}.door .quip{top:10px;left:10px;font-size:11px;padding:5px 10px 5px 8px}.door .quip::before{width:14px;height:14px}
+ .dNow{top:10px!important;right:10px!important;font-size:9px;padding:4px 8px}
+ .dBody{padding:12px 14px 14px;gap:2px}.dWay{font-size:9px}.dBody b{font-size:clamp(20px,6vw,26px)!important}.dSub{font-size:12px}
+ .dCta{height:36px!important;min-height:36px!important;font-size:13px;margin-top:6px;padding:0 14px}
+ .gQuick{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin:10px 12px;width:auto;border-radius:16px}
+ .gQuick button{flex-direction:column;gap:4px;padding:8px 4px!important;text-align:center;justify-content:center}
+ .gQuick .qi{width:30px;height:30px}.gQuick .qi svg{width:14px;height:14px}
+ .gQuick b{font-size:10.5px;line-height:1.15}.gQuick small{display:none}
+}
+@media(max-width:760px) and (max-height:700px){.gHead h1{font-size:22px}.door .quip{display:none}}
+
+/* ---------- packages: all cards in one view ---------- */
+#packGrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px;overflow:visible!important;margin:8px 0 0!important;padding:0!important}
+#packGrid>.pk,#packGrid>.pk.feat{width:auto!important;grid-column:auto!important;display:flex!important;flex-direction:column}
+body[data-mode=island] #packGrid .pk[data-zone=world],body[data-mode=world] #packGrid .pk[data-zone=island]{display:none!important}
+#packGrid .pk.feat .pkArt{order:0;min-height:0;position:relative;inset:auto}
+#packGrid .pkArt{aspect-ratio:16/9!important;min-height:0!important}
+#packGrid .pkBody,#packGrid .pk.feat .pkBody{padding:12px 14px 14px;gap:7px}
+#packGrid .pkWhere{font-size:10px}
+#packGrid h3,#packGrid .pk.feat h3{font-size:17px!important;line-height:1.15}
+#packGrid .pkMeta{font-size:12px;gap:6px}#packGrid .pkDate{font-size:11px;padding:3px 9px}
+#packGrid .pkPrice{padding:6px 10px;border-radius:10px}#packGrid .pkPrice small{font-size:10px}#packGrid .pkPrice b,#packGrid .pk.feat .pkPrice b{font-size:17px!important}
+#packGrid .pkAir{font-size:11px;gap:5px}#packGrid .pkAir img,#packGrid .pkAir .lg{height:22px!important;max-width:64px}
+#packGrid .pkIncl{gap:4px}#packGrid .pkIncl span{padding:2px}#packGrid .pkIncl svg{width:20px;height:20px;padding:3px}
+#packGrid .pkStrip{display:none}
+#packGrid .pkActs{margin-top:auto;gap:6px;flex-wrap:wrap;align-items:center}
+#packGrid .pkActs .btn{height:34px!important;min-height:34px!important;padding:0 12px;font-size:12.5px!important}
+#packGrid .pkGo{font-size:12.5px}
+#packGrid .pkRibbon{font-size:9px!important;padding:4px 8px!important}
+#packGrid .xmasTag{right:8px;bottom:8px;padding:4px 8px 4px 6px}#packGrid .xmasTag b{font-size:10px}#packGrid .xmasTag small{font-size:9px}
+.tripsB .lead{margin-bottom:4px}
+.railHead,.railNav{display:none!important}
+/* ---------- other card groups: grids again, compact ---------- */
+@media(max-width:980px){
+ .svcs,.route3,.know,.ents,.tlDays,.matches,.gCards,.offices,.appB .quick{display:grid!important;overflow:visible!important;margin:12px 0 0!important;padding:0!important;gap:8px!important}
+ .svcs>*,.route3>*,.know>*,.ents>*,.tlDays>*,.matches>*,.gCards>*,.offices>*,.appB .quick>*{flex:none!important}
+ .svcs,.know,.ents,.gCards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .route3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .tlDays{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .matches{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #packGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+}
+/* ---------- APP / PHONE size system ---------- */
+@media(max-width:760px){
+ body{font-size:14px}
+ .band{padding:30px 14px}
+ .kick{font-size:10px;margin-bottom:6px}
+ .mHead h2,.tripsHead h2,.isleHead h2,.appGrid h2,.whyGrid h2,.tlHead h2,.planB h2,h2{font-size:24px!important;line-height:1.08}
+ .lead,.mHead p,.tlHead p,.isleHead .lead{font-size:13.5px;margin-top:6px}
+ .wrap{max-width:none}
+ /* heroes */
+ .hIn{padding:20px 14px 12px;gap:16px}
+ .hL h1,.iHero h1{font-size:34px!important}
+ .hL .sub{font-size:14px;margin-top:10px}
+ .script{font-size:28px}.tagline{font-size:15px;margin-top:6px}.orn{margin-top:8px}
+ .hL .quip{font-size:12px;margin-bottom:8px}
+ .hActs{margin-top:14px;gap:8px}.hActs .btn{height:42px!important;min-height:42px!important;padding:0 16px;font-size:14px!important}
+ .finder{margin-top:16px}.finder label{padding:6px 4px}.finder .go{height:42px}
+ .wHero .stats{margin:4px 14px 18px}.wHero .stats b{font-size:14px}.wHero .stats small{font-size:11px}
+ .hFoot{padding:0 14px 70px}
+ .skyline{height:52px}
+ .ivoryFind{padding:0 14px 6px}.ivoryFind .stats b{font-size:13px}.ivoryFind .stats small{font-size:10.5px}
+ /* missions: 3 per row, everything visible */
+ .rail2.missions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;overflow:visible;margin:0!important;padding:4px 0 0!important;gap:8px}
+ .mCard{aspect-ratio:3/4}
+ .mCard .mt{padding:8px}.mCard b,body[data-mode=island] .mCard b{font-size:12px!important;line-height:1.15}
+ .mCard small{display:none}.mCard .rnd{display:none}.mCard .tag{font-size:8px;top:6px;left:6px;padding:3px 6px}
+ body[data-mode=island] .mCard .tag{top:14px}
+ /* stages */
+ .stage{padding:14px 12px;border-radius:16px}.stage .pin{width:32px;height:32px;left:12px;top:14px}.stage .q{padding-left:42px;min-height:32px}
+ .stage h3{font-size:17px!important}.stage .note{font-size:11.5px}
+ .opt{min-height:38px;padding:0 12px;font-size:13px}.opt svg{width:16px;height:16px}
+ /* packages on phones: 2 per row */
+ #packGrid .pkArt{aspect-ratio:4/3!important}
+ #packGrid .pkBody,#packGrid .pk.feat .pkBody{padding:8px 9px 10px;gap:5px}
+ #packGrid .pkWhere{font-size:8.5px;letter-spacing:.06em}
+ #packGrid h3,#packGrid .pk.feat h3{font-size:13.5px!important}
+ #packGrid .pkMeta{font-size:10.5px}#packGrid .pkDate{font-size:9.5px;padding:2px 6px}
+ #packGrid .pkPrice{padding:4px 7px}#packGrid .pkPrice small{font-size:8.5px}#packGrid .pkPrice b,#packGrid .pk.feat .pkPrice b{font-size:12.5px!important}
+ #packGrid .pkAir{font-size:9px}#packGrid .pkAir img,#packGrid .pkAir .lg{height:16px!important;max-width:44px}#packGrid .pkAir span:not(.lg){display:none}
+ #packGrid .pkIncl svg{width:16px;height:16px;padding:2px}
+ #packGrid .pkActs .btn{height:30px!important;min-height:30px!important;padding:0 10px;font-size:11px!important}
+ #packGrid .pkActs .btn.wa{display:none}
+ #packGrid .pkGo{font-size:11px}
+ #packGrid .xmasTag{display:none}
+ .tabs2 button{height:38px;padding:0 12px;font-size:12.5px}
+ /* why / services */
+ .svc{padding:10px!important;flex-direction:column;gap:6px}.svc .cIc{width:30px;height:30px}.svc .cIc svg{width:15px;height:15px}
+ .svc b{font-size:12.5px}.svc p{font-size:11px;line-height:1.35}
+ .route3 li{padding:30px 8px 8px!important}.route3 li::before{left:8px!important;top:6px!important;width:20px!important;height:20px!important;font-size:11px!important}
+ .route3 b{font-size:11.5px}.route3 span{font-size:10.5px}
+ .kCard{padding:10px;gap:8px;flex-direction:column}.kCard .cIc{width:28px;height:28px}.kCard b{font-size:12.5px}.kCard small{font-size:11px}
+ /* signature journey */
+ .tlDays li{padding:8px!important;border-radius:12px}.tlN{width:26px;height:26px;font-size:12px;margin-bottom:4px}
+ .tlDays small{font-size:8.5px}.tlDays b{font-size:11.5px}.tlS{font-size:10.5px}
+ .tline .hActs .btn{flex:1 1 auto}
+ /* map */
+ .mapBox{padding:6px;border-radius:16px}.mapBox svg{max-height:38vh}
+ .filt{padding:8px 10px}.chipsI button{min-height:32px;font-size:12px}.monRow button{min-height:32px;min-width:40px;font-size:11px}
+ .placeCard{grid-template-columns:110px minmax(0,1fr)!important;min-height:0}.placeCard .pic{height:auto;min-height:150px}
+ .placeCard .body{padding:10px;gap:4px}.placeCard h4{font-size:16px}.placeCard p{font-size:12px}.best i{width:18px;height:18px;font-size:9px}.acts span{font-size:10.5px}
+ .routeBox{padding:10px}
+ /* app band */
+ .feats button{padding:10px}.feats b{font-size:12.5px}.feats small{font-size:11px}
+ .appB .quick>*{padding:8px!important}
+ /* plan + contact */
+ .planB{padding:30px 14px}
+ .planB .office{padding:8px 10px;font-size:12px}.planB .office .cIc{width:30px;height:30px}
+ .planForm{padding:12px;gap:8px}.planForm .f span{font-size:10px}.f input,.f select{min-height:42px}
+ .post{min-height:36px;font-size:12px;padding:0 12px}
+ .ent{padding:10px}.ent b{font-size:12.5px}.ent span{font-size:11px}
+ .aboutRow b{font-size:15px}
+ /* footer */
+ .siteFoot{padding:70px 14px 20px;font-size:12.5px}.newsBox{padding:12px 14px}.newsBox b{font-size:15px}
+ .note{font-size:10.5px}
+}
+/* match cards: compact on every screen */
+.matches{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.match .pic{aspect-ratio:16/8}
+.match .body{padding:10px 12px 12px;gap:5px}.match h4{font-size:17px}.match p{font-size:13px;line-height:1.4}
+.why span{font-size:11px;padding:2px 8px}
+.mBtns{gap:6px;padding-top:6px}.mBtns .btn{height:34px!important;min-height:34px!important;padding:0 12px;font-size:12.5px!important}
+@media(max-width:760px){.match .body{padding:8px}.match h4{font-size:14px}.match p{font-size:11.5px}.match .why{display:none}.mBtns .btn{height:30px!important;min-height:30px!important;padding:0 9px;font-size:11px!important}}

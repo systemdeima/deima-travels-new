@@ -608,7 +608,8 @@ function railify(el,head){if(!el||el.classList.contains('hrail'))return;el.class
  pv.onclick=()=>el.scrollBy({left:-step(),behavior:RM?'auto':'smooth'});nx.onclick=()=>el.scrollBy({left:step(),behavior:RM?'auto':'smooth'});
  const upd=()=>{pv.disabled=el.scrollLeft<8;nx.disabled=el.scrollLeft+el.clientWidth>=el.scrollWidth-8;nav.hidden=el.scrollWidth<=el.clientWidth+8};
  el.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,300);el._railUpd=upd}
-railify($('#packGrid'),$('#packages .lead')?(()=>{const h=document.createElement('div');h.className='railHead';$('#packages .lead').after(h);return h})():null);
+// rails retired in v6: every panel is shown at once
+//railify($("#packGrid"),$('#packages .lead')?(()=>{const h=document.createElement('div');h.className='railHead';$('#packages .lead').after(h);return h})():null);
 
 /* =================================================================== INIT */
 renderMissions();renderServices();renderBeyond();renderTimeline();buildMap();initFinders();initPlan();
