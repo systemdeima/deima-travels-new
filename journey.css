@@ -885,3 +885,75 @@ body[data-mode=world] .sendBox .reach button{background:#fff}
 body[data-mode=island] .tripsB .pkIncl svg{background:var(--grad)!important;color:#fff!important}
 .tripsB .pkIncl svg{background:var(--grad);color:#fff}
 html[lang=ja] .hL h1{font-size:clamp(40px,4.4vw,70px)}
+
+/* =================================================================== v4.3: contrast, sizing, alignment, app
+   Contrast: accent words use a deeper gradient on light backgrounds and a lighter one on dark/photo backgrounds;
+   small labels use a darker accent; every glass panel over a photo is a dark tint so white text keeps >= 4.5:1. */
+:root{--accText:#1561D6;--gradL:linear-gradient(90deg,#1E6BFF,#0E7FC2);--gradD:linear-gradient(90deg,#38BDF8,#67E8F9)}
+body[data-mode=island]{--accText:#0A7069;--gradL:linear-gradient(90deg,#0B8A84,#15803D);--gradD:linear-gradient(90deg,#5EEAD4,#86EFAC)}
+html[lang=ja] body{--accText:#C2255C;--gradL:linear-gradient(90deg,#C2255C,#E64980);--gradD:linear-gradient(90deg,#FFA8C5,#FFC9DE)}
+html[lang=ja] body[data-mode=island]{--accText:#C2410C;--gradL:linear-gradient(90deg,#C2410C,#E8590C);--gradD:linear-gradient(90deg,#FFC078,#FFE066)}
+html[lang=ko] body{--accText:#0B7A5C;--gradL:linear-gradient(90deg,#1864AB,#0B7A5C);--gradD:linear-gradient(90deg,#74C0FC,#96F2D7)}
+html[lang=ko] body[data-mode=island]{--accText:#C92A2A;--gradL:linear-gradient(90deg,#C92A2A,#1864AB);--gradD:linear-gradient(90deg,#FFA8A8,#A5D8FF)}
+h1 em,h2 em,h3 em,.grad{background:var(--gradL);-webkit-background-clip:text;background-clip:text}
+.pHero h1 em,.gate[data-look=dark] h1 em,body[data-mode=world] .tripsB h2 em,.tline h2 em,.planB h2 em,.planB h2 em{background:var(--gradD);-webkit-background-clip:text;background-clip:text}
+.kick,.eyebrow,body[data-mode=island] .kick{color:var(--accText)}
+body[data-mode=world] .tripsB .kick,.tline .kick,.planB .kick,body[data-mode=island] .planB .kick{color:var(--onDark)}
+.lab,.placeCard .reg,.finder.ivory .ft small{color:var(--accText)}
+.stage .note,body[data-mode=island] .stage .note{color:var(--accText)}
+.stage .ans button,body[data-mode=island] .stage .ans button,.btn.line,.tripsB .pkGo,body[data-mode=island] .tripsB .pkGo{color:var(--accText)!important}
+.btn.line{box-shadow:inset 0 0 0 1.5px var(--accText)}
+/* photo panels: dark glass */
+.dc,.stats.glass,.iHero .nowChip,.iHero .hL .quip,.planB .quip,.whyNote,.planForm{background:rgba(6,18,48,.5)!important;border-color:rgba(255,255,255,.22)!important}
+body[data-mode=island] .iHero .nowChip,body[data-mode=island] .iHero .hL .quip,body[data-mode=island] .planB .quip,body[data-mode=island] .whyNote,body[data-mode=island] .planForm{background:rgba(3,40,38,.55)!important}
+.dc[aria-current=true]{background:rgba(6,18,48,.72)!important;border-color:#fff!important}
+.dc small,.stats small{color:rgba(255,255,255,.82);opacity:1}
+.hL .sub,.tagline,.gSub,.dSub,.pHero .eyebrow{text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.gate:not([data-look=dark]) .gSub{text-shadow:none;color:#3B4A68}
+.hL .sub{color:rgba(255,255,255,.92)}
+.frame figcaption{background:linear-gradient(0deg,rgba(3,30,30,.92),transparent);font-size:13px}
+.mCard::after{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(4,14,40,.55) 55%,rgba(4,14,40,.92) 100%)}
+body[data-mode=island] .mCard::after{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(3,36,34,.55) 55%,rgba(3,36,34,.92) 100%)}
+.dCard::after{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(3,36,34,.92))}
+.match .fly,.dCard .fly,.dNow{background:rgba(6,18,48,.62)}
+.tlS{color:rgba(255,255,255,.85)}.tline p{color:rgba(255,255,255,.85)!important}
+.tripsB .lead{color:rgba(255,255,255,.8)}body[data-mode=island] .tripsB .lead{color:var(--soft)}
+.tripsB .pk .pkWhere,.tripsB .pk .pkMeta{color:rgba(255,255,255,.8)!important}
+.siteFoot{color:rgba(255,255,255,.78)}.fCol button{color:rgba(255,255,255,.78)}.note{opacity:.8}
+/* Sinhala and Tamil must not be letter-spaced or upper-cased: spacing breaks the vowel-sign shaping */
+[lang=si],[lang=ta]{letter-spacing:0!important;text-transform:none!important;font-weight:600}
+.eyebrow [lang=si],.eyebrow [lang=ta]{font-size:15px}
+/* one button scale: 48 regular, 40 small, label 15/14px bold, icon 16px */
+.btn{min-height:48px;padding:0 24px;font:700 15px/1.1 var(--bf)!important;gap:10px}
+.btn svg{width:16px;height:16px}
+.btn.sm,.pk .btn,.mBtns .btn,.placeCard .btn,.routeBox .btn,.gCard .opt{min-height:40px;padding:0 16px;font-size:14px!important}
+.topR .btn,.gNav .btn{min-height:44px;padding:0 20px;font-size:14px!important}
+.finder .go{height:48px;padding:0 22px;font:700 15px var(--bf)}
+.dCta{min-height:44px;padding:0 20px;font-size:14px}
+.sAct .btn{min-height:50px}
+.hActs{align-items:center}
+/* clicking a link lands the section just under the sticky bar */
+html{scroll-padding-top:110px}
+[id],.stage{scroll-margin-top:110px}
+body[data-mode=island] [id],body[data-mode=island] .stage{scroll-margin-top:80px}
+/* app: bottom tab bar on phones and in the installed app */
+.appNav{display:none}
+@media(max-width:760px){
+ .appNav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-top:1px solid #DCE6F7;box-shadow:0 -8px 24px rgba(11,42,111,.08)}
+ .appNav button,.appNav a{display:grid;justify-items:center;gap:2px;background:none;border:0;color:#4F5D7A;font:600 11px var(--bf);text-decoration:none;min-height:52px;padding:4px 0;cursor:pointer}
+ .appNav svg{width:22px;height:22px}
+ .appNav .on{color:var(--accText)}
+ .appNav .mid svg{width:44px;height:44px;padding:11px;border-radius:50%;background:var(--grad);color:#fff;margin-top:-22px;box-shadow:0 8px 20px rgba(30,107,255,.35)}
+ .appNav .mid{color:var(--accText)}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ body.hasDock{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+ .dock2{bottom:calc(76px + env(safe-area-inset-bottom))}
+ .welcomeBack{bottom:calc(84px + env(safe-area-inset-bottom))}
+ .burger{display:none!important}
+ .top .topIn{padding-top:calc(8px + env(safe-area-inset-top))}
+}
+.isApp .gNav{margin-top:calc(10px + env(safe-area-inset-top))}
+.appHint{position:fixed;inset:auto 12px calc(84px + env(safe-area-inset-bottom)) 12px;z-index:96;display:flex;justify-content:center}
+.ahBox{width:min(520px,100%);display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px 14px;align-items:center;background:#fff;color:#0B1B3F;border-radius:22px;padding:16px;box-shadow:0 24px 60px rgba(11,42,111,.3)}
+.ahBox img{border-radius:14px}.ahBox b{font:800 16px var(--hf)}.ahBox p{margin:2px 0 0;color:#4F5D7A;font-size:14px}
+.ahActs{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}

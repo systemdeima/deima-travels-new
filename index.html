@@ -2,14 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deima Travels</title>
 <meta name="description" content="Deima Travels, Colombo. Flights, visas and holidays abroad for Sri Lankans, and tours across Sri Lanka for visitors. One desk for the whole trip.">
-<meta name="theme-color" content="#06262C">
-<link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=42">
-<link rel="stylesheet" href="builder.css?v=42">
-<link rel="stylesheet" href="explore.css?v=42">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/app/apple-touch-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Deima Travels"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=43">
+<link rel="stylesheet" href="builder.css?v=43">
+<link rel="stylesheet" href="explore.css?v=43">
 <link rel="stylesheet" href="journey.css?v=43">
 </head>
 <body data-mode="gate">
@@ -395,7 +397,7 @@
  <div class="newsBox"><span><b>Get exclusive travel deals</b><small>New trips, fare drops and offers on WhatsApp. No spam.</small></span><a class="btn acc" href="https://wa.me/94110000000?text=Hi%20Deima%20Travels%2C%20please%20add%20me%20to%20your%20travel%20deals%20list." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Send me deals</a></div>
  <div class="foot">
   <div class="fBrand"><img src="assets/deima-travels-lockup.png" alt="Deima Travels"><p>Flights, visas, holidays and Sri Lanka tours, planned by one team in Colombo.</p></div>
-  <div class="fCol"><b>Quick links</b><button type="button" data-home>Start again</button><button type="button" data-mode-go="world">Going abroad</button><button type="button" data-mode-go="island">Visiting Sri Lanka</button><button type="button" data-sheet="">Get a quote</button></div>
+  <div class="fCol"><b>Quick links</b><button type="button" data-app>Get the app</button><button type="button" data-home>Start again</button><button type="button" data-mode-go="world">Going abroad</button><button type="button" data-mode-go="island">Visiting Sri Lanka</button><button type="button" data-sheet="">Get a quote</button></div>
   <div class="fCol"><b>Destinations</b><button type="button" data-guide="mv">Maldives</button><button type="button" data-guide="th">Thailand</button><button type="button" data-guide="ae">Dubai</button><button type="button" data-guide="jp">Japan</button><button type="button" data-guide="lk">Sri Lanka</button></div>
   <div class="fCol"><b>Contact us</b><span>+94 11 000 0000</span><span>travels@deimagroup.com</span><span>No 483, Galle Road, Colombo 3</span></div>
  </div>
@@ -480,6 +482,14 @@
   </div>
 </div>
 
+<nav class="appNav" id="appNav" aria-label="App">
+ <button type="button" data-home><svg><use href="#i-globe"/></svg><span>Home</span></button>
+ <button type="button" data-mode-go="world"><svg><use href="#i-plane"/></svg><span>Abroad</span></button>
+ <button type="button" data-mode-go="island"><svg><use href="#m-lotus"/></svg><span>Sri Lanka</span></button>
+ <button type="button" data-sheet="" class="mid"><svg><use href="#i-spark"/></svg><span>Plan</span></button>
+ <a href="https://wa.me/94110000000" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>Chat</span></a>
+</nav>
+<div class="appHint" id="appHint" hidden role="dialog" aria-label="Install the Deima Travels app"><div class="ahBox"><img src="assets/app/icon-192.png" alt="" width="56" height="56"><div><b>Get the Deima Travels app</b><p id="ahText">Add it to your home screen: it opens full screen, loads fast and keeps your trip saved.</p></div><div class="ahActs"><button type="button" class="btn sm" id="ahGo">Install</button><button type="button" class="btn line sm" id="ahX">Not now</button></div></div></div>
 <div class="dock2" id="dock" aria-live="polite">
  <div class="pass">
   <div class="pRoute"><div><small id="pFromL">From</small><b id="pFrom">CMB</b></div><svg><use href="#i-plane"/></svg><div><small id="pToL">To</small><b id="pTo">???</b></div></div>
@@ -495,12 +505,12 @@
 
 <script src="lkpath.js"></script>
 <script src="quote.js?v=2"></script>
-<script src="builder.js?v=42"></script>
+<script src="builder.js?v=43"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="explore.js?v=42"></script>
-<script src="packages.js?v=42"></script>
-<script src="journey.js?v=42"></script>
-<script src="i18n.js?v=42"></script>
+<script src="explore.js?v=43"></script>
+<script src="packages.js?v=43"></script>
+<script src="journey.js?v=43"></script>
+<script src="i18n.js?v=43"></script>
 </body>
 </html>

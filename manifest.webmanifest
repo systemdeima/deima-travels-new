@@ -1,0 +1,22 @@
+{
+ "name": "Deima Travels",
+ "short_name": "Deima Travels",
+ "description": "Flights, visas and holidays abroad for Sri Lankans, and tours across Sri Lanka for visitors. One desk for the whole trip.",
+ "id": "./",
+ "start_url": "./?source=app",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#F5F9FF",
+ "theme_color": "#0B1B3F",
+ "categories": ["travel"],
+ "icons": [
+  {"src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "assets/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "shortcuts": [
+  {"name": "Going abroad", "url": "./#world", "icons": [{"src": "assets/app/icon-192.png", "sizes": "192x192"}]},
+  {"name": "Visiting Sri Lanka", "url": "./#island", "icons": [{"src": "assets/app/icon-192.png", "sizes": "192x192"}]}
+ ]
+}

@@ -105,7 +105,7 @@ function show(m,opts={}){
  $('#world').hidden=m!=='world';$('#island').hidden=m!=='island';
  $$('.dirSw [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
  if(m!=='gate'){J.mode=m;save();setPackHead();playHero(m);if($('#posts'))drawPosts();tab('packs');xmas()}else{gate.classList.remove('going');$$('.door').forEach(d=>d.classList.remove('pick'));stopHeroes()}
- renderPass();
+ renderPass();syncNav();
  const h=m==='gate'?'':m;if(location.hash.replace('#','')!==h&&!opts.keepHash)history.pushState(null,'',h?'#'+h:location.pathname+location.search);
  if(!opts.noScroll)window.scrollTo({top:0,behavior:'auto'});
  if(window.DeimaLang&&window.DeimaLang.get()!=='en')window.DeimaLang.set(window.DeimaLang.get());
@@ -594,5 +594,22 @@ if(h0==='world'||h0==='island')show(h0,{keepHash:true});
 else if(['explore','packages','services','contact','tools','isle','plan'].includes(h0)){show(J.mode||'world',{noScroll:true,keepHash:true});setTimeout(()=>goTo($('#'+(h0==='plan'?'plan-'+(J.mode||'world'):h0))),300)}
 else show('gate',{keepHash:true});
 window.DeimaJourney={show,openSheet,tab,state:()=>J};
+
+/* =================================================================== APP (installable PWA) */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)document.documentElement.classList.add('isApp');
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let deferredInstall=null;const hint=$('#appHint'),isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$$('[data-app]').forEach(b=>b.hidden=false)});
+function showHint(){if(standalone)return;hint.hidden=false;
+ if(!deferredInstall){$('#ahText').textContent=isIOS?'On iPhone: tap the Share button, then "Add to Home Screen".':'Open your browser menu and choose "Install app" or "Add to Home screen".';$('#ahGo').hidden=true}else $('#ahGo').hidden=false}
+document.addEventListener('click',e=>{if(e.target.closest('[data-app]'))showHint()});
+$('#ahX').onclick=()=>{hint.hidden=true;try{localStorage.setItem('deimaAppHint','no')}catch(e){}};
+$('#ahGo').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;hint.hidden=true};
+/* offer the app once, on phones, after the visitor has picked a direction */
+setTimeout(()=>{let seen='';try{seen=localStorage.getItem('deimaAppHint')||''}catch(e){}if(!standalone&&!seen&&innerWidth<=760&&mode!=='gate'&&(deferredInstall||isIOS))showHint()},20000);
+$$('.appNav [data-mode-go],.appNav [data-home]').forEach(b=>b.addEventListener('click',()=>setTimeout(syncNav,50)));
+function syncNav(){$$('.appNav button').forEach(b=>b.classList.toggle('on',(b.dataset.modeGo||'')===mode||(b.hasAttribute('data-home')&&mode==='gate')))}
+syncNav();addEventListener('popstate',()=>setTimeout(syncNav,50));
 setTimeout(xmas,400);
 })();
