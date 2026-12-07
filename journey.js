@@ -600,7 +600,7 @@ function barH(){const t=$('#topbar');document.documentElement.style.setProperty(
 if(window.ResizeObserver)new ResizeObserver(barH).observe($('#topbar'));addEventListener('resize',barH);
 
 /* =================================================================== RAILS: one row, arrows on wide screens */
-function railify(el,head){if(!el||el.classList.contains('rail'))return;el.classList.add('rail');
+function railify(el,head){if(!el||el.classList.contains('hrail'))return;el.classList.add('hrail');
  if(!head)return;const nav=document.createElement('div');nav.className='railNav';
  nav.innerHTML=`<small>Swipe or use the arrows</small><button type="button" class="prev" aria-label="Previous">${ic('arrow')}</button><button type="button" class="next" aria-label="Next">${ic('arrow')}</button>`;
  head.appendChild(nav);const [pv,nx]=nav.querySelectorAll('button');
