@@ -1047,3 +1047,4 @@ body[data-mode=world] .tripsB .pkGo{color:#7DD3FC!important}
 .pt text{fill:#0B1B3F;stroke:#fff;stroke-width:3.5px}
 .tb .soon{color:#334155!important;background:#E2E8F0!important}
 @media(max-width:640px){.xm-hero .kick,.xm-hero h2{padding-right:132px}}
+@media(max-width:760px){.welcomeBack{left:12px;right:12px;transform:none;white-space:normal;font-size:13px;padding:6px 6px 6px 14px}.welcomeBack span{flex:1}}
