@@ -968,3 +968,17 @@ body[data-mode=island] [id],body[data-mode=island] .stage{scroll-margin-top:64px
 .mapSlot .mapBox svg{max-height:62vh}
 .stage .btn[disabled]{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
 @media(max-width:900px){.mapSlot .isleGrid{grid-template-columns:minmax(0,1fr)}.mapSlot .mapBox svg{max-height:52vh}}
+/* v4.4: land under the bar exactly; one button height per size */
+:root{--barH:96px}
+[id],.stage,body[data-mode=island] [id],body[data-mode=island] .stage{scroll-margin-top:var(--barH)!important}
+@media(max-width:980px){.whyGrid>div:not(.whyArt){order:1}.whyArt{order:2;justify-self:center;width:100%}}
+.btn{height:48px;min-height:48px}
+.btn.sm,.pk .btn,.mBtns .btn,.placeCard .btn,.routeBox .btn,.ahActs .btn{height:40px;min-height:40px;padding:0 16px;font-size:14px!important}
+.topR .btn,.gNav .btn,.dCta{height:44px;min-height:44px}
+.planForm .btn,.sAct .btn{height:48px;min-height:48px}
+.finder .go{height:48px}
+.tabs2 button{height:44px}
+.dirSw button{height:38px}
+.opt{min-height:44px}
+.pkActs .btn.sm,.pkActs .btn,.btn.sm{height:40px!important;min-height:40px!important;box-sizing:border-box}
+.finder .go,.finder.ivory .go{font-size:15px!important}

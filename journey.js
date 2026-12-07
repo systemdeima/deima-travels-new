@@ -109,7 +109,7 @@ function show(m,opts={}){
  $('#world').hidden=m!=='world';$('#island').hidden=m!=='island';
  $$('.dirSw [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
  if(m!=='gate'){J.mode=m;save();setPackHead();playHero(m);if($('#posts'))drawPosts();tab('packs');xmas()}else{gate.classList.remove('going');$$('.door').forEach(d=>d.classList.remove('pick'));stopHeroes()}
- renderPass();syncNav();
+ renderPass();syncNav();barH();
  const h=m==='gate'?'':m;if(location.hash.replace('#','')!==h&&!opts.keepHash)history.pushState(null,'',h?'#'+h:location.pathname+location.search);
  if(!opts.noScroll)window.scrollTo({top:0,behavior:'auto'});
  if(window.DeimaLang&&window.DeimaLang.get()!=='en')window.DeimaLang.set(window.DeimaLang.get());
@@ -594,6 +594,10 @@ function renderTimeline(){const box=$('#tlDays'),p=PK.find(x=>x.id==='lka');if(!
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-tour-ask]');if(a)openSheet({to:'Sri Lanka Cultural Triangle (6 days)',kind:'Sri Lanka tour'})});
 $$('#signature [data-pk]').forEach(b=>b.onclick=()=>window.DeimaPackages&&window.DeimaPackages.open(b.dataset.pk));
+
+/* keep every jump landing exactly under the sticky bar, whatever its height (Christmas bar, phone, app) */
+function barH(){const t=$('#topbar');document.documentElement.style.setProperty('--barH',((t&&!t.hidden?t.offsetHeight:0)+8)+'px')}
+if(window.ResizeObserver)new ResizeObserver(barH).observe($('#topbar'));addEventListener('resize',barH);
 
 /* =================================================================== INIT */
 renderMissions();renderServices();renderBeyond();renderTimeline();buildMap();initFinders();initPlan();
