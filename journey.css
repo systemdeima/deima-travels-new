@@ -1015,3 +1015,4 @@ body[data-mode] .tline .kick,body[data-mode=world] .tripsB .kick,body[data-mode]
 .frame.f2{width:42%!important;left:29%;top:2%}
 .frame.f3{width:35%!important;top:26%}
 @media(max-width:1180px){.iHero .hR.frames{height:min(62vh,520px)}}
+.iHero .hFoot{max-width:1440px}
