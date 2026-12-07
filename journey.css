@@ -881,3 +881,6 @@ body[data-mode=world] .sendBox .reach button{background:#fff}
 .mCard .mt{padding:16px}
 .mCard small{color:rgba(255,255,255,.88)}
 .stage .note,body[data-mode=island] .stage .note{font-style:italic}
+.svc b,.feats b,.route3 b,.kCard b,.office b,.ent b,.gQuick b{font-family:var(--hf);font-weight:700;letter-spacing:-.01em}
+body[data-mode=island] .tripsB .pkIncl svg{background:var(--grad)!important;color:#fff!important}
+.tripsB .pkIncl svg{background:var(--grad);color:#fff}
