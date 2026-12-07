@@ -824,3 +824,60 @@ body[data-mode=world] .sendBox .reach button{background:#fff}
 .hL h1{font-size:clamp(44px,5.2vw,82px)}
 .rail2{background:none;scrollbar-width:none}.rail2::-webkit-scrollbar{display:none}
 .tripsB .pkDate{background:var(--grad)!important;color:#fff!important}
+
+/* =================================================================== v4.2: stand-out pass
+   Gate is now a bright, light "sky" canvas so both photo doors pop (variant "dark" = deep night sky, via ?gate=dark).
+   Doors share one shape. Witty lines are back as clean pills: wit in the words, calm in the styling. */
+.quip{display:inline-flex;align-items:center;gap:8px;font:italic 600 14px/1.2 var(--bf);color:var(--ink);background:#fff;padding:7px 14px 7px 10px;border-radius:999px;box-shadow:0 8px 20px rgba(11,42,111,.14);white-space:nowrap;width:max-content;max-width:100%}
+.quip::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:var(--grad) center/contain;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z'/%3E%3C/svg%3E") center/contain no-repeat}
+.hL .quip{margin-bottom:14px}
+.iHero .hL .quip{margin:18px 0 0;background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(10px);box-shadow:none;border:1px solid rgba(255,255,255,.35)}
+.door .quip{position:absolute;top:18px;left:18px;z-index:2;font-size:13px}
+.phoneWrap .fq{position:absolute;left:0;bottom:8%}
+.planB .quip{margin-top:16px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.whyNote b{font-style:italic}
+/* doors: one shape for both */
+.door.in{border-radius:28px}.door.in::before{display:none}
+.door.in .dNow{top:18px;right:18px;left:auto;transform:none}
+/* ---- light gate (default) ---- */
+.gate:not([data-look=dark]){background:linear-gradient(180deg,#DDEEFF 0%,#EEF6FF 45%,#FFFFFF 100%);color:var(--ink)}
+.gate:not([data-look=dark]) .gBg{background:none}
+.gate:not([data-look=dark]) .gBg img{display:none}
+.gate:not([data-look=dark])::before{background:radial-gradient(rgba(30,107,255,.18) 1.3px,transparent 1.6px) 0 0/22px 22px;-webkit-mask:radial-gradient(70% 60% at 50% 30%,#000 0%,transparent 75%);mask:radial-gradient(70% 60% at 50% 30%,#000 0%,transparent 75%)}
+.gate:not([data-look=dark]) .gNav{background:rgba(255,255,255,.75);border-color:rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(11,42,111,.08)}
+.gate:not([data-look=dark]) .gLinks button{color:#0B1B3F}.gate:not([data-look=dark]) .gLinks button:hover{background:#EAF3FF}
+.gate:not([data-look=dark]) .lang{background:#fff;border-color:#DCE6F7;color:#0B1B3F}
+.gate:not([data-look=dark]) .gNav .btn{background:var(--grad);color:#fff}
+.gate:not([data-look=dark]) .gHead .eyebrow{color:#1E6BFF}.gate:not([data-look=dark]) .gHead .eyebrow i{background:#22D3EE}
+.gate:not([data-look=dark]) .gHead h1{color:#0B1B3F}
+.gate:not([data-look=dark]) .gHead h1 em{background:linear-gradient(90deg,#1E6BFF,#1E90FF 40%,#14B8A6 80%,#22C55E);-webkit-background-clip:text;background-clip:text}
+.gate:not([data-look=dark]) .gSub{color:#4F5D7A}
+.gate:not([data-look=dark]) .gPath{color:#1E90FF}
+.gate:not([data-look=dark]) .gPin{background:#0B1B3F;border-color:#0B1B3F}
+.gate:not([data-look=dark]) .door{box-shadow:0 30px 60px rgba(11,42,111,.28),0 0 0 6px #fff}
+.gate:not([data-look=dark]) .door:hover{box-shadow:0 40px 70px rgba(11,42,111,.35),0 0 0 6px #fff}
+.gate:not([data-look=dark]) .gQuick{background:#fff;border:0;box-shadow:0 18px 40px rgba(11,42,111,.12);color:#0B1B3F}
+.gate:not([data-look=dark]) .gQuick button{color:#0B1B3F;border-left-color:#E6EEF9}
+.gate:not([data-look=dark]) .gQuick button:hover{background:#F3F8FF}
+.gate:not([data-look=dark]) .gQuick small{color:#4F5D7A}
+.gate:not([data-look=dark]) .qi{background:var(--grad);border:0;color:#fff}
+.gate:not([data-look=dark]) .gQuick button:nth-child(4) .qi{background:linear-gradient(90deg,#0891B2,#22C55E)}
+.gate:not([data-look=dark]) .welcomeBack{background:#0B1B3F}
+/* ---- dark night-sky gate (variant) ---- */
+.gate[data-look=dark]{background:radial-gradient(120% 90% at 50% 0%,#1E3A8A 0%,#0B1B3F 55%,#060E26 100%)}
+.gate[data-look=dark] .gBg{background:none}.gate[data-look=dark] .gBg img{display:none}
+.gate[data-look=dark]::before{background:radial-gradient(rgba(125,211,252,.35) 1.2px,transparent 1.5px) 0 0/24px 24px;-webkit-mask:radial-gradient(70% 60% at 50% 30%,#000,transparent 75%);mask:radial-gradient(70% 60% at 50% 30%,#000,transparent 75%)}
+.gate[data-look=dark] .door{box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.25),0 0 50px rgba(34,211,238,.18)}
+.gate[data-look=dark] .door.in{box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.25),0 0 50px rgba(34,197,94,.18)}
+/* doors: crisper type block */
+.dBody b{font-size:clamp(28px,2.8vw,40px)}
+.dCta{box-shadow:0 10px 24px rgba(0,0,0,.25)}
+/* page contrast: stronger hero shade, bolder section heads, card lift */
+.wHero::after{background:linear-gradient(90deg,rgba(8,24,64,.86) 0%,rgba(8,24,64,.5) 45%,rgba(8,24,64,0) 75%),linear-gradient(0deg,rgba(8,24,64,.75) 0%,transparent 32%)}
+.iHero::after{background:linear-gradient(90deg,rgba(3,44,42,.86) 0%,rgba(3,44,42,.48) 45%,rgba(3,44,42,0) 72%),linear-gradient(0deg,rgba(3,44,42,.65),transparent 35%)}
+.planBand{background:#fff}body[data-mode=island] .planBand{background:#fff}
+.mHead h2,.tripsHead h2,.isleHead h2,.appGrid h2,.whyGrid h2,.cIn h2{font-size:clamp(32px,3.6vw,52px);letter-spacing:-.03em}
+.mCard{box-shadow:0 20px 40px rgba(11,42,111,.22)}
+.mCard .mt{padding:16px}
+.mCard small{color:rgba(255,255,255,.88)}
+.stage .note,body[data-mode=island] .stage .note{font-style:italic}

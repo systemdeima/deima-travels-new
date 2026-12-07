@@ -98,6 +98,7 @@ function goTo(el,block='start'){if(el)el.scrollIntoView({behavior:RM?'auto':'smo
 /* =================================================================== ROUTER */
 const gate=$('#gate'),top=$('#topbar'),shared=$('#shared'),dock=$('#dock');
 let mode='gate';
+{const lk=new URLSearchParams(location.search).get('gate');if(lk)gate.dataset.look=lk}
 function show(m,opts={}){
  mode=m;document.body.dataset.mode=m;
  gate.hidden=m!=='gate';top.hidden=m==='gate';shared.hidden=m==='gate';
@@ -174,73 +175,73 @@ function pickMission(side,k){
 /* =================================================================== STAGES */
 const STAGES={
  /* ---- WORLD ---- */
- who:{side:'world',icon:'two',q:"Who's coming along?",note:'Size the trip right',done:()=>!!J.world.who,
+ who:{side:'world',icon:'two',q:"Who's coming along?",note:'the more, the merrier',done:()=>!!J.world.who,
   html:()=>`<div class="opts">${WHO.map(w=>opt(w[0],w[1],w[2],J.world.who===w[0])).join('')}</div>`,
   bind:el=>el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{J.world.who=b.dataset.v;commit('world')})},
- vibe:{side:'world',icon:'spark',q:'Pick a vibe (or three)',note:'Choose up to three',hint:'Choose up to three, then tap Next.',done:()=>J.world.vibe.length>0&&J.world._vibeOk,
+ vibe:{side:'world',icon:'spark',q:'Pick a vibe (or three)',note:'no wrong answers',hint:'Choose up to three, then tap Next.',done:()=>J.world.vibe.length>0&&J.world._vibeOk,
   html:()=>`<div class="opts">${VIBE.map(v=>opt(v[0],v[1],v[2],J.world.vibe.includes(v[0]))).join('')}</div><div class="next"><button type="button" class="btn dark" data-next ${J.world.vibe.length?'':'disabled'}>Next ${ic('arrow')}</button></div>`,
   bind:el=>{el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v,a=J.world.vibe;const i=a.indexOf(v);if(i>=0)a.splice(i,1);else{a.push(v);if(a.length>3)a.shift()}J.world._vibeOk=false;commit('world')});el.querySelector('[data-next]').onclick=()=>{J.world._vibeOk=true;commit('world')}}},
- when:{side:'world',icon:'cal',q:'When are you thinking?',note:'A rough month is fine',done:()=>!!J.world.month,
+ when:{side:'world',icon:'cal',q:'When are you thinking?',note:'roughly is fine',done:()=>!!J.world.month,
   html:()=>`<div class="months">${NEXT12.map(m=>`<button type="button" class="opt" data-v="${m.k}" aria-pressed="${J.world.month===m.k}"><span>${m.s}</span><small>${m.y}</small></button>`).join('')}</div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${stepper('nights',J.world.nights,n=>`${n} nights`)}<button type="button" class="opt" data-v="Flexible" aria-pressed="${J.world.month==='Flexible'}" style="margin-top:14px">I'm flexible</button></div>`,
   bind:el=>{el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{J.world.month=b.dataset.v;commit('world')});bindStep(el,'nights',d=>{J.world.nights=Math.max(2,Math.min(30,J.world.nights+d));commit('world')})}},
- budget:{side:'world',icon:'wallet',q:'And the budget, honestly?',note:'It stays between us',done:()=>!!J.world.budget,
+ budget:{side:'world',icon:'wallet',q:'And the budget, honestly?',note:'we won\'t tell your boss',done:()=>!!J.world.budget,
   html:()=>`<div class="optBig">${BUDGET.map(b=>`<button type="button" class="opt" data-v="${b[0]}" aria-pressed="${J.world.budget===b[0]}">${ic(b[3])}<b>${b[1]}</b><small>${b[2]}</small></button>`).join('')}</div>`,
   bind:el=>el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{J.world.budget=b.dataset.v;commit('world')})},
- match:{side:'world',icon:'globe',q:'We think you\'ll love these',note:'Chosen by a planner, not a robot',hint:'Peek inside for the guide, or tap "This one!" to choose.',done:()=>!!J.world.dest,
+ match:{side:'world',icon:'globe',q:'We think you\'ll love these',note:'hand-picked, not robot-picked',hint:'Peek inside for the guide, or tap "This one!" to choose.',done:()=>!!J.world.dest,
   html:()=>matchHTML(),bind:el=>bindMatches(el)},
- flight:{side:'world',icon:'plane',q:'Tell us about the flight',note:'Every airline, compared',done:()=>J.world.fl.ok,
+ flight:{side:'world',icon:'plane',q:'Tell us about the flight',note:'we stalk every airline for you',done:()=>J.world.fl.ok,
   html:()=>flightHTML(),bind:el=>bindFlight(el)},
- vwhere:{side:'world',icon:'pass',q:'Which visa do you need?',note:'We check every page',done:()=>!!J.world.visa.country,
+ vwhere:{side:'world',icon:'pass',q:'Which visa do you need?',note:'paperwork is our cardio',done:()=>!!J.world.visa.country,
   html:()=>`<div class="opts">${VISAS.map(v=>opt(v,v,'',J.world.visa.country===v)).join('')}</div>`,
   bind:el=>el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{J.world.visa.country=b.dataset.v;commit('world')})},
  vwhy:{side:'world',icon:'chat',q:"What's the trip for?",done:()=>!!J.world.visa.purpose,
   html:()=>`<div class="opts">${PURPOSE.map(p=>opt(p[0],p[0],p[1],J.world.visa.purpose===p[0])).join('')}</div>${J.world.visa.purpose?visaList():''}`,
   bind:el=>el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{J.world.visa.purpose=b.dataset.v;commit('world')})},
- pwhere:{side:'world',icon:'temple',q:'Where is the group heading?',note:'Calm, well-planned journeys',done:()=>!!J.world.pil,
+ pwhere:{side:'world',icon:'temple',q:'Where is the group heading?',note:'blessings included, stress not',done:()=>!!J.world.pil,
   html:()=>`<div class="optBig">${PIL.map(p=>`<button type="button" class="opt" data-v="${esc(p[0])}" aria-pressed="${J.world.pil===p[0]}">${ic(p[2])}<b>${esc(p[0])}</b><small>${esc(p[1])}</small></button>`).join('')}</div>`,
   bind:el=>el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{J.world.pil=b.dataset.v;commit('world')})},
  pgroup:{side:'world',icon:'gang',q:'How many, and when?',done:()=>!!J.world.month,
   html:()=>`${stepper('size',J.world.size,n=>`${n} people`)}<div class="months">${NEXT12.map(m=>`<button type="button" class="opt" data-v="${m.k}" aria-pressed="${J.world.month===m.k}"><span>${m.s}</span><small>${m.y}</small></button>`).join('')}</div>`,
   bind:el=>{bindStep(el,'size',d=>{J.world.size=Math.max(2,Math.min(300,J.world.size+(J.world.size>=20?d*5:d)));commit('world')});el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{J.world.month=b.dataset.v;commit('world')})}},
- study:{side:'world',icon:'cap',q:'Which door should we open?',note:'One group, every step',done:()=>!!J.world.study,
+ study:{side:'world',icon:'cap',q:'Which door should we open?',note:'one group, every step',done:()=>!!J.world.study,
   html:()=>`<div class="gCards">${STUDY.map(s=>`<div class="gCard"><b>${esc(s[0])}</b><p>${esc(s[1])}</p>${opt(s[2],J.world.study===s[2]?'Selected':'This is me','',J.world.study===s[2])}</div>`).join('')}</div>`,
   bind:el=>el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{J.world.study=b.dataset.v;commit('world')})},
- spin:{side:'world',icon:'spark',q:'Feeling lucky?',note:'Let fate choose the view',hint:'Spin for a random pick, or spin the real globe further down.',done:()=>!!J.world.dest,
+ spin:{side:'world',icon:'spark',q:'Feeling lucky?',note:'fate is a great travel agent',hint:'Spin for a random pick, or spin the real globe further down.',done:()=>!!J.world.dest,
   html:()=>`<div class="opts"><button type="button" class="btn" data-spin>${ic('spark')} Spin for me</button><button type="button" class="btn line" data-to="explore">${ic('globe')} Spin the real globe</button></div><div class="matches" data-spun>${J.world.dest?matchCard(byC(J.world.dest),[],true):''}</div>`,
   bind:el=>{el.querySelector('[data-spin]').onclick=()=>spin(el)}},
  /* ---- ISLAND ---- */
- iwho:{side:'island',icon:'two',q:"Who's travelling?",note:'So the vehicle fits',done:()=>!!J.island.who,
+ iwho:{side:'island',icon:'two',q:"Who's travelling?",note:'so we size the van right',done:()=>!!J.island.who,
   html:()=>`<div class="opts">${IWHO.map(w=>opt(w[0],w[1],w[2],J.island.who===w[0])).join('')}</div>`,
   bind:el=>el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{J.island.who=b.dataset.v;commit('island')})},
- iwhen:{side:'island',icon:'cal',q:'When do you land?',note:'We match the season',done:()=>!!J.island.month,
+ iwhen:{side:'island',icon:'cal',q:'When do you land?',note:'we\'ll match the weather',done:()=>!!J.island.month,
   html:()=>`<div class="months">${NEXT12.map(m=>`<button type="button" class="opt" data-v="${m.k}" aria-pressed="${J.island.month===m.k}"><span>${m.s}</span><small>${m.y}</small></button>`).join('')}</div>${stepper('inights',J.island.nights,n=>`${n} nights`)}${J.island.month?seasonTip(monthNum(J.island.month)):''}`,
   bind:el=>{el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{J.island.month=b.dataset.v;commit('island');syncMap()});bindStep(el,'inights',d=>{J.island.nights=Math.max(3,Math.min(30,J.island.nights+d));commit('island')})}},
- iroute:{side:'island',icon:'map',q:'Now, build your route',note:'Tap the map below',hint:'Pick places on the island map below. Orange pins are on your route.',done:()=>J.island.route.length>0||J.island.plannerRoute,
+ iroute:{side:'island',icon:'map',q:'Now, build your route',note:'tap the map',hint:'Pick places on the island map below. Orange pins are on your route.',done:()=>J.island.route.length>0||J.island.plannerRoute,
   html:()=>`<div class="opts"><button type="button" class="btn" data-to="isle">${ic('map')} Open the island map</button><button type="button" class="opt" data-planner aria-pressed="${J.island.plannerRoute}">Let a planner suggest a route</button></div>${J.island.route.length?`<div class="panel2"><h4>Your route so far</h4><p class="small">${J.island.route.map(id=>esc((PL.find(p=>p.id===id)||{}).name||id)).join(' → ')}</p></div>`:''}`,
   bind:el=>{el.querySelector('[data-planner]').onclick=()=>{J.island.plannerRoute=!J.island.plannerRoute;commit('island')}}},
- itours:{side:'island',icon:'spark',q:'Pick a ready-made tour',note:'Every one can be tailored',done:()=>!!J.island.tour,
+ itours:{side:'island',icon:'spark',q:'Pick a ready-made tour',note:'all of them can be tweaked',done:()=>!!J.island.tour,
   html:()=>`<div class="matches">${PK.filter(p=>p.zone==='island').map(p=>`<article class="match${J.island.tour===p.id?' chosen':''}"><div class="pic">${ph(p.img,'#1e5f74','#0b3440','map',p.title)}<span class="badge">${esc(p.ribbon)}</span><span class="fly">${esc(p.len)}</span></div><div class="body"><h4>${esc(p.title)}</h4><p>${esc(p.where)}</p><div class="why">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="mBtns"><button type="button" class="btn line" data-open="${p.id}">Itinerary &amp; map</button><button type="button" class="btn" data-pick="${p.id}">${J.island.tour===p.id?ic('check')+' Chosen':'This one!'}</button></div></div></article>`).join('')}</div>`,
   bind:el=>{el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>window.DeimaPackages&&window.DeimaPackages.open(b.dataset.open));el.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{J.island.tour=b.dataset.pick;commit('island')})}},
- istay:{side:'island',icon:'car',q:'Hotels and a driver. Easy.',note:'Door to door',done:()=>J.island.stay.ok,
+ istay:{side:'island',icon:'car',q:'Hotels and a driver. Easy.',note:'door to door',done:()=>J.island.stay.ok,
   html:()=>{const s=J.island.stay;return `<div class="fields"><label class="f">Arrival date<input type="date" data-k="arrive" value="${esc(s.arrive)}" min="${isoToday()}"></label><div><span class="f" style="display:block;font-size:13px;font-weight:700;color:var(--soft)">Nights</span>${stepper('snights',s.nights,n=>`${n} nights`)}</div>
    <label class="f">Getting around<select data-k="driver">${['Chauffeur for the whole trip','Airport transfers only','Self-drive help'].map(o=>`<option${s.driver===o?' selected':''}>${o}</option>`).join('')}</select></label>
    <label class="f">Hotel style<select data-k="hotel">${['Luxury','Boutique','Comfort','Budget'].map(o=>`<option${s.hotel===o?' selected':''}>${o}</option>`).join('')}</select></label>
    <label class="f span2">Where do you want to stay? (optional)<input data-k="places" value="${esc(s.places)}" placeholder="e.g. Colombo 2 nights, Kandy 2, Ella 2, Galle 2"></label></div><div class="next"><button type="button" class="btn dark" data-next>Next ${ic('arrow')}</button></div>`},
   bind:el=>{const s=J.island.stay;el.querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{s[i.dataset.k]=i.value;save();renderPass(true)});bindStep(el,'snights',d=>{s.nights=Math.max(1,Math.min(30,s.nights+d));commit('island')});el.querySelector('[data-next]').onclick=()=>{s.ok=true;if(s.arrive)J.island.month=NEXT12.find(m=>m.m===+s.arrive.slice(5,7))?.k||J.island.month;commit('island')}}},
- icombo:{side:'island',icon:'plane',q:'Which second country?',note:'Two countries, one planner',done:()=>!!J.island.combo,
+ icombo:{side:'island',icon:'plane',q:'Which second country?',note:'two islands, one planner',done:()=>!!J.island.combo,
   html:()=>`<div class="matches">${COMBO.map(id=>byC(id)).filter(Boolean).map(c=>`<article class="match${J.island.combo===c.id?' chosen':''}"><div class="pic">${cPh(c)}<span class="fly">${esc(c.fly)} from Colombo</span></div><div class="body"><h4>Sri Lanka + ${esc(c.name)}</h4><p>${esc(c.tag)}</p><div class="mBtns"><button type="button" class="btn line" data-guide="${c.id}">Peek inside</button><button type="button" class="btn" data-pick="${c.id}">${J.island.combo===c.id?ic('check')+' Chosen':'This one!'}</button></div></div></article>`).join('')}</div>`,
   bind:el=>{el.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>EX.guide&&EX.guide(b.dataset.guide));el.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{J.island.combo=b.dataset.pick;commit('island')})}},
- ievent:{side:'island',icon:'ring',q:"What's the occasion?",note:'Every detail handled',done:()=>!!J.island.ev.type,
+ ievent:{side:'island',icon:'ring',q:"What's the occasion?",note:'we love a party',done:()=>!!J.island.ev.type,
   html:()=>`<div class="opts">${EVENTS.map(e=>opt(e[0],e[0],e[1],J.island.ev.type===e[0])).join('')}</div>${stepper('guests',J.island.ev.guests,n=>`${n} guests`)}`,
   bind:el=>{el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{J.island.ev.type=b.dataset.v;commit('island')});bindStep(el,'guests',d=>{const g=J.island.ev;g.guests=Math.max(10,Math.min(2000,g.guests+d*10));commit('island')})}},
- iagent:{side:'island',icon:'hand',q:'Tell us about your agency',note:'A pleasure to meet you',done:()=>J.island.ag.ok,
+ iagent:{side:'island',icon:'hand',q:'Tell us about your agency',note:'nice to meet you',done:()=>J.island.ag.ok,
   html:()=>{const a=J.island.ag;return `<div class="fields"><label class="f">Company name<input data-k="company" value="${esc(a.company)}" autocomplete="organization"></label><label class="f">Based in<input data-k="country" value="${esc(a.country)}" autocomplete="country-name"></label>
    <label class="f span2">Clients per year (roughly)<select data-k="volume">${['','Under 100','100–500','500–2,000','2,000+'].map(o=>`<option${a.volume===o?' selected':''} value="${o}">${o||'Choose…'}</option>`).join('')}</select></label></div>
    <p class="small" style="margin:14px 0 0">What do you sell?</p><div class="opts" style="margin-top:8px">${MARKETS.map(m=>opt(m,m,'',a.markets.includes(m))).join('')}</div><div class="next"><button type="button" class="btn dark" data-next>Next ${ic('arrow')}</button></div>`},
   bind:el=>{const a=J.island.ag;el.querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{a[i.dataset.k]=i.value.trim();save()});el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const i=a.markets.indexOf(b.dataset.v);i>=0?a.markets.splice(i,1):a.markets.push(b.dataset.v);commit('island')});
    el.querySelector('[data-next]').onclick=()=>{el.querySelectorAll('[data-k]').forEach(i=>a[i.dataset.k]=i.value.trim());if(!a.company){el.querySelector('[data-k=company]').focus();return}a.ok=true;commit('island')}}},
  /* ---- final (both) ---- */
- send:{icon:'check',q:'Last stop: where do we send your options?',note:'Nearly there',done:()=>false,html:()=>'<div class="sendBox"></div>',bind:(el,side)=>mountForm(el.querySelector('.sendBox'),{side,inline:true})}
+ send:{icon:'check',q:'Last stop: where do we send your options?',note:'boarding now',done:()=>false,html:()=>'<div class="sendBox"></div>',bind:(el,side)=>mountForm(el.querySelector('.sendBox'),{side,inline:true})}
 };
 const FLOWS={
  world:{holiday:['who','vibe','when','budget','match','send'],flight:['flight','send'],visa:['vwhere','vwhy','send'],pilgrim:['pwhere','pgroup','send'],study:['study','send'],surprise:['spin','send']},
