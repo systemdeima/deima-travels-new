@@ -959,6 +959,6 @@ body[data-mode=island] [id],body[data-mode=island] .stage{scroll-margin-top:80px
 .ahActs{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
 body[data-mode=world] .tripsB .grad,body[data-mode=world] .tripsB h2 em,.tline .grad,.planB .grad{background:var(--gradD);-webkit-background-clip:text;background-clip:text}
 html{scroll-padding-top:0}
-[id],.stage{scroll-margin-top:92px}
+[id],.stage{scroll-margin-top:104px}
 body[data-mode=island] [id],body[data-mode=island] .stage{scroll-margin-top:64px}
 @media(max-width:760px){[id],.stage{scroll-margin-top:72px}body[data-mode=island] [id],body[data-mode=island] .stage{scroll-margin-top:60px}}
