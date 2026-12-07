@@ -962,3 +962,9 @@ html{scroll-padding-top:0}
 [id],.stage{scroll-margin-top:104px}
 body[data-mode=island] [id],body[data-mode=island] .stage{scroll-margin-top:64px}
 @media(max-width:760px){[id],.stage{scroll-margin-top:72px}body[data-mode=island] [id],body[data-mode=island] .stage{scroll-margin-top:60px}}
+/* the island map inside the route question */
+.isle.lent{display:none}
+.mapSlot .isleGrid{margin-top:14px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.mapSlot .mapBox svg{max-height:62vh}
+.stage .btn[disabled]{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
+@media(max-width:900px){.mapSlot .isleGrid{grid-template-columns:minmax(0,1fr)}.mapSlot .mapBox svg{max-height:52vh}}

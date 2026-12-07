@@ -94,6 +94,10 @@ const hours=c=>{const m=/(\d+)h/.exec(c.fly||'');return m?+m[1]:99};
 function opt(k,label,icon,pressed,small,attr='data-v'){return `<button type="button" class="opt" ${attr}="${esc(k)}" aria-pressed="${!!pressed}">${icon?ic(icon):''}<span>${esc(label)}${small?`<br><small>${esc(small)}</small>`:''}</span></button>`}
 function stepper(id,val,label){return `<div class="stepper" data-step="${id}"><button type="button" data-d="-1" aria-label="Fewer">−</button><b>${esc(label(val))}</b><button type="button" data-d="1" aria-label="More">+</button></div>`}
 function goTo(el,block='start'){if(el)el.scrollIntoView({behavior:RM?'auto':'smooth',block})}
+/* reveal: scroll only if the element is not already comfortably on screen, and only as far as needed */
+function reveal(el){if(!el)return;const r=el.getBoundingClientRect(),top=(document.querySelector('.top')||{}).offsetHeight||70,dk=document.body.classList.contains('hasDock')?110:0,nav=innerWidth<=760?76:0,bottom=innerHeight-dk-nav;
+ const fits=r.height<=bottom-top-24;if(r.top>=top+8&&(fits?r.bottom<=bottom-8:r.top<=bottom-160))return;
+ const y=fits&&r.top>top?scrollY+r.bottom-bottom+24:scrollY+r.top-top-16;scrollTo({top:Math.max(0,y),behavior:RM?'auto':'smooth'})}
 
 /* =================================================================== ROUTER */
 const gate=$('#gate'),top=$('#topbar'),shared=$('#shared'),dock=$('#dock');
@@ -125,7 +129,7 @@ document.addEventListener('click',e=>{
  if(t.hasAttribute('data-home')){e.preventDefault();show('gate');return}
  if(t.dataset.jump){const [m,k]=t.dataset.jump.split(':');choose(m,()=>{if(k==='packs'){tab('packs');goTo($('#trips'))}else{pickMission(m,k)}});return}
  if(t.hasAttribute('data-sheet')){openSheet({});return}
- if(t.dataset.to){e.preventDefault();if(t.dataset.to==='explore'){tab('globe');goTo($('#trips'));return}if(t.dataset.to==='packages'){tab('packs');goTo($('#trips'));return}const id=t.dataset.to==='plan'?(mode==='island'?'plan-island':'plan-world'):t.dataset.to;goTo($('#'+id));$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded',false);return}
+ if(t.dataset.to){e.preventDefault();if(t.dataset.to==='explore'){tab('globe');goTo($('#trips'));return}if(t.dataset.to==='packages'){tab('packs');goTo($('#trips'));return}const id=t.dataset.to==='plan'?(mode==='island'?'plan-island':'plan-world'):t.dataset.to;const tgt=id==='isle'&&$('#isle').classList.contains('lent')?$('#stagesIsland .stage[data-key=iroute]'):$('#'+id);goTo(tgt);$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded',false);return}
  if(t.dataset.rail){const r=t.closest('.wrap').querySelector('.rail2');t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));r.scrollBy({left:(+t.dataset.rail)*r.clientWidth*.8,behavior:RM?'auto':'smooth'})}
 });
 $('#burger').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
@@ -216,9 +220,9 @@ const STAGES={
  iwhen:{side:'island',icon:'cal',q:'When do you land?',note:'we\'ll match the weather',done:()=>!!J.island.month,
   html:()=>`<div class="months">${NEXT12.map(m=>`<button type="button" class="opt" data-v="${m.k}" aria-pressed="${J.island.month===m.k}"><span>${m.s}</span><small>${m.y}</small></button>`).join('')}</div>${stepper('inights',J.island.nights,n=>`${n} nights`)}${J.island.month?seasonTip(monthNum(J.island.month)):''}`,
   bind:el=>{el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{J.island.month=b.dataset.v;commit('island');syncMap()});bindStep(el,'inights',d=>{J.island.nights=Math.max(3,Math.min(30,J.island.nights+d));commit('island')})}},
- iroute:{side:'island',icon:'map',q:'Now, build your route',note:'tap the map',hint:'Pick places on the island map below. Orange pins are on your route.',done:()=>J.island.route.length>0||J.island.plannerRoute,
-  html:()=>`<div class="opts"><button type="button" class="btn" data-to="isle">${ic('map')} Open the island map</button><button type="button" class="opt" data-planner aria-pressed="${J.island.plannerRoute}">Let a planner suggest a route</button></div>${J.island.route.length?`<div class="panel2"><h4>Your route so far</h4><p class="small">${J.island.route.map(id=>esc((PL.find(p=>p.id===id)||{}).name||id)).join(' → ')}</p></div>`:''}`,
-  bind:el=>{el.querySelector('[data-planner]').onclick=()=>{J.island.plannerRoute=!J.island.plannerRoute;commit('island')}}},
+ iroute:{side:'island',icon:'map',q:'Now, build your route',note:'tap the map',hint:'Tap places on the map, add the ones you like, then tap Done.',done:()=>(J.island.route.length>0&&J.island._routeOk)||J.island.plannerRoute,
+  html:()=>`<div class="mapSlot"></div><div class="opts"><button type="button" class="btn" data-routeok ${J.island.route.length?'':'disabled'}>Done, next step ${ic('arrow')}</button><button type="button" class="opt" data-planner aria-pressed="${J.island.plannerRoute}">Let a planner suggest a route</button></div>`,
+  bind:el=>{el.querySelector('[data-planner]').onclick=()=>{J.island.plannerRoute=!J.island.plannerRoute;commit('island')};el.querySelector('[data-routeok]').onclick=()=>{J.island._routeOk=true;commit('island')}}},
  itours:{side:'island',icon:'spark',q:'Pick a ready-made tour',note:'all of them can be tweaked',done:()=>!!J.island.tour,
   html:()=>`<div class="matches">${PK.filter(p=>p.zone==='island').map(p=>`<article class="match${J.island.tour===p.id?' chosen':''}"><div class="pic">${ph(p.img,'#1e5f74','#0b3440','map',p.title)}<span class="badge">${esc(p.ribbon)}</span><span class="fly">${esc(p.len)}</span></div><div class="body"><h4>${esc(p.title)}</h4><p>${esc(p.where)}</p><div class="why">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="mBtns"><button type="button" class="btn line" data-open="${p.id}">Itinerary &amp; map</button><button type="button" class="btn" data-pick="${p.id}">${J.island.tour===p.id?ic('check')+' Chosen':'This one!'}</button></div></div></article>`).join('')}</div>`,
   bind:el=>{el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>window.DeimaPackages&&window.DeimaPackages.open(b.dataset.open));el.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{J.island.tour=b.dataset.pick;commit('island')})}},
@@ -250,9 +254,9 @@ const FLOWS={
 function bindStep(el,id,fn){const s=el.querySelector(`[data-step="${id}"]`);if(s)s.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>fn(+b.dataset.d))}
 function stageEl(key,side){const st=STAGES[key];const d=document.createElement('section');d.className='stage';d.dataset.key=key;
  d.innerHTML=`<span class="pin">${ic(st.icon)}</span><div class="q"><h3>${esc(st.q)}</h3>${st.note?`<span class="note">${esc(st.note)}</span>`:''}<span class="ans"><span></span><button type="button" data-chg>${ic('edit')}Change</button></span></div>${st.hint?`<p class="hint">${esc(st.hint)}</p>`:''}<div class="sBodyX">${st.html()}</div>`;
- st.bind(d,side);d.querySelector('[data-chg]').onclick=()=>{d.parentElement.querySelectorAll('.stage.open').forEach(x=>x.classList.remove('open'));d.classList.add('open');goTo(d,'center')};setAns(d);return d}
+ st.bind(d,side);d.querySelector('[data-chg]').onclick=()=>{d.parentElement.querySelectorAll('.stage.open').forEach(x=>x.classList.remove('open'));d.classList.add('open');reveal(d)};setAns(d);return d}
 function setAns(d){const f=SUM[d.dataset.key];const a=d.querySelector('.ans span');if(a)a.textContent=f?(f()||''):''}
-function refreshStage(d,side){const st=STAGES[d.dataset.key];const b=d.querySelector('.sBodyX');if(d.dataset.key==='send')return;b.innerHTML=st.html();st.bind(d,side);setAns(d)}
+function refreshStage(d,side){const st=STAGES[d.dataset.key];const b=d.querySelector('.sBodyX');if(d.dataset.key==='send')return;if(ISLE_GRID&&b.contains(ISLE_GRID))ISLE_HOME.appendChild(ISLE_GRID);b.innerHTML=st.html();st.bind(d,side);setAns(d)}
 const lbl=(list,k)=>(list.find(x=>x[0]===k)||[])[1]||'';
 const SUM={who:()=>lbl(WHO,J.world.who),vibe:()=>J.world.vibe.map(v=>lbl(VIBE,v)).join(', '),when:()=>`${J.world.month} · ${J.world.nights} nights`,budget:()=>lbl(BUDGET,J.world.budget),match:()=>J.world.destName,
  flight:()=>{const f=J.world.fl;return `${f.type} · ${f.from.replace(/ \(.*\)/,'')} → ${f.to} · ${f.dep||'Flexible dates'} · ${f.ad+f.ch+f.inf} pax`},vwhere:()=>J.world.visa.country,vwhy:()=>J.world.visa.purpose,pwhere:()=>J.world.pil,pgroup:()=>`${J.world.size} people · ${J.world.month}`,study:()=>J.world.study,spin:()=>J.world.destName,
@@ -272,8 +276,9 @@ function flow(side,jump){
  let newest=null;
  want.forEach((k,i)=>{let d=box.children[i];if(!d){d=stageEl(k,side);box.appendChild(d);newest=d}else refreshStage(d,side)});
  [...box.children].forEach((d,i)=>{const done=STAGES[d.dataset.key].done();d.classList.toggle('done',done&&d.dataset.key!=='send');d.classList.toggle('now',!done);if(!done)d.classList.remove('open');setAns(d)});
- if(newest&&(jump||box.children.length>1))setTimeout(()=>goTo(newest,'center'),RM?0:120);
- else if(jump&&box.children[0])setTimeout(()=>goTo(box.children[0],'start'),RM?0:120);
+ if(newest&&(jump||box.children.length>1))setTimeout(()=>reveal(newest),RM?0:140);
+ else if(jump&&box.children[0])setTimeout(()=>reveal(box.children[0]),RM?0:140);
+ placeIsle();
  if(window.DeimaLang&&window.DeimaLang.get()!=='en')window.DeimaLang.set(window.DeimaLang.get());
 }
 function commit(side){save();flow(side,false);renderPass(true)}
@@ -460,7 +465,7 @@ async function send(f,ctx,box){
   <p class="small" data-copied style="margin-top:8px">WhatsApp ${DESK.show} · ${DESK.mail}</p></div>`;
  box.querySelector('[data-copy]').onclick=()=>{const t=box.querySelector('pre').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>box.querySelector('[data-copied]').textContent='Copied. Paste it into WhatsApp or email.').catch(()=>box.querySelector('[data-copied]').textContent='Select the text above to copy it.')};
  box.querySelector('[data-again]').onclick=()=>{closeSheet();const side=ctx.side||mode;if(side==='world'||side==='island'){J[side]=fresh()[side];save();renderMissions();flow(side);renderPass();goTo($('#'+side)||document.body)}};
- goTo(box,'center');
+ reveal(box);
 }
 /* ---------- sheet ---------- */
 function openSheet(ctx){
@@ -498,6 +503,12 @@ function buildMap(){
  $$('#monChips [data-mon]').forEach(b=>b.onclick=()=>{const m=+b.dataset.mon;const cur=monthNum(J.island.month);J.island.month=cur===m?'':(NEXT12.find(x=>x.m===m)||{}).k||'';save();syncMap();flow('island');renderPass(true)});
  selPlace=J.island.route[0]||'sigiriya';syncMap();
 }
+/* the map lives in its own section, and moves into the route question while that question is open */
+const ISLE_GRID=$('.isleGrid'),ISLE_HOME=ISLE_GRID&&ISLE_GRID.parentElement;
+function placeIsle(){if(!ISLE_GRID)return;const st=$('#stagesIsland .stage[data-key=iroute]'),live=st&&(!st.classList.contains('done')||st.classList.contains('open'));
+ const slot=live&&st.querySelector('.mapSlot');
+ if(slot){if(ISLE_GRID.parentElement!==slot)slot.appendChild(ISLE_GRID)}else if(ISLE_GRID.parentElement!==ISLE_HOME)ISLE_HOME.appendChild(ISLE_GRID);
+ $('#isle').classList.toggle('lent',!!slot)}
 function syncMap(){
  const s=J.island,mon=monthNum(s.month),ints=s.ints;
  $$('#intChips [data-int]').forEach(b=>b.setAttribute('aria-pressed',ints.includes(b.dataset.int)));
@@ -508,13 +519,13 @@ function syncMap(){
  const p=PL.find(x=>x.id===selPlace)||PL[0];
  if(p){const inR=s.route.includes(p.id);
   $('#placeCard').innerHTML=`<div class="pic">${pPh(p)}</div><div class="body"><span class="reg">${esc(p.reg)}</span><h4>${esc(p.name)}</h4><p>${esc(p.desc)}</p><div class="best" aria-label="Best months">${MON.map((m,i)=>`<i class="${p.best.includes(i+1)?'on':''}${mon===i+1?' now':''}" title="${m}">${m[0]}</i>`).join('')}</div><div class="acts">${p.acts.map(a=>`<span>${esc(a[0])}</span>`).join('')}</div><div class="mBtns"><button type="button" class="btn" data-add="${p.id}">${inR?ic('check')+' On my route':'Add to my route'}</button>${inR?`<button type="button" class="btn line" data-rm="${p.id}">Remove</button>`:''}</div></div>`;
-  $('#placeCard [data-add]').onclick=()=>{if(!inR){s.route.push(p.id);if(!s.mission){s.mission='route';renderMissions()}}save();syncMap();flow('island');renderPass(true)};
+  $('#placeCard [data-add]').onclick=()=>{if(!inR){s.route.push(p.id);if(!s.mission){s.mission='route';renderMissions()}}s._routeOk=false;save();syncMap();flow('island');renderPass(true);const ok=$('#stagesIsland [data-routeok]');if(ok)ok.disabled=false};
   const rm=$('#placeCard [data-rm]');if(rm)rm.onclick=()=>{s.route=s.route.filter(x=>x!==p.id);save();syncMap();flow('island');renderPass(true)}}
  const names=s.route.map(id=>PL.find(p=>p.id===id)).filter(Boolean);
  $('#routeBox').innerHTML=names.length?`<b style="font:800 16px var(--hf)">My route · ${names.length} stop${names.length>1?'s':''}, starting at the airport</b><ol>${names.map(p=>`<li>${esc(p.name)}<button type="button" data-x="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></li>`).join('')}</ol><div class="rActs"><button type="button" class="btn" data-send>${ic('plane')} Send this route</button><button type="button" class="btn line" data-builder>Fine-tune day by day</button></div>`
   :`<b style="font:800 16px var(--hf)">My route is empty</b><p class="small" style="margin:6px 0 0">Tap a pin, then "Add to my route". Not sure? Pick your interests above and follow the highlighted pins.</p>`;
  $$('#routeBox [data-x]').forEach(b=>b.onclick=()=>{s.route=s.route.filter(x=>x!==b.dataset.x);save();syncMap();flow('island');renderPass(true)});
- const sb=$('#routeBox [data-send]');if(sb)sb.onclick=()=>{if(s.mission!=='route'){s.mission='route';renderMissions()}flow('island');const st=$('#stagesIsland .stage:last-child');goTo(st||$('#plan-island'))};
+ const sb=$('#routeBox [data-send]');if(sb)sb.onclick=()=>{if(s.mission!=='route'){s.mission='route';renderMissions()}flow('island');s._routeOk=true;save();flow('island');const st=$('#stagesIsland .stage:last-child');reveal(st||$('#plan-island'))};
  const bb=$('#routeBox [data-builder]');if(bb)bb.onclick=()=>{if(!window.DeimaTrip)return;const d=s.month?`${NEXT12.find(x=>x.k===s.month).y}-${String(monthNum(s.month)).padStart(2,'0')}-10`:undefined;const w=whoOf(IWHO,s.who);s.route.forEach((id,i)=>window.DeimaTrip.open({place:id,date:i?undefined:d,adults:i?undefined:(w?w[3]:undefined)}))};
 }
 
@@ -574,7 +585,7 @@ function drawPosts(){const side=mode==='island'?'island':'world';
  $('#posts').innerHTML=POSTS[side].map(([l,k])=>`<button type="button" class="post" data-post="${k}">${esc(l)}</button>`).join('');
  $$('#posts [data-post]').forEach(b=>b.onclick=()=>{const k=b.dataset.post;
   if(side==='world'){const w=J.world;w.mission='holiday';if(!w.vibe.includes(k))w.vibe=[k];w._vibeOk=true;save();renderMissions();flow('world',true);renderPass(true)}
-  else{const s=J.island;if(!s.ints.includes(k))s.ints.push(k);save();syncMap();goTo($('#isle'))}});
+  else{const s=J.island;if(!s.ints.includes(k))s.ints.push(k);save();syncMap();reveal(ISLE_GRID)}});
 }
 
 /* =================================================================== SIGNATURE TIMELINE (inbound) */
