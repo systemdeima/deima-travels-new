@@ -5,6 +5,25 @@
 (()=>{'use strict';
 // "English": ["日本語", "한국어"]
 const T={
+"Quick tour":["クイックツアー", "간단 안내"],
+"Good to know":["ご案内", "알아두면 좋아요"],
+"Next":["次へ", "다음"],
+"Let's go":["はじめましょう", "시작해요"],
+"Got it":["わかりました", "알겠어요"],
+"Skip the tour":["ツアーをスキップ", "안내 건너뛰기"],
+"Show me around":["サイトの使い方", "사이트 둘러보기"],
+"Two doors. Choose yours.":["扉は2つ。あなたはどちら?", "문은 두 개. 당신의 문을 고르세요."],
+"Flying out of Sri Lanka, or flying in? Pick one and the whole site rearranges itself around your trip.":["スリランカから出発しますか、それとも訪れますか?選ぶだけで、サイト全体があなたの旅に合わせて切り替わります。", "스리랑카에서 떠나시나요, 아니면 오시나요? 하나만 고르면 사이트 전체가 여행에 맞춰 바뀝니다."],
+"Short on time?":["お急ぎですか?", "시간이 없으신가요?"],
+"Go straight to flights, visas, packages or a route of your own. No layovers.":["航空券、ビザ、パッケージ、オリジナルルートへ直行。乗り継ぎは不要です。", "항공권, 비자, 패키지, 나만의 루트로 바로 가세요. 경유는 없습니다."],
+"English, 日本語 or 한국어":["English、日本語、한국어", "English, 日本語, 한국어"],
+"Switch language here and the whole journey switches with you.":["ここで言語を切り替えると、旅のすべてが一緒に切り替わります。", "여기서 언어를 바꾸면 여정 전체가 함께 바뀝니다."],
+"A real planner, on standby":["本物のプランナーが待機中", "진짜 플래너가 대기 중"],
+"Stuck at any point? Our Colombo team replies, usually before your tea cools.":["迷ったらいつでもどうぞ。コロンボのチームが、紅茶が冷める前にたいていお返事します。", "막히는 순간이 있나요? 콜롬보 팀이 대개 차가 식기 전에 답해 드립니다."],
+"Start with the essentials":["まずは基本から", "기본부터 시작하세요"],
+"Tell us where from, where to and when. We handle the fine print: fares, visas and the seat with the better view.":["出発地、目的地、日程を教えてください。運賃、ビザ、眺めのいい座席まで、細かいことはお任せください。", "출발지, 목적지, 날짜만 알려 주세요. 요금, 비자, 전망 좋은 좌석까지 세부 사항은 저희가 챙깁니다."],
+"Sri Lanka, built your way":["あなた仕様のスリランカ", "당신만의 스리랑카"],
+"Choose your days and interests. We draw the route and send a driver who knows the shortcuts.":["日数と興味を選んでください。ルートを描き、近道を知るドライバーを手配します。", "일정과 관심사를 고르세요. 루트를 그리고 지름길을 아는 기사님을 보내 드립니다."],
 // header, hero, departures
 "Destinations":["旅行先","여행지"],"Explore":["探す","탐색"],"Airlines":["航空会社","항공사"],"Services":["サービス","서비스"],"How it works":["ご利用の流れ","이용 방법"],"Deima Group":["Deimaグループ","Deima 그룹"],"Contact":["お問い合わせ","문의"],"Plan my trip":["旅行を計画する","여행 계획하기"],
 "Where do you want to wake up next?":["次はどこで目覚めたいですか?","다음엔 어디에서 눈뜨고 싶나요?"],
@@ -874,7 +893,7 @@ function apply(lang){
  mo.disconnect();walk(document.body);mo.takeRecords();
  mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
  try{localStorage.setItem('deimaLang',LANGS[L])}catch(e){}
- const sel=document.getElementById('langSel');if(sel)sel.value=LANGS[L];
+ document.querySelectorAll('.langPick').forEach(x=>x.value=LANGS[L]);
 }
 const sel=document.getElementById('langSel');
 if(sel){sel.setAttribute('translate','no');sel.addEventListener('change',()=>apply(sel.value))}

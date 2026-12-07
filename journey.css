@@ -1323,3 +1323,47 @@ body[data-mode=island] #packGrid .pk[data-zone=world],body[data-mode=world] #pac
 .mBtns{gap:6px;padding-top:6px}.mBtns .btn{height:34px!important;min-height:34px!important;padding:0 12px;font-size:12.5px!important}
 @media(max-width:760px){.match .body{padding:8px}.match h4{font-size:14px}.match p{font-size:11.5px}.match .why{display:none}.mBtns .btn{height:30px!important;min-height:30px!important;padding:0 9px;font-size:11px!important}}
 @media(max-width:760px){.tabs2{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;overflow:visible;width:100%}.tabs2 button{padding:0 6px!important;font-size:11.5px!important;gap:5px;justify-content:center;white-space:nowrap}.tabs2 svg{width:14px;height:14px}.tabs2 button[hidden],.tabs2 .worldOnly:not(:is(body[data-mode=world] *)){}}
+
+/* ===== v7: one button size system + language pill + first-visit tour ===== */
+:root{--bL:48px;--bM:42px;--bS:34px}
+@media(max-width:760px){:root{--bL:46px;--bM:40px;--bS:32px}}
+/* every button is a fixed-height, single-line pill sized from the scale */
+.btn{height:var(--bL)!important;min-height:var(--bL)!important;box-sizing:border-box;line-height:1;white-space:nowrap}
+.btn.sm,.hActs .btn,.mBtns .btn,.placeCard .btn,.pTalk .btn,.appB .btn{height:var(--bM)!important;min-height:var(--bM)!important}
+.pk .btn,#packGrid .pkActs .btn,.match .btn,.mBtns .btn.sm,.tc .btn{height:var(--bS)!important;min-height:var(--bS)!important}
+#packGrid .pkGo{height:var(--bS);min-height:var(--bS);display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;box-sizing:border-box;box-shadow:inset 0 0 0 1px var(--line);background:#fff;color:#0B1B3F;font:600 12.5px var(--bf);white-space:nowrap}
+.planForm .btn,.sAct .btn,.finder .go{height:var(--bL)!important;min-height:var(--bL)!important}
+.dCta{height:var(--bM)!important;min-height:var(--bM)!important;box-sizing:border-box}
+.pGo .x{width:var(--bL);height:var(--bL);flex:none}
+/* nav row: language pill, mode switch and CTA share one height */
+.gNav .btn,.topR .btn,.lang,.dirSw{height:var(--bM)!important;min-height:var(--bM)!important;box-sizing:border-box}
+.dirSw button{height:100%!important;min-height:0!important}
+.lang{position:relative;padding:0!important;gap:0;overflow:hidden;width:150px;flex:none}
+.lang svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;width:16px;height:16px}
+.lang::after{content:"";position:absolute;right:15px;top:50%;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);opacity:.7;pointer-events:none}
+.lang select{-webkit-appearance:none;appearance:none;width:100%;height:100%!important;min-height:0!important;margin:0;padding:0 34px 0 38px;border:0;border-radius:inherit;background:transparent!important;color:inherit;font:600 14px var(--bf);line-height:1;cursor:pointer;outline:none}
+.lang:focus-within{box-shadow:0 0 0 3px rgba(34,211,238,.45)}
+.lang select option{color:#0B1B3F;background:#fff}
+@media(max-width:760px){.lang{width:128px}.lang select{font-size:13px;padding:0 30px 0 34px}.lang svg{left:12px}.lang::after{right:13px}
+ .gNav .lang,.gNav .btn{height:36px!important;min-height:36px!important}}
+/* phone trip tabs: never spill text */
+@media(max-width:760px){.tabs2 button{min-width:0;white-space:normal;line-height:1.15;font-size:12px;padding:6px 6px;overflow:hidden;text-overflow:ellipsis}}
+
+/* first-visit tour */
+.tourOv{position:fixed;inset:0;z-index:9999;background:transparent}
+.tourOv[hidden]{display:none}
+.tourRing{position:fixed;border-radius:22px;box-shadow:0 0 0 3px #22D3EE,0 0 0 9999px rgba(8,18,44,.62);transition:all .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tourCard{position:fixed;background:#fff;color:#0B1B3F;border-radius:18px;padding:18px 18px 14px;box-shadow:0 24px 60px rgba(8,18,44,.35);transition:top .35s cubic-bezier(.2,.8,.2,1),left .35s cubic-bezier(.2,.8,.2,1);font-family:var(--bf)}
+.tcTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tcKick{font:700 11px var(--bf);letter-spacing:.14em;text-transform:uppercase;color:#1E6FE8}
+html[lang=ja] .tcKick,html[lang=ko] .tcKick{letter-spacing:.04em}
+.tcN{font:600 12px var(--bf);color:#5B6B86}
+.tourCard h3{font:800 19px/1.25 var(--hf);margin:0 0 6px;color:#0B1B3F}
+.tourCard p{font:400 14.5px/1.5 var(--bf);margin:0 0 14px;color:#33415C}
+.tcBtns{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tcSkip{background:none;border:0;color:#5B6B86;font:600 13px var(--bf);cursor:pointer;padding:8px 0}
+.tcSkip:hover{color:#0B1B3F;text-decoration:underline}
+.tcNext{min-width:110px}
+@media (prefers-reduced-motion:reduce){.tourRing,.tourCard{transition:none}}
+#packGrid .pkGo{color:#0B1B3F!important;min-height:var(--bS)!important}
+@media(max-width:760px){#packGrid .pkGo{padding:0 10px}}
