@@ -1007,3 +1007,4 @@ body[data-mode=island] [id],body[data-mode=island] .stage{scroll-margin-top:64px
 @media(max-width:1180px){.frames{height:min(60vh,500px)}}
 /* labels on dark bands stay light */
 body[data-mode] .tline .kick,body[data-mode=world] .tripsB .kick,body[data-mode] .planB .kick{color:var(--onDark)}
+.ivoryFind .stats small{color:var(--soft)!important}.ivoryFind .stats b{color:var(--ink)}
