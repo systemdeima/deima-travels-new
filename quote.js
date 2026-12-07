@@ -72,14 +72,48 @@ async function post(p){
   finally{clearTimeout(tm)}
 }
 
+/* Deima One: every request also opens a Travels file in the company system (public website-enquiry
+   endpoint, the same one the system's own web form uses). Needs a phone number of 9+ digits. */
+const SYS_URL='https://zxtidkmxwozhhqvzfcrc.supabase.co/rest/v1/rpc/web_enquiry';
+const SYS_KEY='sb_publishable_SQND0yfkHnVU2PoYxK5ezA_n8GzQaso';
+function sysMsg(p){
+  const t=p.trip,c=p.customer,L=[];
+  L.push('Website request '+p.reference+' ('+p.source+', '+p.language+')');
+  if(t.services.length)L.push('Needs: '+t.services.join(', '));
+  if(t.origin||t.destination)L.push('Route: '+(t.origin||'?')+' to '+(t.destination||'?'));
+  if(t.travelDate||t.travelMonth)L.push('When: '+(t.travelDate||t.travelMonth)+(t.flexibleDays?' (±'+t.flexibleDays+' days)':''));
+  if(t.nights)L.push('Nights: '+t.nights);
+  if(t.adults||t.children)L.push('Travellers: '+t.adults+' adults, '+t.children+' children');
+  if(t.budget.amount)L.push('Budget: '+t.budget.amount+' '+t.budget.currency);
+  if(t.style)L.push('Style: '+t.style);
+  if(c.countryOfResidence)L.push('Lives in: '+c.countryOfResidence);
+  L.push('Contact by: '+c.preferredContact+(c.whatsapp&&c.whatsapp!==c.phone?' ('+c.whatsapp+')':''));
+  if(t.notes)L.push('Notes: '+t.notes);
+  if(p.itinerary.length)L.push('Itinerary: '+p.itinerary.map(d=>'Day '+d.day+' '+d.title).join('; '));
+  return L.join('\n').slice(0,1990);
+}
+async function postSystem(p){
+  const phone=p.customer.phone||p.customer.whatsapp;
+  if(phone.replace(/\D/g,'').length<9)return {ok:false,skipped:true};
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
+  try{
+    const r=await fetch(SYS_URL,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:SYS_KEY,Authorization:'Bearer '+SYS_KEY},
+      body:JSON.stringify({p:{co:'trav',name:p.customer.name,phone,email:p.customer.email,msg:sysMsg(p)}})});
+    const j=await r.json().catch(()=>null);
+    return r.ok?{ok:true,file:j}:{ok:false,status:r.status,error:j&&j.message};
+  }catch(e){return {ok:false,error:String(e)}}
+  finally{clearTimeout(tm)}
+}
+
 /* submit(source, input, statusEl) → {payload, result} ; statusEl gets a friendly message */
 async function submit(source,input,el){
   const p=build(source,input);
   if(input.honeypot){say(el,'ok',p);return {payload:p,result:{ok:true}}}
   const bad=check(p);if(bad){say(el,'bad',p,bad);return {payload:p,result:{ok:false,invalid:bad}}}
   say(el,'busy',p);
-  const result=await post(p);
-  say(el,result.ok?'ok':result.demo?'demo':'fail',p);
+  const [flow,sys]=await Promise.all([post(p),postSystem(p)]);
+  const result={...flow,ok:flow.ok||sys.ok,flow,system:sys};
+  say(el,result.ok?'ok':flow.demo?'demo':'fail',p);
   return {payload:p,result};
 }
 
@@ -93,5 +127,5 @@ function say(el,kind,p,msg){
     :msg||'';
 }
 
-window.DeimaQuote={submit,build,check,live:!!ENDPOINT};
+window.DeimaQuote={submit,build,check,live:!!ENDPOINT,system:SYS_URL};
 })();

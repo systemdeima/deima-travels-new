@@ -1374,3 +1374,184 @@ html[lang=ja] .tcKick,html[lang=ko] .tcKick{letter-spacing:.04em}
 .gNav .brand img,.top .brand img{height:44px!important;width:auto}
 @media(max-width:760px){.gNav .brand img,.top .brand img{height:34px!important}}
 .fBrand img{height:52px;width:auto}
+
+/* ===== v8: Booking.com / Trip.com style for every page except the landing gate ===== */
+body:is([data-mode=world],[data-mode=island]){--bkHead:#003B95;--bkBlue:#006CE4;--bkBlueD:#0057B8;--bkYel:#FFB700;--bkInk:#1A1A1A;--bkSoft:#595959;--bkLine:#E7E7E7;--bkAlt:#F5F7FA;--bkTint:#EBF3FF;
+  --ink:#1A1A1A;--soft:#595959;--line:#E7E7E7;--acc:#006CE4;--accInk:#fff;--accText:#006CE4;--grad:#006CE4;--gradT:#006CE4;--gradL:#006CE4;--em:#006CE4;--eAcc:#006CE4;--eDeep:#003B95;--card:#fff;--bg:#fff;--bg2:#F5F7FA;--bg3:#fff;background:#fff;color:#1A1A1A}
+body:is([data-mode=world],[data-mode=island]) .page{background:#fff}
+/* header: solid brand blue, product tabs on a second row */
+body:is([data-mode=world],[data-mode=island]) .top{background:var(--bkHead)!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+body:is([data-mode=world],[data-mode=island]) .top .topIn{flex-wrap:wrap;row-gap:4px;padding-top:10px;padding-bottom:8px}
+body:is([data-mode=world],[data-mode=island]) .top .nav{order:10;flex-basis:100%;justify-content:flex-start;gap:6px;margin:2px 0 0}
+body:is([data-mode=world],[data-mode=island]) .top .nav a{color:#fff!important;border:1px solid transparent;border-radius:999px;padding:8px 16px;font:500 14px var(--bf);background:none!important}
+body:is([data-mode=world],[data-mode=island]) .top .nav a:hover{background:rgba(255,255,255,.1)!important}
+body:is([data-mode=world],[data-mode=island]) .top .nav a.on,body:is([data-mode=world],[data-mode=island]) .top .nav a[aria-current]{border-color:#fff;background:rgba(255,255,255,.1)!important}
+body:is([data-mode=world],[data-mode=island]) .top .nav a::after{display:none!important}
+body:is([data-mode=world],[data-mode=island]) .dirSw{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.25)!important}
+body:is([data-mode=world],[data-mode=island]) .dirSw button[aria-pressed=true]{background:#fff!important;color:var(--bkHead)!important;box-shadow:none!important}
+body:is([data-mode=world],[data-mode=island]) .dirSw button{color:#fff!important}
+body:is([data-mode=world],[data-mode=island]) .top .lang{background:transparent!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important}
+body:is([data-mode=world],[data-mode=island]) .top .clock{display:none!important}
+body:is([data-mode=world],[data-mode=island]) .top .btn.acc{background:#fff!important;color:var(--bkHead)!important;border-radius:6px!important;box-shadow:none!important}
+body:is([data-mode=world],[data-mode=island]) .top .btn.myTrip{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)!important;border-radius:6px!important}
+body:is([data-mode=world],[data-mode=island]) .top .btn.myTrip svg{width:16px;height:16px}
+body:is([data-mode=world],[data-mode=island]) .xmasBar{background:#0A2A6B!important;color:#fff}
+/* hero: blue band, no photo, title left */
+body:is([data-mode=world],[data-mode=island]) .pHero{min-height:0!important;height:auto!important;background:var(--bkHead)!important;color:#fff!important;padding:clamp(28px,4vw,52px) max(5vw,20px) 70px!important;overflow:visible}
+body:is([data-mode=world],[data-mode=island]) .pHero .slides,body:is([data-mode=world],[data-mode=island]) .pHero .hR,body:is([data-mode=world],[data-mode=island]) .pHero .hFoot,body:is([data-mode=world],[data-mode=island]) .pHero .skyline,body:is([data-mode=world],[data-mode=island]) .pHero .orn,body:is([data-mode=world],[data-mode=island]) .pHero .tagline,body:is([data-mode=world],[data-mode=island]) .pHero::before,body:is([data-mode=world],[data-mode=island]) .pHero::after{display:none!important}
+body:is([data-mode=world],[data-mode=island]) .pHero .hIn{display:block!important;max-width:1180px;margin:0 auto;padding:0!important;min-height:0!important}
+body:is([data-mode=world],[data-mode=island]) .pHero .hL{max-width:760px}
+body:is([data-mode=world],[data-mode=island]) .pHero h1{font:800 clamp(30px,4.2vw,48px)/1.1 var(--hf)!important;color:#fff!important;margin:6px 0 10px!important;letter-spacing:-.01em}
+body:is([data-mode=world],[data-mode=island]) .pHero h1 em{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;font-style:normal}
+body:is([data-mode=world],[data-mode=island]) .pHero h1 br{display:none}
+body:is([data-mode=world],[data-mode=island]) .pHero .sub{color:rgba(255,255,255,.9)!important;font:400 18px/1.5 var(--bf)!important;max-width:640px;margin:0 0 6px}
+body:is([data-mode=world],[data-mode=island]) .pHero .script{font:700 15px var(--bf)!important;color:var(--bkYel)!important;margin:0}
+body:is([data-mode=world],[data-mode=island]) .pHero .quip{background:var(--bkYel)!important;color:#1A1A1A!important;border:0!important;box-shadow:none!important;font:600 12.5px var(--bf)!important;border-radius:4px!important;padding:4px 8px!important}
+body:is([data-mode=world],[data-mode=island]) .pHero .quip::before{display:none}
+body:is([data-mode=world],[data-mode=island]) .pHero .hActs{margin-top:16px}
+body:is([data-mode=world],[data-mode=island]) .pHero .hActs .btn{background:#fff!important;color:var(--bkHead)!important;box-shadow:none!important}
+body:is([data-mode=world],[data-mode=island]) .pHero .hActs .btn.outline{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1px #fff!important}
+/* search bar straddling the blue band: yellow frame, blue search button */
+body:is([data-mode=world],[data-mode=island]) .ivoryFind{background:linear-gradient(var(--bkHead) 0 50%,#fff 50%)!important;padding:0 max(5vw,20px)!important;margin-top:-44px;position:relative;z-index:3;justify-items:stretch!important;gap:14px!important}
+body:is([data-mode=world],[data-mode=island]) .ivoryFind .finder{width:100%;max-width:1180px;margin:0 auto;background:var(--bkYel)!important;border:0!important;border-radius:10px!important;padding:4px!important;gap:4px!important;box-shadow:0 2px 8px rgba(26,26,26,.16)!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr)) auto!important;backdrop-filter:none!important}
+body:is([data-mode=world],[data-mode=island]) .ivoryFind .finder label{background:#fff!important;border:0!important;border-radius:6px!important;min-height:56px;padding:6px 12px!important;margin:0!important}
+body:is([data-mode=world],[data-mode=island]) .ivoryFind .finder label::after,body:is([data-mode=world],[data-mode=island]) .ivoryFind .finder label::before{display:none!important}
+body:is([data-mode=world],[data-mode=island]) .ivoryFind .finder .fi{color:var(--bkSoft)!important;background:none!important}
+body:is([data-mode=world],[data-mode=island]) .ivoryFind .finder small{color:var(--bkSoft)!important;font:500 12px var(--bf)!important;letter-spacing:0!important;text-transform:none!important}
+body:is([data-mode=world],[data-mode=island]) .ivoryFind .finder select{color:var(--bkInk)!important;font:600 15px var(--bf)!important}
+body:is([data-mode=world],[data-mode=island]) .ivoryFind .finder .go{background:var(--bkBlue)!important;color:#fff!important;border-radius:6px!important;height:auto!important;min-height:56px!important;padding:0 28px!important;font:700 17px var(--bf)!important;box-shadow:none!important}
+body:is([data-mode=world],[data-mode=island]) .ivoryFind .finder .go:hover{background:var(--bkBlueD)!important}
+body:is([data-mode=world],[data-mode=island]) .ivoryFind .stats{max-width:1180px;width:100%;margin:6px auto 0;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px!important;justify-content:stretch!important}
+body:is([data-mode=world],[data-mode=island]) .ivoryFind .stats>span{border:1px solid var(--bkLine)!important;border-radius:8px!important;padding:12px 14px!important;background:#fff!important;display:flex;gap:10px;align-items:center}
+body:is([data-mode=world],[data-mode=island]) .ivoryFind .stats svg{color:var(--bkBlue)!important;width:22px;height:22px}
+body:is([data-mode=world],[data-mode=island]) .ivoryFind .stats b{color:var(--bkInk)!important;font:700 15px var(--bf)!important}
+body:is([data-mode=world],[data-mode=island]) .ivoryFind .stats small{color:var(--bkSoft)!important}
+/* sections: white / light grey, plain left headings */
+body:is([data-mode=world],[data-mode=island]) .band{background:#fff!important;color:var(--bkInk)!important;padding-top:clamp(28px,3.4vw,44px)!important;padding-bottom:clamp(28px,3.4vw,44px)!important}
+body:is([data-mode=world],[data-mode=island]) .band:nth-of-type(even){background:var(--bkAlt)!important}
+body:is([data-mode=world],[data-mode=island]) .band .moonBg,body:is([data-mode=world],[data-mode=island]) .band .gBg{display:none}
+body:is([data-mode=world],[data-mode=island]) .kick{color:var(--bkBlue)!important;background:none!important;font:700 12px var(--bf)!important;letter-spacing:.02em!important;text-transform:none!important;padding:0!important;border:0!important}
+body:is([data-mode=world],[data-mode=island]) .kick::before,body:is([data-mode=world],[data-mode=island]) .kick::after{display:none!important}
+body:is([data-mode=world],[data-mode=island]) .band h2,body:is([data-mode=world],[data-mode=island]) .planB h2{font:700 clamp(22px,2.2vw,26px)/1.25 var(--bf)!important;color:var(--bkInk)!important;letter-spacing:0!important;text-align:left!important}
+body:is([data-mode=world],[data-mode=island]) .band h2 em,body:is([data-mode=world],[data-mode=island]) .planB h2 em{color:inherit!important;-webkit-text-fill-color:currentColor!important;background:none!important;font-style:normal}
+body:is([data-mode=world],[data-mode=island]) .band h2 br{display:none}
+body:is([data-mode=world],[data-mode=island]) .band p,body:is([data-mode=world],[data-mode=island]) .band .lead,body:is([data-mode=world],[data-mode=island]) .mHead p,body:is([data-mode=world],[data-mode=island]) .tlHead p,body:is([data-mode=world],[data-mode=island]) .isleHead p{color:var(--bkSoft)!important}
+body:is([data-mode=world],[data-mode=island]) .mHead,body:is([data-mode=world],[data-mode=island]) .tlHead,body:is([data-mode=world],[data-mode=island]) .isleHead{text-align:left!important;align-items:flex-start!important}
+body:is([data-mode=world],[data-mode=island]) .band .quip,body:is([data-mode=world],[data-mode=island]) .planB .quip{background:var(--bkTint)!important;color:var(--bkHead)!important;border:0!important;box-shadow:none!important;border-radius:4px!important;font:600 12.5px var(--bf)!important}
+/* buttons: square-ish Booking buttons */
+body:is([data-mode=world],[data-mode=island]) .btn{border-radius:6px!important;letter-spacing:0!important;text-transform:none!important;font-weight:600!important}
+body:is([data-mode=world],[data-mode=island]) .btn.acc,body:is([data-mode=world],[data-mode=island]) .btn.gold,body:is([data-mode=world],[data-mode=island]) .btn.blue,body:is([data-mode=world],[data-mode=island]) .btn.sun,body:is([data-mode=world],[data-mode=island]) .btn.dark{background:var(--bkBlue)!important;color:#fff!important;box-shadow:none!important}
+body:is([data-mode=world],[data-mode=island]) .btn.acc:hover,body:is([data-mode=world],[data-mode=island]) .btn.gold:hover{background:var(--bkBlueD)!important}
+body:is([data-mode=world],[data-mode=island]) .btn.line,body:is([data-mode=world],[data-mode=island]) .btn.outline,body:is([data-mode=world],[data-mode=island]) .btn.ghost,body:is([data-mode=world],[data-mode=island]) .btn.outline.light{background:#fff!important;color:var(--bkBlue)!important;box-shadow:inset 0 0 0 1px var(--bkBlue)!important}
+body:is([data-mode=world],[data-mode=island]) .btn.wa{background:#fff!important;color:#128C7E!important;box-shadow:inset 0 0 0 1px #25D366!important}
+/* cards: white, thin grey border, small radius */
+body:is([data-mode=world],[data-mode=island]) .mCard,body:is([data-mode=world],[data-mode=island]) .pk,body:is([data-mode=world],[data-mode=island]) .svc,body:is([data-mode=world],[data-mode=island]) .kCard,body:is([data-mode=world],[data-mode=island]) .match,body:is([data-mode=world],[data-mode=island]) .tlDays>li,body:is([data-mode=world],[data-mode=island]) .route3>*,body:is([data-mode=world],[data-mode=island]) .ent,body:is([data-mode=world],[data-mode=island]) .offices>*,body:is([data-mode=world],[data-mode=island]) .placeCard,body:is([data-mode=world],[data-mode=island]) .routeBox,body:is([data-mode=world],[data-mode=island]) .appB .quick>*,body:is([data-mode=world],[data-mode=island]) .stage,body:is([data-mode=world],[data-mode=island]) .gCard,body:is([data-mode=world],[data-mode=island]) .post{border-radius:8px!important}
+body:is([data-mode=world],[data-mode=island]) .pk,body:is([data-mode=world],[data-mode=island]) .svc,body:is([data-mode=world],[data-mode=island]) .kCard,body:is([data-mode=world],[data-mode=island]) .match,body:is([data-mode=world],[data-mode=island]) .tlDays>li,body:is([data-mode=world],[data-mode=island]) .ent,body:is([data-mode=world],[data-mode=island]) .placeCard,body:is([data-mode=world],[data-mode=island]) .routeBox,body:is([data-mode=world],[data-mode=island]) .stage{background:#fff!important;border:1px solid var(--bkLine)!important;box-shadow:none!important;color:var(--bkInk)!important;backdrop-filter:none!important}
+body:is([data-mode=world],[data-mode=island]) .pk:hover,body:is([data-mode=world],[data-mode=island]) .match:hover,body:is([data-mode=world],[data-mode=island]) .svc:hover{box-shadow:0 2px 8px rgba(26,26,26,.16)!important}
+body:is([data-mode=world],[data-mode=island]) .pk *,body:is([data-mode=world],[data-mode=island]) .tlDays>li *{text-shadow:none!important}
+body:is([data-mode=world],[data-mode=island]) .pk h3,body:is([data-mode=world],[data-mode=island]) .pk b,body:is([data-mode=world],[data-mode=island]) .pk .pkT,body:is([data-mode=world],[data-mode=island]) .tlDays b,body:is([data-mode=world],[data-mode=island]) .svc b,body:is([data-mode=world],[data-mode=island]) .kCard b{color:var(--bkInk)!important}
+body:is([data-mode=world],[data-mode=island]) .pk small,body:is([data-mode=world],[data-mode=island]) .pk p,body:is([data-mode=world],[data-mode=island]) .pk span:not(.pkTag):not(.badge),body:is([data-mode=world],[data-mode=island]) .tlDays small,body:is([data-mode=world],[data-mode=island]) .tlDays span{color:var(--bkSoft)!important}
+body:is([data-mode=world],[data-mode=island]) .pk.feat{background:#fff!important}
+body:is([data-mode=world],[data-mode=island]) .pk .pkImg,body:is([data-mode=world],[data-mode=island]) .pk img{border-radius:8px 8px 0 0!important}
+body:is([data-mode=world],[data-mode=island]) .pk .price,body:is([data-mode=world],[data-mode=island]) .pk .pkPrice,body:is([data-mode=world],[data-mode=island]) .pk [class*=rice]{background:none!important;border:0!important;color:var(--bkInk)!important}
+body:is([data-mode=world],[data-mode=island]) .pk [class*=rice] b,body:is([data-mode=world],[data-mode=island]) .pk [class*=rice] strong{color:var(--bkInk)!important;font-size:18px!important}
+body:is([data-mode=world],[data-mode=island]) #packGrid .pkGo{box-shadow:none!important;background:none!important;color:var(--bkBlue)!important;padding:0 4px!important}
+body:is([data-mode=world],[data-mode=island]) .pkTag,body:is([data-mode=world],[data-mode=island]) .pk .badge,body:is([data-mode=world],[data-mode=island]) .xmasTag{background:#008234!important;color:#fff!important;border-radius:4px!important;border:0!important}
+/* mission tiles: photo cards like "Browse by property type" */
+body:is([data-mode=world],[data-mode=island]) .mCard{box-shadow:none!important;border:0!important;overflow:hidden}
+body:is([data-mode=world],[data-mode=island]) .mCard::before{border-radius:8px!important}
+body:is([data-mode=world],[data-mode=island]) .missions .mCard b{font:700 15px var(--bf)!important}
+/* tabs as Booking pills */
+body:is([data-mode=world],[data-mode=island]) .tabs2{background:none!important;border:0!important;box-shadow:none!important;gap:8px!important}
+body:is([data-mode=world],[data-mode=island]) .tabs2 button{border-radius:999px!important;border:1px solid var(--bkLine)!important;background:#fff!important;color:var(--bkInk)!important;font:500 14px var(--bf)!important;box-shadow:none!important}
+body:is([data-mode=world],[data-mode=island]) .tabs2 button[aria-selected=true],body:is([data-mode=world],[data-mode=island]) .tabs2 button.on{background:var(--bkTint)!important;border-color:var(--bkBlue)!important;color:var(--bkBlue)!important}
+/* journey questions */
+body:is([data-mode=world],[data-mode=island]) .stage .ans button,body:is([data-mode=world],[data-mode=island]) .opt{border-radius:8px!important;border:1px solid var(--bkLine)!important;background:#fff!important;color:var(--bkInk)!important;box-shadow:none!important}
+body:is([data-mode=world],[data-mode=island]) .stage .ans button[aria-pressed=true],body:is([data-mode=world],[data-mode=island]) .opt.on,body:is([data-mode=world],[data-mode=island]) .opt[aria-pressed=true]{border-color:var(--bkBlue)!important;background:var(--bkTint)!important;color:var(--bkHead)!important;box-shadow:inset 0 0 0 1px var(--bkBlue)!important}
+/* map + timeline */
+body:is([data-mode=world],[data-mode=island]) .isle,body:is([data-mode=world],[data-mode=island]) .tline{background:var(--bkAlt)!important;color:var(--bkInk)!important}
+body:is([data-mode=world],[data-mode=island]) .tlDays>li{background:#fff!important}
+body:is([data-mode=world],[data-mode=island]) .tlDays .n,body:is([data-mode=world],[data-mode=island]) .tlDays i{background:var(--bkBlue)!important;color:#fff!important;border:0!important}
+body:is([data-mode=world],[data-mode=island]) .mapBox{background:#EAF2FB!important;border:1px solid var(--bkLine);border-radius:8px!important}
+/* trips band (was dark navy) */
+body:is([data-mode=world],[data-mode=island]) .tripsB{background:var(--bkAlt)!important;color:var(--bkInk)!important}
+body:is([data-mode=world],[data-mode=island]) .tripsB *{text-shadow:none}
+/* app band, services, about */
+body:is([data-mode=world],[data-mode=island]) .appB{background:#fff!important}
+body:is([data-mode=world],[data-mode=island]) .whyB{background:var(--bkAlt)!important}
+body:is([data-mode=world],[data-mode=island]) .whyArt{border-radius:8px!important;overflow:hidden}
+body:is([data-mode=world],[data-mode=island]) .whyNote{background:#fff!important;color:var(--bkInk)!important}
+/* contact band (was photo) */
+body:is([data-mode=world],[data-mode=island]) .planB{background:var(--bkHead)!important;color:#fff!important}
+body:is([data-mode=world],[data-mode=island]) .planB .pBg,body:is([data-mode=world],[data-mode=island]) .planB>img,body:is([data-mode=world],[data-mode=island]) .planB .bg{display:none!important}
+body:is([data-mode=world],[data-mode=island]) .planB h2{color:#fff!important}
+body:is([data-mode=world],[data-mode=island]) .planB p,body:is([data-mode=world],[data-mode=island]) .planB .offices *{color:rgba(255,255,255,.92)!important}
+body:is([data-mode=world],[data-mode=island]) .planB .pForm{background:#fff!important;border-radius:8px!important;border:0!important;color:var(--bkInk)!important;box-shadow:0 2px 8px rgba(26,26,26,.16)!important;backdrop-filter:none!important}
+body:is([data-mode=world],[data-mode=island]) .planB .pForm *{color:var(--bkInk)}
+body:is([data-mode=world],[data-mode=island]) .planB .pForm small,body:is([data-mode=world],[data-mode=island]) .planB .pForm label>span{color:var(--bkSoft)!important}
+body:is([data-mode=world],[data-mode=island]) .planB .offices>*{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.2)!important}
+body:is([data-mode=world],[data-mode=island]) .planB .btn.acc{background:var(--bkYel)!important;color:#1A1A1A!important}
+body:is([data-mode=world],[data-mode=island]) .planB .pForm .btn.acc{background:var(--bkBlue)!important;color:#fff!important}
+body:is([data-mode=world],[data-mode=island]) .contactB{background:#fff!important}
+/* footer like Booking: light */
+body:is([data-mode=world],[data-mode=island]) .siteFoot{background:#F5F7FA!important;color:var(--bkInk)!important;padding-top:40px!important}
+body:is([data-mode=world],[data-mode=island]) .siteFoot .skyline{display:none!important}
+body:is([data-mode=world],[data-mode=island]) .siteFoot *{color:inherit}
+body:is([data-mode=world],[data-mode=island]) .siteFoot .fCol b{color:var(--bkInk)!important}
+body:is([data-mode=world],[data-mode=island]) .siteFoot .fCol button,body:is([data-mode=world],[data-mode=island]) .siteFoot .fCol a,body:is([data-mode=world],[data-mode=island]) .siteFoot .fCol span{color:var(--bkBlue)!important}
+body:is([data-mode=world],[data-mode=island]) .siteFoot .fCol span{color:var(--bkSoft)!important}
+body:is([data-mode=world],[data-mode=island]) .siteFoot p,body:is([data-mode=world],[data-mode=island]) .siteFoot small{color:var(--bkSoft)!important}
+body:is([data-mode=world],[data-mode=island]) .siteFoot .fBrand img{content:url(assets/deima-logo-color.png?v=1)}
+body:is([data-mode=world],[data-mode=island]) .newsBox{background:var(--bkHead)!important;border-radius:8px!important;border:0!important;color:#fff!important}
+body:is([data-mode=world],[data-mode=island]) .newsBox *{color:#fff}
+body:is([data-mode=world],[data-mode=island]) .newsBox .btn{background:var(--bkBlue)!important;color:#fff!important}
+/* manage your trip (Deima Traveller) */
+.tripApp .taIn{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;background:#fff;border:1px solid #E7E7E7;border-radius:8px;padding:clamp(18px,2.6vw,32px)}
+.tripApp .taNote{font-size:13px;margin-top:10px}
+.tripApp .taFeat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tripApp .taFeat li{display:grid;grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;padding:14px;border-radius:8px;background:#EBF3FF}
+.tripApp .taFeat svg{grid-row:span 2;width:36px;height:36px;padding:8px;border-radius:8px;background:#fff;color:#006CE4}
+.tripApp .taFeat b{font:700 14.5px var(--bf);color:#1A1A1A}.tripApp .taFeat span{font-size:13px;color:#595959;line-height:1.4}
+@media(max-width:900px){.tripApp .taIn{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.tripApp .taFeat{gap:8px}.tripApp .taFeat li{padding:10px;grid-template-columns:30px minmax(0,1fr)}.tripApp .taFeat svg{width:30px;height:30px;padding:6px}.tripApp .hActs{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}}
+/* phones */
+@media(max-width:760px){
+ body:is([data-mode=world],[data-mode=island]) .top .nav{display:none!important}
+ body:is([data-mode=world],[data-mode=island]) .top .btn.myTrip{display:none!important}
+ body:is([data-mode=world],[data-mode=island]) .pHero{padding:20px 16px 60px!important}
+ body:is([data-mode=world],[data-mode=island]) .pHero h1{font-size:28px!important}
+ body:is([data-mode=world],[data-mode=island]) .pHero .sub{font-size:15px!important}
+ body:is([data-mode=world],[data-mode=island]) .ivoryFind{padding:0 12px!important;margin-top:-40px}
+ body:is([data-mode=world],[data-mode=island]) .ivoryFind .finder{grid-template-columns:minmax(0,1fr)!important}
+ body:is([data-mode=world],[data-mode=island]) .ivoryFind .finder label{min-height:50px}
+ body:is([data-mode=world],[data-mode=island]) .ivoryFind .finder .go{min-height:48px!important;justify-content:center}
+ body:is([data-mode=world],[data-mode=island]) .ivoryFind .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:is([data-mode=world],[data-mode=island]) .ivoryFind .stats>span{padding:10px!important}
+}
+body:is([data-mode=world],[data-mode=island]) .wFind .stats>span:nth-child(n+4){display:none!important}
+body:is([data-mode=world],[data-mode=island]) .wFind .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+body:is([data-mode=world],[data-mode=island]) .planB::before{display:none!important}
+body:is([data-mode=world],[data-mode=island]) .planB .planBg{display:none!important}
+/* v8.1 fixes */
+body:is([data-mode=world],[data-mode=island]) .pHero .hL .quip{background:var(--bkYel)!important;color:#1A1A1A!important;opacity:1!important;text-shadow:none!important}
+body:is([data-mode=world],[data-mode=island]) .pHero *{text-shadow:none!important}
+body:is([data-mode=world],[data-mode=island]) .pk .pkRibbon{background:#003B95!important;color:#fff!important;border:0!important;border-radius:4px!important;font:700 11px var(--bf)!important;letter-spacing:.02em!important}
+body:is([data-mode=world],[data-mode=island]) .pk .pkDate{background:#EBF3FF!important;color:#003B95!important;border:0!important;border-radius:4px!important;font:600 12px var(--bf)!important}
+body:is([data-mode=world],[data-mode=island]) .pk .xmasTag{background:#008234!important;color:#fff!important}
+body:is([data-mode=world],[data-mode=island]) .pk .xmasTag *{color:#fff!important}
+body:is([data-mode=world],[data-mode=island]) .pk .pkIncl i,body:is([data-mode=world],[data-mode=island]) .pk .pkIncl span{background:#EBF3FF!important;color:#006CE4!important}
+body:is([data-mode=world],[data-mode=island]) .band h2 *{color:inherit!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+body:is([data-mode=world],[data-mode=island]) .mHead .kick{justify-self:start!important;text-align:left!important}
+body:is([data-mode=world],[data-mode=island]) .mHead{justify-items:start!important}
+body:is([data-mode=world],[data-mode=island]) .pk [class*=rice]{box-shadow:none!important;padding:0!important}
+body:is([data-mode=world],[data-mode=island]) .planB .pForm{padding:16px!important}
+body:is([data-mode=world],[data-mode=island]) .planB .planForm{background:#fff!important;border:0!important;padding:0!important;border-radius:0!important;backdrop-filter:none!important;box-shadow:none!important}
+body:is([data-mode=world],[data-mode=island]) .planB .planForm .f span{color:#1A1A1A!important;font:600 13px var(--bf)!important;letter-spacing:0!important;text-transform:none!important}
+body:is([data-mode=world],[data-mode=island]) .planB .planForm input,body:is([data-mode=world],[data-mode=island]) .planB .planForm select{background:#fff!important;color:#1A1A1A!important;border:1px solid #868686!important;border-radius:4px!important}
+body:is([data-mode=world],[data-mode=island]) .planB .posts a,body:is([data-mode=world],[data-mode=island]) .planB .posts button{background:#fff!important;color:#006CE4!important;border:1px solid #E7E7E7!important;border-radius:999px!important}
+body:is([data-mode=world],[data-mode=island]) .planB .pTalk .quip{background:#FFB700!important;color:#1A1A1A!important}
+body:is([data-mode=world],[data-mode=island]) .planB .kick{color:#FFB700!important}
+body:is([data-mode=world],[data-mode=island]) .route3>*,body:is([data-mode=world],[data-mode=island]) .route3 li{background:#EBF3FF!important;border:0!important;color:#1A1A1A!important}
+body:is([data-mode=world],[data-mode=island]) .kCard svg,body:is([data-mode=world],[data-mode=island]) .kCard i,body:is([data-mode=world],[data-mode=island]) .svc svg{color:#006CE4!important}
+body:is([data-mode=world],[data-mode=island]) .kCard .ic,body:is([data-mode=world],[data-mode=island]) .kCard>span:first-child,body:is([data-mode=world],[data-mode=island]) .svc .ic{background:#EBF3FF!important}
+body:is([data-mode=world],[data-mode=island]) .pHero .hActs .btn:not(.outline){background:#fff!important;color:#003B95!important}

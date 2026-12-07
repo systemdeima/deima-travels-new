@@ -5,6 +5,22 @@
 (()=>{'use strict';
 // "English": ["日本語", "한국어"]
 const T={
+"My trip":["マイトリップ", "내 여행"],
+"Already booked?":["ご予約済みですか?", "이미 예약하셨나요?"],
+"Manage your trip in":["旅の管理は", "여행 관리는"],
+"Deima Traveller":["Deima Traveller", "Deima Traveller"],
+"Once you book, your whole trip lives in one app: day-by-day plan, hotels and pickups, your driver or guide, and help in one tap.":["ご予約後は、旅のすべてがひとつのアプリに。日ごとの予定、ホテルと送迎、ドライバーやガイド、ワンタップのサポートまで。", "예약 후에는 여행 전체가 한 앱에 담깁니다. 일자별 일정, 호텔과 픽업, 기사님과 가이드, 원탭 도움까지."],
+"Open Deima Traveller":["Deima Travellerを開く", "Deima Traveller 열기"],
+"First time? Activate with your code":["初めての方はコードで有効化", "처음이세요? 코드로 활성화"],
+"Your activation code arrives by e-mail from Deima Travels after you book.":["有効化コードはご予約後、Deima Travelsからメールで届きます。", "활성화 코드는 예약 후 Deima Travels에서 이메일로 보내 드립니다."],
+"Today":["今日", "오늘"],
+"What's on, pickup times and where to be.":["今日の予定、送迎時刻、集合場所。", "오늘 일정, 픽업 시간, 만날 장소."],
+"Your full itinerary, updated by your planner.":["プランナーが更新する旅程のすべて。", "플래너가 업데이트하는 전체 일정."],
+"Hotels and pickups":["ホテルと送迎", "호텔과 픽업"],
+"Every stay and transfer, with addresses.":["すべての宿泊と送迎を住所つきで。", "모든 숙소와 이동을 주소와 함께."],
+"My team and help":["担当チームとヘルプ", "담당 팀과 도움"],
+"Call your driver, guide or planner in one tap.":["ドライバー、ガイド、プランナーにワンタップで連絡。", "기사님, 가이드, 플래너에게 한 번에 전화."],
+"My trip (Deima Traveller)":["マイトリップ(Deima Traveller)", "내 여행 (Deima Traveller)"],
 "Quick tour":["クイックツアー", "간단 안내"],
 "Good to know":["ご案内", "알아두면 좋아요"],
 "Next":["次へ", "다음"],

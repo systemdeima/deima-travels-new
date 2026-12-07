@@ -155,7 +155,7 @@ $$('.pHero').forEach(h=>{
  sl.innerHTML=items.map(([id],i)=>`<div class="slide${i?'':' on'}"><img src="${U(id,2000)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'} onerror="this.remove()"></div>`).join('');
  dots.innerHTML=items.map(([id,n,x],i)=>cards?`<button type="button" class="dc" aria-current="${i===0}" aria-label="Show ${esc(n)}"><span class="th"><img src="${U(id,240)}" alt="" loading="lazy" onerror="this.remove()"></span><span><b>${esc(n)}</b><small>${esc(x||'')}</small></span></button>`:`<button type="button" aria-label="Show ${esc(n)}" aria-current="${i===0}"></button>`).join('');
  const S=[...sl.children],D=[...dots.children];let cur=0,tm=null;
- const go=i=>{cur=(i+S.length)%S.length;S.forEach((s,j)=>s.classList.toggle('on',j===cur));D.forEach((d,j)=>d.setAttribute('aria-current',j===cur));nm.textContent=items[cur][1];if(sub)sub.textContent=items[cur][2]||''};
+ const go=i=>{cur=(i+S.length)%S.length;S.forEach((s,j)=>s.classList.toggle('on',j===cur));D.forEach((d,j)=>d.setAttribute('aria-current',j===cur));if(nm)nm.textContent=items[cur][1];if(sub)sub.textContent=items[cur][2]||''};
  D.forEach((d,j)=>d.onclick=()=>{go(j);auto()});
  const auto=()=>{clearInterval(tm);if(!RM)tm=setInterval(()=>{if(!document.hidden&&mode===page&&scrollY<innerHeight)go(cur+1)},8000)};
  heroes[page]={play:()=>{go(cur);auto()},stop:()=>clearInterval(tm)};
