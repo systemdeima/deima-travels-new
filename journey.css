@@ -1454,3 +1454,13 @@ body[data-mode=island] .mtTabs button[aria-pressed=true]{background:#E6F7F3;colo
 .mtBadge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#F59E0B;color:#0B1B3F;font:800 10.5px/20px var(--bf);font-style:normal;text-align:center;box-shadow:0 0 0 2px #fff}
 .appNav a[data-trav-open]{position:relative}.appNav .mtBadge{top:2px;right:calc(50% - 22px)}
 @media(max-width:760px){.mtBox{width:100%;animation-name:mtUp}@keyframes mtUp{from{transform:translateY(30px);opacity:0}}}
+.mtWide{width:100%}
+.mtTick{display:grid!important;grid-template-columns:20px minmax(0,1fr);gap:8px!important;align-items:start}
+.mtTick input{width:18px;height:18px;margin:2px 0 0;accent-color:#1E6FE8}
+.mtTick span{font:400 12.5px/1.45 var(--bf)!important;color:#33415C!important}.mtTick a{color:#1E6FE8;font-weight:600}
+.mtFbL{margin:6px 0 2px!important;font:600 13px var(--bf)!important;color:#33415C!important}
+.mtStars{display:flex;gap:6px;margin-bottom:4px}
+.mtStars button{width:40px;height:40px;border-radius:10px;border:1px solid #DCE6F7;background:#fff;color:#C9D6EA;font-size:20px;cursor:pointer}
+.mtStars button[aria-pressed=true]{background:#FEF3C7;border-color:#F59E0B;color:#F59E0B}
+.mtCard textarea{width:100%;box-sizing:border-box;border:1px solid #C9D6EA;border-radius:12px;padding:10px 12px;font:400 14px var(--bf);margin:8px 0;resize:vertical}
+.mtCard .btn{width:100%}
