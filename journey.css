@@ -1464,3 +1464,48 @@ body[data-mode=island] .mtTabs button[aria-pressed=true]{background:#E6F7F3;colo
 .mtStars button[aria-pressed=true]{background:#FEF3C7;border-color:#F59E0B;color:#F59E0B}
 .mtCard textarea{width:100%;box-sizing:border-box;border:1px solid #C9D6EA;border-radius:12px;padding:10px 12px;font:400 14px var(--bf);margin:8px 0;resize:vertical}
 .mtCard .btn{width:100%}
+/* ===== v10: visa checker, trip tools in the itinerary popup ===== */
+.visaB .vIn{display:grid;gap:18px}
+.visaB .mHead{text-align:left}
+.vForm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px;background:#fff;border:1px solid #DCE6F7;border-radius:22px;padding:8px;box-shadow:0 14px 34px rgba(11,27,63,.07)}
+.vForm label{display:grid;gap:2px;padding:6px 14px;border-radius:16px}
+.vForm label+label{border-left:1px solid #E3EBF8}
+.vForm small{font:600 12px var(--bf);color:#4A5A78}
+.vForm select{border:0;background:none;font:600 16px var(--bf);color:#0B1B3F;padding:2px 0;min-width:0;width:100%}
+.vForm .btn{align-self:center}
+.vRes{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.vRes[hidden]{display:none}
+.vMain,.vTips{border-radius:22px;padding:20px}
+.vMain{background:#fff;border:1px solid #DCE6F7}
+.vFor{margin:0 0 4px;font:600 13px var(--bf);color:#4A5A78}
+.vMain h3{margin:0 0 6px;font:800 20px var(--hf);color:#0B1B3F}
+.vNote{margin:0 0 10px;font-size:14px;color:#33415C}
+.vDocs{list-style:none;margin:0 0 14px;padding:0}
+.vDocs li{border-top:1px solid #EEF2F8}
+.vDocs label{display:flex;gap:12px;align-items:center;padding:9px 0;font-size:14.5px;color:#0B1B3F;cursor:pointer}
+.vDocs input{width:20px;height:20px;accent-color:#1E6FE8;flex:none}
+.vTips{background:#FFF7E6;border:1px solid #F5D58A;color:#3D3420}
+.vTips h4{margin:0 0 8px;font:800 16px var(--hf);color:#3D3420}
+.vTips ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}
+@media(max-width:900px){.vForm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vForm label+label{border-left:0}.vForm .btn{grid-column:1/-1;width:100%}.vRes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.vForm{grid-template-columns:minmax(0,1fr)}.visaB .hActs{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}}
+.pkPlan{display:grid;gap:12px;margin:14px 0;padding:14px;border-radius:18px;background:#F4F8FF;border:1px solid #DCE6F7}
+.ppEst{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.ppL{font:600 14px var(--bf);color:#0B1B3F}
+.ppStep{display:flex;align-items:center;gap:10px}
+.ppStep button{width:40px;height:40px;border-radius:50%;border:1px solid #C9D6EA;background:#fff;font-size:18px;color:#0B1B3F;cursor:pointer}
+.ppStep b{min-width:22px;text-align:center;font:800 17px var(--hf);color:#0B1B3F}
+.ppTot{margin:0;flex:1 1 220px;font-size:14px;color:#0B1B3F}.ppTot b{font:800 18px var(--hf)}.ppTot small{display:block;font-size:12px;color:#4A5A78}
+.ppBtns{display:flex;flex-wrap:wrap;gap:8px}
+.ppBtns .btn{flex:1 1 140px}
+.ppBtns [aria-pressed=true]{background:#EAF2FF!important;color:#0B4FC0!important}
+.ppWatch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+.ppWatch[hidden]{display:none}
+.ppWatch>p:first-child{grid-column:1/-1;margin:0;font-size:13.5px;color:#33415C}
+.ppWatch label{display:grid;gap:4px}.ppWatch label span{font:600 12.5px var(--bf);color:#33415C}
+.ppWatch input{height:40px;border:1px solid #C9D6EA;border-radius:12px;padding:0 12px;font:500 14px var(--bf);background:#fff;color:#0B1B3F}
+.ppMsg{grid-column:1/-1;margin:0;font:600 13px var(--bf);color:#0B4FC0}.ppMsg:empty{display:none}
+@media(max-width:760px){.ppWatch{grid-template-columns:minmax(0,1fr)}}
+.mtWx{display:inline-block;margin:0 0 8px 6px;font:600 11.5px var(--bf);color:#CFE3FF;background:rgba(255,255,255,.1);border-radius:999px;padding:3px 9px}
+.mtChk{cursor:pointer}.mtChk input{width:20px;height:20px;accent-color:#16A34A;flex:none;margin:0}
+.visaB .mHead .quip{justify-self:start;align-self:start;width:auto}.visaB .mHead{align-items:start}

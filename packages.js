@@ -116,6 +116,39 @@ function card(p,i){
 }
 function render(){$('#packGrid').innerHTML=P.map(card).join('');$$('#packGrid .pk').forEach(b=>b.addEventListener('click',e=>{if(e.target.closest('a'))return;const p=P.find(p=>p.id===b.dataset.pk);if(e.target.closest('[data-pq]')){ask(p);return}if(e.target.closest('[data-pw]')){ask(p,true);return}open(p)}));if(window.DeimaInview)$$('#packGrid video[data-inview]').forEach(v=>window.DeimaInview(v));else setTimeout(()=>window.DeimaInview&&$$('#packGrid video[data-inview]').forEach(v=>window.DeimaInview(v)),0)}
 
+/* ---------- trip tools in the popup: rough total, save, share, watch ---------- */
+const lkr=p=>{const m=/^LKR\s*([\d,]+)/.exec(p.price||'');return m?+m[1].replace(/,/g,''):0};
+const SAVED='deimaSaved',WATCH='deimaWatch';
+const getL=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}};
+const setL=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const shareUrl=p=>location.origin+location.pathname+'#trip='+p.id;
+function plan(p){
+ const pp=lkr(p),saved=getL(SAVED).includes(p.id),watched=getL(WATCH).some(w=>w.id===p.id);
+ return `<div class="pkPlan">
+  ${pp?`<div class="ppEst"><span class="ppL">Travellers</span><div class="ppStep"><button type="button" data-dn aria-label="One less traveller">−</button><b data-n>2</b><button type="button" data-up aria-label="One more traveller">+</button></div>
+   <p class="ppTot">Rough total <b data-tot>LKR ${(pp*2).toLocaleString('en-US')}</b><small>At the “from” price. Your planner confirms the exact price.</small></p></div>`:''}
+  <div class="ppBtns"><button type="button" class="btn line sm" data-save aria-pressed="${saved}">${saved?'Saved ✓':'Save trip'}</button><a class="btn wa sm" data-share target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(p.title+' · '+p.dates+' · '+p.price+'\n'+shareUrl(p))}">Share on WhatsApp</a><button type="button" class="btn line sm" data-watch aria-pressed="${watched}">${watched?'Watching ✓':'Watch this trip'}</button></div>
+  <form class="ppWatch" hidden novalidate><p>We’ll message you if the price drops or seats run low. No spam, promise.</p>
+   <label><span>Your name</span><input name="nm" autocomplete="name"></label><label><span>WhatsApp number</span><input name="wa" type="tel" autocomplete="tel" placeholder="+94 7X XXX XXXX"></label>
+   <button type="submit" class="btn sm">Notify me</button><p class="ppMsg" role="status"></p></form>
+ </div>`;
+}
+function wirePlan(p){
+ const m=$('#pkm'),pp=lkr(p);let n=2;
+ const up=()=>{const b=m.querySelector('[data-n]'),t=m.querySelector('[data-tot]');if(b)b.textContent=n;if(t)t.textContent='LKR '+(pp*n).toLocaleString('en-US')};
+ const dn=m.querySelector('[data-dn]');if(dn){dn.onclick=()=>{n=Math.max(1,n-1);up()};m.querySelector('[data-up]').onclick=()=>{n=Math.min(20,n+1);up()}}
+ const sv=m.querySelector('[data-save]');sv.onclick=()=>{let l=getL(SAVED);const on=!l.includes(p.id);l=on?[...l,p.id]:l.filter(x=>x!==p.id);setL(SAVED,l);sv.setAttribute('aria-pressed',on);sv.textContent=window.DeimaLang?DeimaLang.t(on?'Saved ✓':'Save trip'):(on?'Saved ✓':'Save trip');document.dispatchEvent(new Event('deima:saved'))};
+ const wb=m.querySelector('[data-watch]'),f=m.querySelector('.ppWatch');
+ wb.onclick=()=>{if(getL(WATCH).some(w=>w.id===p.id)){setL(WATCH,getL(WATCH).filter(w=>w.id!==p.id));wb.setAttribute('aria-pressed','false');wb.textContent=window.DeimaLang?DeimaLang.t('Watch this trip'):'Watch this trip';f.hidden=true;document.dispatchEvent(new Event('deima:saved'));return}f.hidden=!f.hidden;if(!f.hidden)f.nm.focus()};
+ f.onsubmit=async e=>{e.preventDefault();const msg=f.querySelector('.ppMsg'),nm=f.nm.value.trim(),wa=f.wa.value.trim();const T=s=>window.DeimaLang?DeimaLang.t(s):s;
+  if(!nm||wa.replace(/\D/g,'').length<9){msg.textContent=T('Enter your name and WhatsApp number.');return}
+  const b=f.querySelector('button');b.disabled=true;msg.textContent=T('Saving…');
+  const r=window.DeimaQuote?await DeimaQuote.notify(nm,wa,'Price alert: please message me if the price or seats change.\nTrip: '+p.title+' ('+p.dates+', '+p.price+')\nLink: '+shareUrl(p)):{ok:false};
+  b.disabled=false;
+  if(r.ok){setL(WATCH,[...getL(WATCH).filter(w=>w.id!==p.id),{id:p.id,at:Date.now()}]);wb.setAttribute('aria-pressed','true');wb.textContent=T('Watching ✓');msg.textContent=T('Done. We’ll message you on WhatsApp.');document.dispatchEvent(new Event('deima:saved'));setTimeout(()=>{f.hidden=true},2200)}
+  else msg.textContent=T('That didn’t go through. Please try again or WhatsApp us.')};
+}
+
 /* ---------- itinerary popup ---------- */
 let map=null,markers=[],lastFocus=null,cur=null;
 function loadLeaflet(){
@@ -137,6 +170,7 @@ function open(p){
   <div class="pkDays"><h4>Day by day</h4>${p.days.map((d,i)=>`<button type="button" class="pkDay" data-day="${i}" style="--c:${DAYC[i%DAYC.length]}"><span class="dn">${d.d}</span>${d.when?`<span class="dw">${d.when}</span>`:''}<b>${d.t}</b><ol start="${n+1}">${d.s.map(s=>{n++;return `<li><strong>${s[0]}</strong><span>${s[3]}</span></li>`}).join('')}</ol></button>`).join('')}
    <div class="pkIncl big">${p.incl.map(k=>`<span>${ico(k)}<em>${k}</em></span>`).join('')}</div>
    ${p.note?`<p class="pkNote">${p.note}</p>`:''}
+   ${plan(p)}
    <p class="pkFine">This is our suggested plan. Times, hotels and stops can be changed to suit you; your planner confirms prices and availability before you book.</p>
   </div>
   <div class="pkMapWrap"><div class="pkMap" id="pkMap" role="img" aria-label="Map of the itinerary stops"></div><p class="pkMapHint">Tap a day to zoom to its stops · tap a pin for details</p></div>
@@ -152,6 +186,7 @@ function open(p){
  const pw=m.querySelector('[data-pw]');if(pw)pw.onclick=()=>{close();ask(p,true)};
  const bld=m.querySelector('[data-build]');if(bld)bld.onclick=()=>{close();window.DeimaTrip&&window.DeimaTrip.open({})};
  $$('#pkm .pkDay').forEach(b=>b.onclick=()=>focusDay(+b.dataset.day));
+ wirePlan(p);
  $$('#pkm video').forEach(v=>{v.preload='auto';v.play().catch(()=>{})});
  loadLeaflet().then(()=>drawMap(p)).catch(()=>{const w=$('#pkm .pkMapWrap');if(w)w.innerHTML='<p class="pkFine">The map could not load. All stops are listed day by day.</p>'});
 }
@@ -178,5 +213,8 @@ function close(){const m=$('#pkm');if(m.hidden)return;m.hidden=true;document.bod
 $('#pkm').addEventListener('click',e=>{if(e.target.id==='pkm')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 render();
-window.DeimaPackages={open:id=>open(P.find(p=>p.id===id)),list:P};
+window.DeimaPackages={open:id=>{const p=P.find(p=>p.id===id);if(p)open(p)},list:P,saved:()=>getL(SAVED),watched:()=>getL(WATCH)};
+/* shared links: #trip=<id> opens that trip */
+const deep=()=>{const m=/^#trip=([\w-]+)/.exec(location.hash);if(m){const p=P.find(x=>x.id===m[1]);if(p){if(window.DeimaJourney)DeimaJourney.show(p.zone==='island'?'island':'world');setTimeout(()=>open(p),400)}}};
+addEventListener('hashchange',deep);setTimeout(deep,700);
 })();

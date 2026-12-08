@@ -73,6 +73,30 @@ const fmt=d=>{if(!d)return '';try{return new Date(d+'T12:00:00').toLocaleDateStr
 const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const wa=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='94'+d.slice(1);return d?'https://wa.me/'+d:''};
 
+/* ---------- weather (Open-Meteo, no key) ---------- */
+const WX={},WC={0:'clear',1:'mostly clear',2:'partly cloudy',3:'cloudy',45:'fog',48:'fog',51:'light drizzle',53:'drizzle',55:'drizzle',61:'light rain',63:'rain',65:'heavy rain',80:'showers',81:'showers',82:'heavy showers',95:'thunderstorms',96:'thunderstorms',99:'thunderstorms',71:'snow',73:'snow',75:'heavy snow'};
+function weather(city){
+  city=String(city||'').split(/[,·(]/)[0].trim();if(!city)return '';
+  if(WX[city]!==undefined)return WX[city];WX[city]='';
+  fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(city)).then(r=>r.json()).then(g=>{const x=g&&g.results&&g.results[0];if(!x)return;
+    return fetch(`https://api.open-meteo.com/v1/forecast?latitude=${x.latitude}&longitude=${x.longitude}&current=temperature_2m,weather_code&timezone=auto`).then(r=>r.json()).then(w=>{const c=w&&w.current;if(!c)return;
+      WX[city]=`${city} now: ${Math.round(c.temperature_2m)}°C · ${t(WC[c.weather_code]||'')}`;render()})}).catch(()=>{});
+  return '';
+}
+/* ---------- saved and watched trips (this device) ---------- */
+function savedCard(){
+  const P=window.DeimaPackages;if(!P)return '';
+  const ids=P.saved(),w=P.watched().map(x=>x.id),all=[...new Set([...ids,...w])].map(id=>P.list.find(p=>p.id===id)).filter(Boolean);
+  if(!all.length)return '';
+  return card('Saved trips',all.map(p=>`<div class="mtRow"><span class="mtGrow"><b>${H(t(p.title))}</b><small>${H(p.dates)} · ${H(p.price)}</small></span>${w.includes(p.id)?`<span class="mtChip ok">${H(t('Watching'))}</span>`:''}<button type="button" class="mtBtn txt" data-mt-pk="${H(p.id)}">${H(t('Open'))}</button></div>`).join(''),'i-heart');
+}
+const CHK=['Passport valid for your whole stay','Sri Lanka visa (ETA) approved','Travel insurance','Arrival flight shared with your planner'];
+function chkCard(D){
+  let on={};try{on=JSON.parse(localStorage.getItem('deimaChk:'+D.ref)||'{}')}catch(e){}
+  if(D.arrFlight)on[3]=true;
+  return card('Before you arrive',CHK.map((c,i)=>`<label class="mtRow mtChk"><input type="checkbox" data-mt-chk="${i}"${on[i]?' checked':''}><span class="mtGrow">${H(t(c))}</span></label>`).join(''),'i-check');
+}
+
 /* ---------- pieces ---------- */
 const person=(name,phone,role)=>`<div class="mtRow"><span class="mtAv">${H((name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span><span class="mtGrow"><b>${H(name||'')}</b><small>${H(t(role))}${phone?'':' · '+H(t('phone not added yet'))}</small></span>${phone?`<a class="mtBtn" href="tel:${H(phone)}" aria-label="${H(t('Call'))}"><svg><use href="#i-phone"/></svg></a><a class="mtBtn wa" href="${wa(phone)}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>`:''}</div>`;
 const card=(title,body,ic)=>`<section class="mtCard">${title?`<h4>${ic?`<svg><use href="#${ic}"/></svg>`:''}${H(t(title))}</h4>`:''}${body}</section>`;
@@ -83,10 +107,12 @@ function viewTour(D){
   const td=today(),n=dayNo(D.arr,td),on=td>=D.arr&&td<=D.dep,day=(D.days||[])[n];
   const tonight=(D.hotels||[]).find(h=>h.in<=td&&h.out>td),next=(D.transfers||[]).find(x=>x.date>=td&&x.status!=='Done');
   const team=(D.team||[]).filter(m=>m.type!=='vehicle');
-  const hero=`<div class="mtHero"><span class="mtRef">${H(D.ref)}</span><b>${on&&day?H(t('Day'))+' '+(n+1)+' · '+H(day.city||''):H(D.title)}</b><p>${on&&day?H(day.plan||''):td<D.arr?H(t('Your trip starts'))+' '+fmt(D.arr)+' · <strong>'+dayNo(td,D.arr)+'</strong> '+H(t('days to go')):H(t('Thank you for travelling with us!'))}</p></div>`;
+  const wx=weather(on&&day?day.city:((D.days||[])[0]||{}).city);
+  const hero=`<div class="mtHero"><span class="mtRef">${H(D.ref)}</span>${wx?`<span class="mtWx">${H(wx)}</span>`:''}<b>${on&&day?H(t('Day'))+' '+(n+1)+' · '+H(day.city||''):H(D.title)}</b><p>${on&&day?H(day.plan||''):td<D.arr?H(t('Your trip starts'))+' '+fmt(D.arr)+' · <strong>'+dayNo(td,D.arr)+'</strong> '+H(t('days to go')):H(t('Thank you for travelling with us!'))}</p></div>`;
   if(TAB==='today')return hero+
     (tonight?card('Tonight',`<p><b>${H(tonight.hotel)}</b>, ${H(tonight.city||'')}</p><small>${H(tonight.meal||'')}${tonight.conf?' · '+H(t('booking'))+' '+H(tonight.conf):''}</small><a class="mtLink" href="${map(tonight.hotel+' '+(tonight.city||''))}" target="_blank" rel="noopener">${H(t('Open in Maps'))} →</a>`,'i-bed'):'')+
     (next?card('Next pickup',`<p><b>${fmt(next.date)} ${H(next.time||'')}</b> · ${H(next.type||'')}</p><small>${H(next.from||'')} → ${H(next.to||'')}${next.driver?' · '+H(t('Driver'))+': '+H(next.driver):''}${next.vehicle?' · '+H(next.vehicle):''}</small>`,'i-car'):'')+
+    (td<D.arr?chkCard(D):'')+
     (td>=addD(D.dep,-1)&&D.status!=='Cancelled'?fbCard(D):'')+
     card('Your team',(team.map(m=>person(m.name,m.phone,roleOf(m))).join('')+(D.incharge?person(D.incharge.name,D.incharge.phone,'Deima staff in charge'):''))||`<p class="mtMuted">${H(t('Your team will be added soon.'))}</p>`,'i-two');
   if(TAB==='plan')return `<div class="mtSub">${fmt(D.arr)} → ${fmt(D.dep)}${D.arrFlight?' · '+H(t('arriving'))+' '+H(D.arrFlight):''}${D.depFlight?' · '+H(t('leaving'))+' '+H(D.depFlight):''}</div>`+
@@ -104,7 +130,8 @@ function fbCard(D){
 function viewGroup(D){
   const td=today(),me=D.me||{},paid=+me.paid||0,due=Math.max(0,(+D.price||0)-paid);
   const chk=[['Passport number given',!!me.passport],['Passport valid 6 months after return',!!(me.pexp&&D.ret&&me.pexp>=addD(D.ret,183))],['Visa approved',me.visa==='Approved'],['Travel insurance',!!me.ins],['Fully paid',due<=0]];
-  const hero=`<div class="mtHero"><span class="mtRef">${H(D.ref)}</span><b>${H(D.title)}</b><p>${H(D.dest||'')} · ${fmt(D.dep)} → ${fmt(D.ret)}${D.dep>td?' · <strong>'+dayNo(td,D.dep)+'</strong> '+H(t('days to go')):''}</p></div>`;
+  const wx=weather(D.dest);
+  const hero=`<div class="mtHero"><span class="mtRef">${H(D.ref)}</span>${wx?`<span class="mtWx">${H(wx)}</span>`:''}<b>${H(D.title)}</b><p>${H(D.dest||'')} · ${fmt(D.dep)} → ${fmt(D.ret)}${D.dep>td?' · <strong>'+dayNo(td,D.dep)+'</strong> '+H(t('days to go')):''}</p></div>`;
   if(TAB==='today'||TAB==='stay')return hero+card('Your checklist',chk.map(c=>`<div class="mtRow"><span class="mtDot ${c[1]?'ok':'warn'}"></span><span class="mtGrow">${H(t(c[0]))}</span><span class="mtChip ${c[1]?'ok':'warn'}">${H(t(c[1]?'Done':'Needed'))}</span></div>`).join('')+(due>0?`<p class="mtDue">${H(t('Still to pay'))}: <b>LKR ${due.toLocaleString('en-US')}</b></p>`:''),'i-check')+
     (D.incharge?card('Your contact at Deima',person(D.incharge.name,D.incharge.phone,'Staff in charge'),'i-two'):'');
   if(TAB==='plan')return card('',kv('Type',D.type)+kv('Flights',D.airline||'—')+kv('Group leader',D.leader||'—'))+(D.incl?card('Included',`<p class="mtPre">${H(D.incl)}</p>`,'i-check'):'');
@@ -131,6 +158,8 @@ function build(){
     const st=e.target.closest('[data-mt-star]');if(st){const c=el.querySelector('#mtFbC'),txt=c?c.value:'';FB[st.dataset.mtStar]=+st.dataset.n;render();const c2=el.querySelector('#mtFbC');if(c2)c2.value=txt;return}
     if(e.target.closest('[data-mt-fb]')){const b=e.target.closest('[data-mt-fb]'),er=el.querySelector('#mtFbE');b.disabled=true;sendFeedback().then(()=>render()).catch(x=>{er.textContent=x.message;b.disabled=false});return}
     if(e.target.closest('[data-mt-next]')){e.preventDefault();close();if(window.DeimaJourney)DeimaJourney.show(DATA&&DATA.kind==='group'?'world':'island');return}
+    const pk=e.target.closest('[data-mt-pk]');if(pk){close();if(window.DeimaPackages)DeimaPackages.open(pk.dataset.mtPk);return}
+    const ck=e.target.closest('[data-mt-chk]');if(ck&&DATA){let on={};try{on=JSON.parse(localStorage.getItem('deimaChk:'+DATA.ref)||'{}')}catch(_){}on[ck.dataset.mtChk]=ck.checked;try{localStorage.setItem('deimaChk:'+DATA.ref,JSON.stringify(on))}catch(_){}return}
     const v=e.target.closest('[data-mt-view]');if(v){e.preventDefault();VIEW=v.dataset.mtView;ERR='';render();return}
   });
   document.addEventListener('keydown',e=>{if(!el.hidden&&e.key==='Escape')close()});
@@ -162,7 +191,7 @@ function render(){
     <p class="mtErr" role="alert">${H(ERR)}</p><button class="btn acc" type="submit">${H(t('Sign in'))}</button></form>
     <button type="button" class="btn line mtWide" data-mt-view="act">${H(t('First time? Activate with your code'))}</button>
     <div class="mtAlt"><a href="${TRAV}" target="_blank" rel="noopener">${H(t('Forgot password?'))}</a></div>
-    <p class="mtFine">${H(t('Your activation code arrives by e-mail from Deima Travels after you book.'))}</p></div>`;
+    <p class="mtFine">${H(t('Your activation code arrives by e-mail from Deima Travels after you book.'))}</p></div>`+savedCard();
     const f=body.querySelector('form');f.onsubmit=async e=>{e.preventDefault();const em=f.em.value.trim().toLowerCase(),pw=f.pw.value;const er=f.querySelector('.mtErr'),b=f.querySelector('button');
       if(!em||!pw){er.textContent=t('Enter your e-mail and password.');return}
       b.disabled=true;b.textContent=t('Signing in…');er.textContent='';try{ERR='';await signIn(em,pw)}catch(x){er.textContent=x.message;b.disabled=false;b.textContent=t('Sign in');f.pw.select()}};
@@ -170,7 +199,7 @@ function render(){
   nav.hidden=!DATA;nav.innerHTML=TABS.map(([k,l,ic])=>`<button type="button" data-mt-tab="${k}" aria-pressed="${TAB===k}"><svg><use href="#${ic}"/></svg><span>${H(t(l))}</span></button>`).join('');
   if(busy&&!DATA){body.innerHTML=`<p class="mtMuted mtCenter">${H(t('Loading your trip…'))}</p>`;return}
   if(!DATA){body.innerHTML=`<div class="mtSign"><p class="mtErr">${H(ERR||t('Your trip could not be loaded.'))}</p><button class="btn acc" type="button" data-mt-reload>${H(t('Try again'))}</button><button class="btn line" type="button" data-mt-out>${H(t('Sign out'))}</button></div>`;return}
-  body.innerHTML=(DATA.kind==='group'?viewGroup(DATA):viewTour(DATA))+`<div class="mtFoot"><button type="button" class="mtLinkBtn" data-mt-reload>${H(t('Refresh'))}</button><button type="button" class="mtLinkBtn" data-mt-out>${H(t('Sign out'))}</button></div>`;
+  body.innerHTML=(DATA.kind==='group'?viewGroup(DATA):viewTour(DATA))+(TAB==='today'?savedCard():'')+`<div class="mtFoot"><button type="button" class="mtLinkBtn" data-mt-reload>${H(t('Refresh'))}</button><button type="button" class="mtLinkBtn" data-mt-out>${H(t('Sign out'))}</button></div>`;
 }
 function open(){if(!el)build();el.hidden=false;document.documentElement.classList.add('mtOpen');render();if(SES&&(!DATA||Date.now()-(open.at||0)>60000)){open.at=Date.now();load()}setTimeout(()=>{const i=el.querySelector('input');(i||el.querySelector('.mtX')).focus({preventScroll:true})},60)}
 function close(){el.hidden=true;document.documentElement.classList.remove('mtOpen')}
@@ -182,6 +211,7 @@ function badge(){
 /* every "My trip" button on the site opens the panel; activation links still go to the Traveller app */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-trav-open],[data-trav-act]');if(!a)return;e.preventDefault();if(a.hasAttribute('data-trav-act')&&!SES)VIEW='act';open()});
 window.DeimaMyTrip={open,close,signedIn:()=>!!SES};
+document.addEventListener('deima:saved',()=>{if(el&&!el.hidden)render()});
 if(location.hash==='#mytrip-open')setTimeout(open,600);
 if(/[?&]activate=1/.test(location.search)||location.hash==='#mytrip-activate'){VIEW=SES?'in':'act';setTimeout(open,600)}
 window.DeimaMyTrip.activate=()=>{VIEW='act';open()};
