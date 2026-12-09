@@ -1647,3 +1647,4 @@ body[data-mode=mice] .appNav .on{color:#7C3AED!important}
 }
 body[data-mode=mice] .adCard{display:none!important}
 #mice .mHead .kick,#mice .mHead h2{margin:0!important}#mice .mHead h2{line-height:1.15!important}
+#mice .mcHero .kick{color:#FBCFE8!important;text-shadow:0 1px 8px rgba(30,12,60,.6)}#mice .mcRfpB .kick{color:#FBCFE8!important}
