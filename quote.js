@@ -128,9 +128,9 @@ function say(el,kind,p,msg){
 }
 
 /* small website requests (price alerts) that go straight into Deima One as a Travels file */
-async function notify(name,phone,msg){
+async function notify(name,phone,msg,email){
   if(!name||String(phone||'').replace(/\D/g,'').length<9)return {ok:false,error:'name/phone'};
-  try{const r=await fetch(SYS_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:SYS_KEY,Authorization:'Bearer '+SYS_KEY},body:JSON.stringify({p:{co:'trav',name,phone,email:'',msg:String(msg).slice(0,1990)}})});
+  try{const r=await fetch(SYS_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:SYS_KEY,Authorization:'Bearer '+SYS_KEY},body:JSON.stringify({p:{co:'trav',name,phone,email:email||'',msg:String(msg).slice(0,1990)}})});
     return {ok:r.ok,file:await r.json().catch(()=>null)}}catch(e){return {ok:false,error:String(e)}}
 }
 window.DeimaQuote={submit,build,check,notify,live:!!ENDPOINT,system:SYS_URL};

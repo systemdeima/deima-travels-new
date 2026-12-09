@@ -105,10 +105,11 @@ let mode='gate';
 {const lk=new URLSearchParams(location.search).get('gate');if(lk)gate.dataset.look=lk}
 function show(m,opts={}){
  mode=m;document.body.dataset.mode=m;
- gate.hidden=m!=='gate';top.hidden=m==='gate';shared.hidden=m==='gate';
- $('#world').hidden=m!=='world';$('#island').hidden=m!=='island';
+ gate.hidden=m!=='gate';top.hidden=m==='gate';shared.hidden=m==='gate'||m==='mice';
+ $('#world').hidden=m!=='world';$('#island').hidden=m!=='island';const mc=$('#mice');if(mc)mc.hidden=m!=='mice';
  $$('.dirSw [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
- if(m!=='gate'){J.mode=m;save();setPackHead();const pg=$('#packGrid');if(pg){pg.scrollLeft=0;pg._railUpd&&setTimeout(pg._railUpd,60)}playHero(m);if($('#posts'))drawPosts();tab('packs');xmas()}else{gate.classList.remove('going');$$('.door').forEach(d=>d.classList.remove('pick'));stopHeroes()}
+ if(m==='mice'){stopHeroes();xmas()}
+ else if(m!=='gate'){J.mode=m;save();setPackHead();const pg=$('#packGrid');if(pg){pg.scrollLeft=0;pg._railUpd&&setTimeout(pg._railUpd,60)}playHero(m);if($('#posts'))drawPosts();tab('packs');xmas()}else{gate.classList.remove('going');$$('.door').forEach(d=>d.classList.remove('pick'));stopHeroes()}
  renderPass();syncNav();barH();
  const h=m==='gate'?'':m;if(location.hash.replace('#','')!==h&&!opts.keepHash)history.pushState(null,'',h?'#'+h:location.pathname+location.search);
  if(!opts.noScroll)window.scrollTo({top:0,behavior:'auto'});
@@ -119,7 +120,7 @@ function choose(m,after){
  if(mode==='gate'&&door&&!RM){gate.classList.add('going');door.classList.add('pick');setTimeout(()=>{show(m);after&&after()},780)}
  else{show(m);after&&after()}
 }
-addEventListener('popstate',()=>{const h=location.hash.replace('#','');if(h==='world'||h==='island')show(h,{keepHash:true});else if(!h)show('gate',{keepHash:true})});
+addEventListener('popstate',()=>{const h=location.hash.replace('#','');if(h==='world'||h==='island'||h==='mice')show(h,{keepHash:true});else if(!h)show('gate',{keepHash:true})});
 $$('.door').forEach(d=>d.addEventListener('click',()=>choose(d.dataset.go)));
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-mode-go],[data-home],[data-jump],[data-sheet],[data-to],.dirSw [data-mode],[data-rail],.fCol [data-guide]');if(!t)return;
@@ -128,7 +129,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.modeGo){e.preventDefault();show(t.dataset.modeGo);return}
  if(t.hasAttribute('data-home')){e.preventDefault();show('gate');return}
  if(t.dataset.jump){const [m,k]=t.dataset.jump.split(':');choose(m,()=>{if(k==='packs'){tab('packs');goTo($('#trips'))}else{pickMission(m,k)}});return}
- if(t.hasAttribute('data-sheet')){openSheet({});return}
+ if(t.hasAttribute('data-sheet')){if(mode==='mice'&&window.DeimaMice){DeimaMice.rfp();return}openSheet({});return}
  if(t.dataset.to){e.preventDefault();if(t.dataset.to==='explore'){tab('globe');goTo($('#trips'));return}if(t.dataset.to==='packages'){tab('packs');goTo($('#trips'));return}const id=t.dataset.to==='plan'?(mode==='island'?'plan-island':'plan-world'):t.dataset.to;const tgt=id==='isle'&&$('#isle').classList.contains('lent')?$('#stagesIsland .stage[data-key=iroute]'):$('#'+id);goTo(tgt);$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded',false);return}
  if(t.dataset.rail){const r=t.closest('.wrap').querySelector('.rail2');t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));r.scrollBy({left:(+t.dataset.rail)*r.clientWidth*.8,behavior:RM?'auto':'smooth'})}
 });
@@ -365,8 +366,8 @@ function passData(){
 }
 let lastPass='';
 function renderPass(pop){
- const on=mode!=='gate'&&!!J[mode].mission&&!dock.dataset.closed;dock.classList.toggle('show',on);document.body.classList.toggle('hasDock',on);
- if(mode==='gate')return;
+ const on=mode!=='gate'&&!!(J[mode]&&J[mode].mission)&&!dock.dataset.closed;dock.classList.toggle('show',on);document.body.classList.toggle('hasDock',on);
+ if(mode==='gate'||!J[mode])return;
  const p=passData();$('#pFrom').textContent=p.from;$('#pFromL').textContent=p.fromL;$('#pTo').textContent=p.to;$('#pToL').textContent=p.toL;
  const html=p.F.map(([k,v])=>`<div class="pF${v?'':' empty'}"><small>${esc(k)}</small><b>${esc(v||'—')}</b></div>`).join('');
  const box=$('#pFields');const old=[...box.querySelectorAll('.pF b')].map(b=>b.textContent);box.innerHTML=html;
@@ -617,7 +618,7 @@ flow('world');flow('island');
 /* keep both language pickers in step */
 $$('.langPick').forEach(s=>s.addEventListener('change',()=>{const main=$('#langSel');if(s!==main){main.value=s.value;main.dispatchEvent(new Event('change'))}$$('.langPick').forEach(x=>x.value=s.value)}));
 const h0=location.hash.replace('#','');
-if(h0==='world'||h0==='island')show(h0,{keepHash:true});
+if(h0==='world'||h0==='island'||h0==='mice')show(h0,{keepHash:true});
 else if(['explore','packages','services','contact','tools','isle','plan'].includes(h0)){show(J.mode||'world',{noScroll:true,keepHash:true});setTimeout(()=>goTo($('#'+(h0==='plan'?'plan-'+(J.mode||'world'):h0))),300)}
 else show('gate',{keepHash:true});
 window.DeimaJourney={show,openSheet,tab,state:()=>J};

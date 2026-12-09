@@ -9,10 +9,10 @@
 <link rel="icon" type="image/png" href="assets/favicon.png?v=2"><link rel="apple-touch-icon" href="assets/app/apple-touch-180.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Deima Travels"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=43">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=543">
 <link rel="stylesheet" href="builder.css?v=43">
 <link rel="stylesheet" href="explore.css?v=43">
-<link rel="stylesheet" href="journey.css?v=91">
+<link rel="stylesheet" href="journey.css?v=93">
 </head>
 <body data-mode="gate">
 <!-- icon sprite -->
@@ -97,7 +97,7 @@
  <div class="gHead">
   <p class="eyebrow"><span lang="si">ආයුබෝවන්</span><i></i><span lang="ta">வணக்கம்</span><i></i><span>Welcome</span></p>
   <h1>Leaving the island,<br><em>or landing on it?</em></h1>
-  <p class="gSub">Choose your direction. One team in Colombo takes care of the rest, from the first idea to the flight home.</p>
+  <p class="gSub">Choose your direction, or bring the whole team. One team in Colombo takes care of the rest, from the first idea to the flight home.</p>
  </div>
  <div class="doors">
   <svg class="gPath" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M60 100 C 300 10, 700 10, 940 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 8" vector-effect="non-scaling-stroke"/></svg>
@@ -124,6 +124,17 @@
     <span class="dCta">Discover Sri Lanka <svg><use href="#i-arrow"/></svg></span>
    </span>
   </button>
+  <button class="door mice" type="button" data-go="mice" aria-label="Corporate events: meetings, incentives, conferences and exhibitions in Sri Lanka">
+   <span class="dPic" data-pics="1762765685348-4bced247d12c:Gala dinner|1492538368677-f6e0afe31dcc:Conference|1612862862126-865765df2ded:Sigiriya" data-fall="galle"></span>
+   <span class="dNow" aria-hidden="true"></span>
+   <span class="quip" aria-hidden="true">We’ll bring the drummers.</span>
+   <span class="dBody">
+    <small class="dWay">Your team <svg><use href="#i-plane"/></svg> Sri Lanka</small>
+    <b>We’re planning an event</b>
+    <small class="dSub">Meetings, incentives, conferences, exhibitions.</small>
+    <span class="dCta">Corporate events <svg><use href="#i-arrow"/></svg></span>
+   </span>
+  </button>
  </div>
  <div class="gQuick glass">
   <button type="button" data-jump="world:flight"><span class="qi"><svg><use href="#i-plane"/></svg></span><span><b>A flight ticket</b><small>Any airline, best fare</small></span></button>
@@ -142,20 +153,27 @@
   <div class="dirSw" role="group" aria-label="Which way are you travelling?">
    <button type="button" data-mode="world" aria-pressed="false"><svg><use href="#i-plane"/></svg><span>Going abroad</span></button>
    <button type="button" data-mode="island" aria-pressed="false"><svg><use href="#m-lotus"/></svg><span>Visiting Sri Lanka</span></button>
+   <button type="button" data-mode="mice" aria-pressed="false"><svg><use href="#i-two"/></svg><span>Corporate events</span></button>
   </div>
   <nav class="nav" id="nav" aria-label="Main">
-   <a href="#plan" data-to="plan">Plan</a>
-   <a href="#trips" data-to="trips">Journeys</a>
+   <a class="tripOnly" href="#plan" data-to="plan">Plan</a>
+   <a class="tripOnly" href="#trips" data-to="trips">Journeys</a>
    <a href="#isle" data-to="isle" class="islandOnly">Island map</a>
    <a href="#app" data-to="app" class="worldOnly">Airline tools</a>
-   <a href="#services" data-to="services">Why Deima</a>
-   <a href="#contact" data-to="contact">Contact</a>
+   <a class="tripOnly" href="#services" data-to="services">Why Deima</a>
+   <a href="#contact" data-to="contact" class="tripOnly">Contact</a>
+   <a href="#mcPillars" data-mgo="mcPillars" class="miceOnly">Events</a>
+   <a href="#mcVenues" data-mgo="mcVenues" class="miceOnly">Venues</a>
+   <a href="#mcPrograms" data-mgo="mcPrograms" class="miceOnly">Programmes</a>
+   <a href="#mcHow" data-mgo="mcHow" class="miceOnly">How we work</a>
+   <a href="#mcB2B" data-mgo="mcB2B" class="miceOnly">Partners</a>
   </nav>
   <div class="topR">
    <div class="lang"><svg><use href="#i-globe"/></svg><select class="langPick" id="langSel" aria-label="Language" translate="no"><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></div>
    <div class="clock" translate="no"><small id="tzName">LOCAL</small><b id="localTime">--:--</b><small id="localDate"></small></div>
    <a class="btn line myTrip" title="My trip" aria-label="My trip" href="https://deimagroup.pages.dev/traveller" data-trav-open><svg><use href="#i-pass"/></svg><span>My trip</span></a>
-   <button class="btn acc" type="button" data-sheet="">Plan your trip <svg><use href="#i-arrow"/></svg></button>
+   <button class="btn acc tripOnly" type="button" data-sheet="">Plan your trip <svg><use href="#i-arrow"/></svg></button>
+   <button class="btn acc miceOnly" type="button" data-rfp>Request a proposal <svg><use href="#i-arrow"/></svg></button>
    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
  </div>
@@ -277,6 +295,169 @@
   </div>
  </section>
 </main>
+<!-- =============================================================== MICE (corporate events, inbound DMC) -->
+<main id="mice" class="page" hidden>
+ <section class="mcHero" aria-label="Corporate events in Sri Lanka">
+  <div class="mcBg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1762765685348-4bced247d12c?auto=format&fit=crop&w=2000&q=70" alt="" onerror="this.remove()"></div>
+  <div class="wrap mcHIn">
+   <span class="kick">MICE &amp; corporate events · Sri Lanka</span>
+   <h1>Bring the whole team <em>to Sri Lanka</em></h1>
+   <p class="sub">Meetings, incentives, conferences and exhibitions, run end to end by our Colombo MICE desk: venues, hotels, coaches, galas and 24/7 ground support.</p>
+   <span class="quip">We’ll bring the drummers. You bring the speech.</span>
+   <div class="hActs"><button type="button" class="btn acc" data-rfp>Request a proposal <svg><use href="#i-arrow"/></svg></button><button type="button" class="btn outline light" data-mgo="mcVenues">See venues</button></div>
+  </div>
+  <div class="wrap"><div class="mcStats glass">
+   <span><svg><use href="#i-clock"/></svg><b>24/7</b><small>Ground support</small></span>
+   <span><svg><use href="#i-two"/></svg><b>15–1,000+</b><small>Delegates per group</small></span>
+   <span><svg><use href="#i-spark"/></svg><b>24–48 h</b><small>Custom proposal</small></span>
+   <span><svg><use href="#i-globe"/></svg><b>EN · KO · ZH · JA</b><small>Licensed guides</small></span>
+  </div></div>
+ </section>
+
+ <section class="band mcB" id="mcPillars">
+  <div class="wrap">
+   <div class="mHead"><span class="kick">Four kinds of event</span><h2>What are you <em>planning?</em></h2><p>Pick one to start a proposal with it already filled in.</p></div>
+   <div class="mcPillars">
+    <button type="button" class="mcP" data-cat="Meeting"><i>M</i><b>Meetings</b><span>Board meetings, AGMs, leadership offsites and strategy workshops.</span><dl><dt>Group</dt><dd>15–80 executives · 3–4 nights</dd><dt>We arrange</dt><dd>5-star boardrooms, fast Wi-Fi, hybrid AV, VIP transfers, executive dining</dd></dl><em>Plan a meeting →</em></button>
+    <button type="button" class="mcP" data-cat="Incentive"><i>I</i><b>Incentives</b><span>Reward trips for top sales people, dealers and channel partners.</span><dl><dt>Group</dt><dd>30–300+ qualifiers · 4–6 nights</dd><dt>We arrange</dt><dd>Luxury resorts, themed galas, cultural shows, safaris, scenic trains, branded gifts</dd></dl><em>Plan an incentive →</em></button>
+    <button type="button" class="mcP" data-cat="Conference"><i>C</i><b>Conferences</b><span>Industry summits, medical and academic congresses, conventions.</span><dl><dt>Group</dt><dd>100–1,000+ delegates · 3–5 nights</dd><dt>We arrange</dt><dd>Plenary halls, breakout rooms, stage and LED, multi-hotel room blocks, spouse tours</dd></dl><em>Plan a conference →</em></button>
+    <button type="button" class="mcP" data-cat="Exhibition"><i>E</i><b>Exhibitions</b><span>Trade fairs, buyer–seller expos and product launches.</span><dl><dt>Group</dt><dd>200–2,000+ visitors</dd><dt>We arrange</dt><dd>Convention centres (BMICH, SLECC), booth logistics, hotel allotments, shuttle loops</dd></dl><em>Plan an exhibition →</em></button>
+   </div>
+  </div>
+ </section>
+
+ <section class="band mcB mcAlt" id="mcWhy">
+  <div class="wrap">
+   <div class="mHead"><span class="kick">Why Sri Lanka</span><h2>Business in the morning, <em>tea hills by lunch</em></h2><p>A compact island with five-star venues and a lot to do between sessions.</p></div>
+   <div class="mcGrid4">
+    <div class="mcCard"><svg><use href="#i-plane"/></svg><b>Easy to reach</b><span>Direct and one-stop flights from Korea, India, China, Southeast Asia, Europe and the Middle East, 4–8 hours from major Asian hubs, with online ETA visas.</span></div>
+    <div class="mcCard"><svg><use href="#i-bed"/></svg><b>Luxury that adds up</b><span>Five-star hotels, beach resorts and modern convention centres at group rates well below Singapore, Dubai or Bangkok.</span></div>
+    <div class="mcCard"><svg><use href="#i-map"/></svg><b>Everything close by</b><span>Finish a morning session in Colombo and reach tea country, UNESCO sites, safaris or beaches in 2–4 hours.</span></div>
+    <div class="mcCard"><svg><use href="#m-lotus"/></svg><b>Green events</b><span>Solar-powered venues, tree planting, turtle conservation and community CSR trips that fit your ESG goals.</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band mcB" id="mcVenues">
+  <div class="wrap">
+   <div class="mHead"><span class="kick">Venues &amp; destinations</span><h2>Where your event <em>could happen</em></h2><p>Our partner hotels and venues by region. Filter by area or event type.</p></div>
+   <div class="mcFilters" role="group" aria-label="Filter venues">
+    <div class="mcChips" data-f="city"><button type="button" aria-pressed="true" data-v="all">All areas</button><button type="button" aria-pressed="false" data-v="colombo">Colombo</button><button type="button" aria-pressed="false" data-v="south">Bentota &amp; south coast</button><button type="button" aria-pressed="false" data-v="kandy">Kandy &amp; hill country</button><button type="button" aria-pressed="false" data-v="sigiriya">Sigiriya &amp; Cultural Triangle</button></div>
+    <div class="mcChips" data-f="type"><button type="button" aria-pressed="true" data-v="all">Any event</button><button type="button" aria-pressed="false" data-v="Meeting">Meetings</button><button type="button" aria-pressed="false" data-v="Incentive">Incentives</button><button type="button" aria-pressed="false" data-v="Conference">Conferences</button><button type="button" aria-pressed="false" data-v="Exhibition">Exhibitions</button></div>
+   </div>
+   <div class="mcHubs" id="mcHubs"></div>
+   <p class="mcFine">Room counts and seating capacities for each venue come with your proposal.</p>
+  </div>
+ </section>
+
+ <section class="band mcB mcAlt" id="mcExp">
+  <div class="wrap">
+   <div class="mHead"><span class="kick">Signature experiences</span><h2>The part they’ll <em>talk about</em></h2></div>
+   <div class="mcGrid4">
+    <div class="mcCard"><svg><use href="#i-spark"/></svg><b>Themed gala nights</b><span>Royal Kandyan nights with drummers and fire dancers, Dutch Fort dinners in Galle, white-theme sunset beach galas with a live band and fireworks.</span></div>
+    <div class="mcCard"><svg><use href="#i-two"/></svg><b>Team building</b><span>White-water rafting in Kitulgala, tea-plucking and blending contests in Nuwara Eliya, city race hunts in Colombo or Galle, beach Olympics.</span></div>
+    <div class="mcCard"><svg><use href="#m-lotus"/></svg><b>CSR &amp; sustainability</b><span>Turtle hatchery releases, mangrove planting, school stationery donations and ethical elephant sanctuary visits.</span></div>
+    <div class="mcCard"><svg><use href="#i-sun"/></svg><b>Golf, wellness &amp; spouses</b><span>Golf at Royal Colombo or Victoria (Kandy), Ayurveda spa retreats, gem, batik and food tours for partners.</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band mcB" id="mcPrograms">
+  <div class="wrap">
+   <div class="mHead"><span class="kick">Sample programmes</span><h2>Start from a plan, <em>make it yours</em></h2><p>Frameworks our MICE desk tailors to your dates, group size and goals.</p></div>
+   <div class="mcProgs">
+    <article class="mcProg">
+     <div class="mcPPic"><img src="https://images.unsplash.com/photo-1539500473478-f181d31c3906?auto=format&fit=crop&w=900&q=70" alt="Beach at Bentota" loading="lazy" onerror="this.remove()"><span>4 days · 3 nights</span></div>
+     <h3>Colombo + Bentota beach incentive</h3>
+     <ol><li><b>Day 1</b>VIP arrival at CMB, welcome desk and traditional greeting, Colombo hotel, welcome dinner</li><li><b>Day 2</b>Morning business session in Colombo, transfer to Bentota beach resort, sunset beach gala</li><li><b>Day 3</b>Madu River safari, water sports or Galle Fort, turtle hatchery release</li><li><b>Day 4</b>Leisure morning, transfer to the airport</li></ol>
+     <button type="button" class="btn acc sm" data-prog="Colombo + Bentota beach incentive (4D/3N)" data-cat="Incentive" data-dest="Colombo,Bentota/South Coast">Customise this programme</button>
+    </article>
+    <article class="mcProg">
+     <div class="mcPPic"><img src="https://images.unsplash.com/photo-1593335663758-4da70281a917?auto=format&fit=crop&w=900&q=70" alt="Tea plantations in the hill country" loading="lazy" onerror="this.remove()"><span>5 days · 4 nights</span></div>
+     <h3>Cultural &amp; tea country summit</h3>
+     <ol><li><b>Day 1</b>Arrival, transfer to Kandy, Kandyan cultural show</li><li><b>Day 2</b>Leadership summit in Kandy, Temple of the Tooth, executive dinner</li><li><b>Day 3</b>Chartered scenic highland train to Nuwara Eliya, tea-plucking team challenge</li><li><b>Day 4</b>Strategy workshop, golf or Ayurveda spa, closing gala</li><li><b>Day 5</b>Transfer to Colombo and the airport</li></ol>
+     <button type="button" class="btn acc sm" data-prog="Cultural & tea country summit (5D/4N)" data-cat="Meeting" data-dest="Kandy,Nuwara Eliya">Customise this programme</button>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="band mcB mcAlt" id="mcHow">
+  <div class="wrap">
+   <div class="mHead"><span class="kick">How we work</span><h2>From your brief <em>to the last transfer</em></h2><p>Every MICE group is a custom project. No checkout button, one project team.</p></div>
+   <ol class="mcSteps">
+    <li><i>1</i><b>Your brief</b><span>Send dates, group size, hotel level and goals with the proposal form.</span></li>
+    <li><i>2</i><b>Proposal in 24–48 h</b><span>Venues, hotels, coaches, gala ideas, timings and per-delegate prices.</span></li>
+    <li><i>3</i><b>Site inspection</b><span>For larger groups, your decision-makers visit Colombo for 2–3 days with us.</span></li>
+    <li><i>4</i><b>Contract &amp; deposit</b><span>Service agreement, room blocks and allotments locked, staged payments.</span></li>
+    <li><i>5</i><b>Pre-arrival</b><span>Welcome banners, coach branding, fast-track help, welcome kits, dietary lists, run sheets.</span></li>
+    <li><i>6</i><b>On the ground</b><span>Tour directors, AV rehearsals, galas, excursions, 24/7 support, then final settlement.</span></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="band mcB" id="mcTrust">
+  <div class="wrap">
+   <div class="mHead"><span class="kick">Why Deima</span><h2>One desk, <em>start to finish</em></h2></div>
+   <div class="mcGrid4">
+    <div class="mcCard"><svg><use href="#i-office"/></svg><b>Dedicated MICE desk</b><span>One project team from your first brief and site inspection to the last airport transfer.</span></div>
+    <div class="mcCard"><svg><use href="#i-globe"/></svg><b>24/7 multilingual support</b><span>Licensed guides and coordinators in English, Korean, Chinese, Japanese and European languages.</span></div>
+    <div class="mcCard"><svg><use href="#i-car"/></svg><b>Vetted venues &amp; fleet</b><span>Preferred rates with leading 4★ and 5★ convention hotels, and 16–45 seat air-conditioned coaches.</span></div>
+    <div class="mcCard"><svg><use href="#i-spark"/></svg><b>Production &amp; branding</b><span>Stage backdrops, LED screens, interpretation booths, lanyards and gifts, photo and video.</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band mcB mcRfpB" id="rfp">
+  <div class="wrap">
+   <div class="mHead"><span class="kick">Request for proposal</span><h2>Tell us about <em>your event</em></h2><p>The more you share, the sharper your proposal. Fields marked * are needed.</p></div>
+   <form class="mcRfp" id="mcRfp" novalidate>
+    <fieldset><legend>You and your company</legend>
+     <label><span>Contact person &amp; title *</span><input name="contact" autocomplete="name" placeholder="e.g. Jane Kim, Senior Event Manager"></label>
+     <label><span>Company or travel agency *</span><input name="company" autocomplete="organization"></label>
+     <label><span>Work e-mail *</span><input name="email" type="email" autocomplete="email"></label>
+     <label><span>WhatsApp / phone with country code *</span><input name="phone" type="tel" autocomplete="tel" placeholder="+82 10 1234 5678"></label>
+     <label><span>Country / source market *</span><select name="market"><option value="">Choose…</option><option>South Korea</option><option>Japan</option><option>China</option><option>India</option><option>Singapore</option><option>Malaysia</option><option>United Arab Emirates</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Australia</option><option>Other</option></select></label>
+    </fieldset>
+    <fieldset><legend>The event</legend>
+     <div class="mcField"><span>Event type *</span><div class="mcTicks" data-name="cat"><label><input type="checkbox" value="Meeting">Meeting</label><label><input type="checkbox" value="Incentive">Incentive</label><label><input type="checkbox" value="Conference">Conference</label><label><input type="checkbox" value="Exhibition">Exhibition</label><label><input type="checkbox" value="Product launch">Product launch</label></div></div>
+     <label><span>Group size *</span><select name="pax"><option value="">Choose…</option><option>15–30</option><option>31–60</option><option>61–150</option><option>151–300</option><option>300+</option></select></label>
+     <label><span>Arrival *</span><input name="arr" type="date"></label>
+     <label><span>Departure *</span><input name="dep" type="date"></label>
+     <label class="mcInline"><input type="checkbox" name="flex">Dates are flexible</label>
+     <div class="mcField"><span>Preferred destinations</span><div class="mcTicks" data-name="dest"><label><input type="checkbox" value="Colombo">Colombo</label><label><input type="checkbox" value="Bentota/South Coast">Bentota / south coast</label><label><input type="checkbox" value="Kandy">Kandy</label><label><input type="checkbox" value="Nuwara Eliya">Nuwara Eliya</label><label><input type="checkbox" value="Sigiriya">Sigiriya</label></div></div>
+    </fieldset>
+    <fieldset><legend>Hotels, meetings and extras</legend>
+     <label><span>Hotel category *</span><select name="stars"><option value="">Choose…</option><option>4-star</option><option>5-star luxury</option></select></label>
+     <label><span>Twin rooms (estimate)</span><input name="twin" type="number" min="0" inputmode="numeric"></label>
+     <label><span>Single rooms (estimate)</span><input name="single" type="number" min="0" inputmode="numeric"></label>
+     <div class="mcField"><span>Meeting &amp; gala needs</span><div class="mcTicks" data-name="meet"><label><input type="checkbox" value="Plenary hall">Plenary hall</label><label><input type="checkbox" value="Breakout rooms">Breakout rooms</label><label><input type="checkbox" value="Theatre/banquet setup">Theatre / banquet setup</label><label><input type="checkbox" value="Gala dinner">Gala dinner</label><label><input type="checkbox" value="AV/LED">AV / LED</label></div></div>
+     <div class="mcField"><span>Special services</span><div class="mcTicks" data-name="svc"><label><input type="checkbox" value="Korean/multilingual guide">Korean / multilingual guide</label><label><input type="checkbox" value="Airport VIP">Airport VIP</label><label><input type="checkbox" value="Team building">Team building</label><label><input type="checkbox" value="Spouse tours">Spouse tours</label><label><input type="checkbox" value="Golf">Golf</label></div></div>
+     <label><span>Budget per person (USD)</span><select name="budget"><option value="">Not sure yet</option><option>$500–$800</option><option>$800–$1,200</option><option>$1,200–$2,000</option><option>$2,000+</option></select></label>
+     <label class="mcWide"><span>Event brief / other notes</span><textarea name="notes" rows="4" placeholder="Goals, agenda, must-haves, anything we should know"></textarea></label>
+     <p class="mcFine mcWide">Have a written brief or RFP document? Send this form first, then reply to our e-mail with the file attached.</p>
+    </fieldset>
+    <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <div class="mcSend"><button type="submit" class="btn acc">Send my request for proposal <svg><use href="#i-arrow"/></svg></button><p class="mcStatus" role="status" hidden></p></div>
+   </form>
+  </div>
+ </section>
+
+ <section class="band mcB mcAlt" id="mcB2B">
+  <div class="wrap">
+   <div class="mHead"><span class="kick">For agencies &amp; planners</span><h2>Partner with our <em>MICE desk</em></h2><p>Overseas agencies in Korea, Japan, Europe, India and beyond: get our capability brochure, net tariffs or a familiarisation trip.</p></div>
+   <form class="mcPartner" id="mcPartner" novalidate>
+    <label><span>Your name *</span><input name="nm" autocomplete="name"></label>
+    <label><span>Agency / company *</span><input name="co" autocomplete="organization"></label>
+    <label><span>Work e-mail *</span><input name="em" type="email" autocomplete="email"></label>
+    <label><span>WhatsApp / phone *</span><input name="ph" type="tel" autocomplete="tel"></label>
+    <div class="mcField mcWide"><span>I’d like</span><div class="mcTicks" data-name="want"><label><input type="checkbox" value="Capability brochure" checked>The MICE capability brochure</label><label><input type="checkbox" value="Net tariffs">Net tariffs for partners</label><label><input type="checkbox" value="FAM trip">A familiarisation (FAM) trip</label></div></div>
+    <div class="mcSend mcWide"><button type="submit" class="btn acc">Send</button><p class="mcStatus" role="status" hidden></p></div>
+   </form>
+  </div>
+ </section>
+</main>
+
 
 <!-- =============================================================== SHARED -->
 <div id="shared" hidden>
@@ -525,6 +706,7 @@
  <button type="button" data-mode-go="world"><svg><use href="#i-plane"/></svg><span>Abroad</span></button>
  <button type="button" data-mode-go="island"><svg><use href="#m-lotus"/></svg><span>Sri Lanka</span></button>
  <button type="button" data-sheet="" class="mid"><svg><use href="#i-spark"/></svg><span>Plan</span></button>
+ <button type="button" data-mode-go="mice"><svg><use href="#i-two"/></svg><span>Events</span></button>
  <a href="https://deimagroup.pages.dev/traveller" data-trav-open><svg><use href="#i-pass"/></svg><span>My trip</span></a>
  <a href="https://wa.me/94110000000" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>Chat</span></a>
 </nav>
@@ -543,16 +725,17 @@
 <div class="adM" id="adM" hidden role="dialog" aria-modal="true" aria-label="Bingo app video"><div class="adBox"><span class="adBrand">Bingo · a Deima Travels app</span><button class="adClose" type="button" aria-label="Close video">×</button><video id="adVideo" controls playsinline preload="none"><source src="videos/bingo-ad.mp4" type="video/mp4"></video></div></div>
 
 <script src="lkpath.js"></script>
-<script src="quote.js?v=50"></script>
+<script src="quote.js?v=51"></script>
 <script src="builder.js?v=43"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="explore.js?v=43"></script>
 <script src="packages.js?v=50"></script>
-<script src="journey.js?v=68"></script>
+<script src="journey.js?v=69"></script>
 <script src="visa.js?v=1" defer></script>
+<script src="mice.js?v=3" defer></script>
 <script src="mytrip.js?v=5" defer></script>
 <script src="tour.js?v=4" defer></script>
-<script src="i18n.js?v=60"></script>
+<script src="i18n.js?v=61"></script>
 </body>
 </html>

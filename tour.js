@@ -5,12 +5,13 @@ const vis=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.w
 const tr=s=>window.DeimaLang?DeimaLang.t(s):s;
 const SETS={
  gate:[
-  {t:['.doors'],h:'Two doors. Choose yours.',p:'Flying out of Sri Lanka, or flying in? Pick one and the whole site rearranges itself around your trip.'},
+  {t:['.doors'],h:'Three doors. Choose yours.',p:'Flying out of Sri Lanka, flying in, or bringing a whole team for an event? Pick one and the site rearranges itself around it.'},
   {t:['.gQuick'],h:'Short on time?',p:'Go straight to flights, visas, packages or a route of your own. No layovers.'},
   {t:['.gNav .lang'],h:'English, 日本語 or 한국어',p:'Switch language here and the whole journey switches with you.'},
   {t:['.gNav .btn','.appNav [data-sheet]','.appNav'],h:'A real planner, on standby',p:'Stuck at any point? Our Colombo team replies, usually before your tea cools.'}
  ],
  world:[{t:['#world .finder','#plan-world'],h:'Start with the essentials',p:'Tell us where from, where to and when. We handle the fine print: fares, visas and the seat with the better view.'}],
+ mice:[{t:['.mcStats','#mice .mcHero'],h:'Planning for a group?',p:'Tell us dates, group size and goals. Our MICE desk replies with a full proposal within 24–48 hours.'}],
  island:[{t:['.ivoryFind .finder','#plan-island'],h:'Sri Lanka, built your way',p:'Choose your days and interests. We draw the route and send a driver who knows the shortcuts.'}]
 };
 const KEY='deimaTour';
@@ -49,6 +50,7 @@ function go(n){
 }
 function end(skipped){ov.hidden=true;document.documentElement.classList.remove('touring');mark(set);if(skipped&&set==='gate'){mark('world');mark('island')}}
 function run(k,force){
+ if(!SETS[k])return;
  if(!force&&done()[k])return;if(ov&&!ov.hidden)return;
  steps=SETS[k].map(s=>({...s,el:s.t.map(q=>$(q)).find(vis)})).filter(s=>s.el);if(!steps.length)return;
  if(!ov)build();set=k;ov.hidden=false;document.documentElement.classList.add('touring');go(0);
