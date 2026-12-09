@@ -1551,7 +1551,7 @@ body[data-mode=mice] .xmasBar{display:none!important}
 html[lang=ko] #mice h2,html[lang=ja] #mice h2,html[lang=ko] #mice h1,html[lang=ja] #mice h1{font-size:clamp(26px,3.2vw,40px)!important;line-height:1.2!important}
 /* buttons */
 #mice .btn,body[data-mode=mice] .top .btn.acc{border-radius:4px!important;box-shadow:none!important;letter-spacing:.04em!important;font-weight:700!important}
-#mice .btn.acc,body[data-mode=mice] .top .btn.acc{background:var(--gold,#C9A45C)!important;color:#14110B!important;border:0!important}
+#mice .btn.acc,body[data-mode=mice] .top .btn.acc{background:#C9A45C!important;color:#14110B!important;border:0!important}
 #mice .btn.acc:hover,body[data-mode=mice] .top .btn.acc:hover{background:#D8B670!important}
 #mice .btn.line,#mice .btn.outline{background:transparent!important;color:#1B1812!important;box-shadow:inset 0 0 0 1px #1B1812!important}
 #mice .mcAlt .btn.line,#mice .mcHero .btn.outline{color:var(--txt)!important;box-shadow:inset 0 0 0 1px var(--goldL)!important}
@@ -1690,3 +1690,4 @@ html[lang=ko] #mice :is(.mcCard b,.mcP b,.mcHBody h3,.mcProg h3,.mcSteps b),html
 }
 .tcSkip{height:42px;display:inline-flex;align-items:center;padding:0!important}
 @media(max-width:760px){.mcP em{letter-spacing:.06em;font-size:11px}}
+body[data-mode=mice] .adX{display:none!important}
