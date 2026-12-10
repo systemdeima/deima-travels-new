@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://systemdeima.github.io/deima-travels-new/sitemap.xml

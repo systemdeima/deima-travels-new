@@ -14,7 +14,7 @@ const PL=(window.DeimaTrip&&window.DeimaTrip.places)||[];
 const byC=id=>C.find(c=>c.id===id);
 
 /* ---------- photos: local footage first, Unsplash for the rest; a drawn gradient + icon always sits underneath ---------- */
-const U=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
+const U=(id,w=900)=>{const cap=Math.ceil(innerWidth*Math.min(devicePixelRatio||1,2)/100)*100;return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${Math.min(w,Math.max(600,cap))}&q=72`};
 const PH={lk:U('1578519050142-afb511e518de'),mv:U('1590523277543-a94d2e4eb00b'),th:'assets/bangkok-wat-arun.jpg',sg:U('1544625237-5d2ae46de481'),jp:U('1490806843957-31f4c9a91c65'),ae:U('1745750434535-5943ef2fd31a'),gb:'videos/london.jpg',
  in:U('1587135941948-670b381f08ce'),np:U('1544735716-392fe2489ffa'),my:U('1596422846543-75c6fc197f07'),id:U('1557093793-d149a38a1be8'),vn:U('1528127269322-539801943592'),kr:U('1538485399081-7191377e8241'),tr:U('1695415683093-ae5f213ea898'),fr:U('1502602898657-3e91760cbb34'),it:U('1523906834658-6e24ef2386f9'),ch:U('1527095655060-4026c4af2b25'),au:U('1506973035872-a4ec16b8e8d9'),
  sigiriya:U('1612862862126-865765df2ded'),ella:U('1566296314736-6eaac1ca0cb9'),galle:U('1737008220100-804be759a152'),kandy:U('1665849050430-5e8c16bacf7e'),nuwaraeliya:U('1593335663758-4da70281a917'),yala:U('1728455470905-156f4278056a'),udawalawe:U('1674556275189-e78fd6223e6d'),minneriya:U('1704797389289-2230ca8db591'),mirissa:U('1580910527739-556eb89f9d65'),bentota:U('1539500473478-f181d31c3906'),tangalle:U('1519566335946-e6f65f0f4fdf'),dambulla:U('1612862862126-865765df2ded')};
