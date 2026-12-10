@@ -1648,3 +1648,13 @@ body[data-mode=mice] .appNav .on{color:#7C3AED!important}
 body[data-mode=mice] .adCard{display:none!important}
 #mice .mHead .kick,#mice .mHead h2{margin:0!important}#mice .mHead h2{line-height:1.15!important}
 #mice .mcHero .kick{color:#FBCFE8!important;text-shadow:0 1px 8px rgba(30,12,60,.6)}#mice .mcRfpB .kick{color:#FBCFE8!important}
+/* v13.1 checks: small phones, contrast */
+.mcHIn{grid-template-columns:minmax(0,1fr)!important}
+.mcHero .quip{max-width:100%;white-space:normal;line-height:1.35}
+.mcHero h1{overflow-wrap:break-word}
+#mice .mcRfpB .kick{color:#FDE7F3!important}
+@media(max-width:380px){.mcHero h1{font-size:32px}}
+@media(max-width:420px){.mcStats b{white-space:normal;font-size:14px;line-height:1.2}}
+body[data-mode=mice] .top{background:rgba(30,18,56,.94)!important;border-bottom:1px solid rgba(240,171,252,.18)!important}
+body[data-mode=mice] .top .lang{background:rgba(255,255,255,.06)!important;border-color:rgba(240,171,252,.3)!important}
+body[data-mode=mice] .dirSw{background:rgba(255,255,255,.06)!important;border-color:rgba(240,171,252,.25)!important}
