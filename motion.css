@@ -153,5 +153,12 @@ html[lang=ta] .dock2,html[lang=si] .dock2{max-width:100vw;overflow:hidden}
 html[lang=si] body *,html[lang=ta] body *{letter-spacing:0!important}
 html[lang=si] .appNav span,html[lang=ta] .appNav span{font-size:9.5px;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;padding:0 2px}
 html[lang=si] .appNav>*,html[lang=ta] .appNav>*{min-width:0}
-html[lang=si] .door b,html[lang=ta] .door b{font-size:clamp(19px,1.7vw,28px);line-height:1.25}
+html[lang=si] .door b,html[lang=ta] .door b{font-size:clamp(19px,1.7vw,28px)!important;line-height:1.25!important}
 html[lang=si] .door .dSub,html[lang=ta] .door .dSub{font-size:12px}
+@media (max-height:820px) and (min-width:761px){html[lang=si] .door .quip,html[lang=ta] .door .quip{display:none}html[lang=si] .gSub,html[lang=ta] .gSub{font-size:14px;line-height:1.45}}
+@media (max-width:600px){html[lang=si] .door .dWay,html[lang=ta] .door .dWay{display:none}}
+html[lang=ta] .gHead h1{font-size:clamp(28px,3.6vw,52px)}
+html[lang=ta] .gHead h1{font-size:clamp(22px,3.2vw,46px)}
+html[lang=ta] .door b{font-size:clamp(15px,1.35vw,22px)!important}
+@media (max-height:820px) and (min-width:761px){html[lang=ta] .door .dSub{display:none}}
+@media (max-width:600px){html[lang=ta] .door b{font-size:15px!important}html[lang=si] .door b{font-size:18px!important}html[lang=si] .dBody,html[lang=ta] .dBody{gap:6px}}
