@@ -5,6 +5,44 @@
 (()=>{'use strict';
 // "English": ["日本語", "한국어"]
 const T={
+"Choose featured place":["注目の場所を選ぶ", "추천 장소 선택"],
+"Choose the view":["景色を選ぶ", "풍경 선택"],
+"Choose your direction":["行き先を選ぶ", "방향 선택"],
+"Corporate events: meetings, incentives, conferences and exhibitions in Sri Lanka":["企業イベント:スリランカでの会議、インセンティブ、コンファレンス、展示会", "기업 행사: 스리랑카에서의 회의, 인센티브, 컨퍼런스, 전시회"],
+"Deima Travels, back to the start":["Deima Travels、最初に戻る", "Deima Travels, 처음으로"],
+"Dismiss":["閉じる", "닫기"],
+"Hide boarding pass":["搭乗券を隠す", "탑승권 숨기기"],
+"How would you like to travel?":["どのように旅したいですか?", "어떻게 여행하고 싶으세요?"],
+"Install the Deima Travels app":["Deima Travelsアプリをインストール", "Deima Travels 앱 설치"],
+"Landing on the island: I am visiting Sri Lanka":["島に降り立つ:スリランカを訪れます", "섬에 도착: 스리랑카를 방문해요"],
+"Leaving the island: I live in Sri Lanka and want to travel abroad":["島を出る:スリランカに住んでいて海外へ行きたい", "섬을 떠나기: 스리랑카에 살고 있고 해외로 가고 싶어요"],
+"Phone or email, at least one":["電話またはメール、どちらか一つ", "전화 또는 이메일 중 하나 이상"],
+"Quick ideas":["クイックアイデア", "빠른 아이디어"],
+"Travel abroad from Sri Lanka":["スリランカから海外へ", "스리랑카에서 해외로"],
+"Visit Sri Lanka":["スリランカを訪れる", "스리랑카 방문"],
+"What brings you abroad?":["海外へ行く目的は?", "해외로 가는 이유는?"],
+"Where do you want to go?":["どこへ行きたいですか?", "어디로 가고 싶으세요?"],
+"Which way are you travelling?":["どちらへ旅しますか?", "어느 방향으로 여행하세요?"],
+"App":["アプリ", "앱"],
+"Add it to your home screen: it opens full screen, loads fast and keeps your trip saved.":["ホーム画面に追加すると、全画面で開き、すばやく読み込まれ、旅の内容も保存されます。", "홈 화면에 추가하세요. 전체 화면으로 열리고, 빠르게 로드되며, 여행이 저장됩니다."],
+"By sending, you agree Deima Travels may contact you about this request.":["送信すると、Deima Travelsがこのご依頼について連絡することに同意したものとみなされます。", "보내시면 Deima Travels가 이 요청에 대해 연락하는 데 동의하는 것입니다."],
+"Chat":["チャット", "채팅"],
+"Continue":["続ける", "계속하기"],
+"Get the Deima Travels app":["Deima Travelsアプリを入手", "Deima Travels 앱 받기"],
+"Install":["インストール", "설치"],
+"Not now":["今はしない", "나중에"],
+"The Maldives is 80 minutes away. India, Dubai and Singapore make easy add-ons. One planner handles both legs.":["モルディブまでわずか80分。インド、ドバイ、シンガポールも組み合わせやすく、両方の行程を一人のプランナーが担当します。", "몰디브까지 80분. 인도, 두바이, 싱가포르도 쉽게 더할 수 있고, 한 명의 플래너가 두 구간을 모두 맡습니다."],
+"The globe could not load. Pick a country from the list instead.":["地球儀を読み込めませんでした。代わりにリストから国を選んでください。", "지구본을 불러오지 못했어요. 대신 목록에서 나라를 선택하세요."],
+"Welcome back!":["おかえりなさい!", "다시 오셨군요!"],
+"Welcome back! Your trip abroad is saved.":["おかえりなさい!海外旅行のプランは保存されています。", "다시 오셨군요! 해외여행이 저장되어 있어요."],
+"Welcome back! Your Sri Lanka trip is saved.":["おかえりなさい!スリランカ旅行のプランは保存されています。", "다시 오셨군요! 스리랑카 여행이 저장되어 있어요."],
+"WhatsApp / phone":["WhatsApp/電話", "WhatsApp / 전화"],
+"Your request":["ご依頼内容", "요청 내용"],
+"© 2026 Deima Travels, a Deima Group company · Colombo, Sri Lanka. Concept site. Location videos from Pixabay; other photos from Unsplash. Bangkok photo: Chainwit., Wikimedia Commons, CC BY 4.0. Phone, email and same-day quote promise are placeholders to confirm before launch.":["© 2026 Deima Travels(Deima Groupの一員)· スリランカ・コロンボ。コンセプトサイト。ロケーション動画はPixabay、その他の写真はUnsplash。バンコクの写真:Chainwit.、Wikimedia Commons、CC BY 4.0。電話番号・メール・当日見積もりの約束は公開前に確認する仮の内容です。", "© 2026 Deima Travels, Deima Group 계열사 · 스리랑카 콜롬보. 콘셉트 사이트. 장소 영상은 Pixabay, 그 밖의 사진은 Unsplash. 방콕 사진: Chainwit., Wikimedia Commons, CC BY 4.0. 전화번호, 이메일, 당일 견적 약속은 출시 전에 확인할 임시 내용입니다."],
+"Tell us your dream and we'll shape the trip around it. Free quotes, back the same working day.":["夢を聞かせてください。それに合わせて旅を形にします。見積もりは無料、当日中にお返事します。", "꿈꾸는 여행을 알려 주세요. 그에 맞춰 여행을 만들어 드립니다. 견적은 무료이며 당일 영업일 안에 답변드립니다."],
+"· 23–27 Dec · from LKR 175,000":["· 12月23–27日 · LKR 175,000から", "· 12월 23–27일 · LKR 175,000부터"],
+"Get the app":["アプリを入手", "앱 받기"],
+"English, 日本語, 한국어 and more":["English・日本語・한국어 ほか", "English, 日本語, 한국어 외 다양한 언어"],
 "We’ll bring the drummers.":["太鼓隊はお任せください。", "북 치는 사람들은 저희가 모셔 옵니다."],
 "We’re planning an event":["イベントを計画中です", "행사를 준비하고 있어요"],
 "Meetings, incentives, conferences, exhibitions.":["会議、インセンティブ、コンファレンス、展示会。", "회의, 인센티브, 컨퍼런스, 전시회."],
@@ -1196,9 +1234,10 @@ const T={
 };
 
 const MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-let L=0; // 0 en, 1 ja, 2 ko
-const LANGS=['en','ja','ko'];
-const look=s=>{const e=T[s];return e?e[L-1]:null};
+let L=0; // 0 en, 1 ja, 2 ko, 3+ language packs (es, fr)
+const LANGS=['en','ja','ko','es','fr'];
+let PK=null,PP=null; // active pack + its patterns
+const look=s=>{if(L>=3)return PK&&PK.T[s]!=null?PK.T[s]:null;const e=T[s];return e?e[L-1]:null};
 const tw=s=>look(s)||s; // translate a fragment or keep it
 const pick=(ja,ko)=>L===1?ja:ko;
 const plural=n=>n;
@@ -1277,9 +1316,9 @@ function tr(raw){
  const lead=raw.match(/^\s*/)[0],trail=raw.match(/\s*$/)[0],s=raw.replace(/\s+/g,' ').trim();
  if(!s||!/[A-Za-z]/.test(s))return raw;
  let out=look(s);
- if(out==null)for(const [re,fn] of P){const m=s.match(re);if(m){out=fn(m);break}}
+ if(out==null)for(const [re,fn] of (L>=3?(PP||[]):P)){const m=s.match(re);if(m){out=fn(m);break}}
  if(out==null){ // lists like "Legroom, With a baby" or "Flights · Visa help"
-  for(const sep of [', ',' · ']){if(s.includes(sep)){const parts=s.split(sep);if(parts.every(p=>look(p)!=null)){out=parts.map(look).join(sep===', '?pick('、',', '):sep);break}}}
+  for(const sep of [', ',' · ']){if(s.includes(sep)){const parts=s.split(sep);if(parts.every(p=>look(p)!=null)){out=parts.map(look).join(sep===', '?(L===1?'、':', '):sep);break}}}
  }
  return out==null?raw:lead+out+trail;
 }
@@ -1316,8 +1355,17 @@ const mo=new MutationObserver(ms=>{
  }
  mo.takeRecords();
 });
+const PACKV=3,loading={};
+function loadPack(lang,cb){
+ const have=window.DeimaLangPack&&window.DeimaLangPack[lang];if(have){cb();return}
+ if(!loading[lang]){loading[lang]=[];const sc=document.createElement('script');sc.src='i18n-'+lang+'.js?v='+PACKV;sc.async=true;
+  sc.onload=()=>{(loading[lang]||[]).forEach(f=>f());loading[lang]=null};sc.onerror=()=>{loading[lang]=null};document.head.appendChild(sc)}
+ loading[lang]&&loading[lang].push(cb);
+}
 function apply(lang){
- L=Math.max(0,LANGS.indexOf(lang));
+ const want=Math.max(0,LANGS.indexOf(lang));
+ if(want>=3&&!(window.DeimaLangPack&&window.DeimaLangPack[LANGS[want]])){loadPack(LANGS[want],()=>apply(lang));document.querySelectorAll('.langPick').forEach(x=>x.value=LANGS[want]);return}
+ L=want;PK=L>=3?window.DeimaLangPack[LANGS[L]]:null;PP=PK?(PK._p||(PK._p=PK.makeP(tw,tr))):null;
  document.documentElement.lang=LANGS[L];
  mo.disconnect();walk(document.body);mo.takeRecords();
  mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
