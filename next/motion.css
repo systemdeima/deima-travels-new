@@ -1,0 +1,168 @@
+/* Deima Travels motion system (stage 1).
+   Tokens, scroll and hover animations adapted from github.com/smr0x/simple-website-animations (MIT).
+   Rules: transform/opacity/clip-path only; nothing hides content when JS or motion is off;
+   phones never get scroll-jacking; prefers-reduced-motion turns every effect off. */
+:root{
+ --m-fast:160ms;--m-mid:280ms;--m-slow:600ms;
+ --m-ease:cubic-bezier(.2,.7,.2,1);
+ --m-spring:cubic-bezier(.34,1.56,.64,1);
+ --m-stagger:90ms;
+}
+
+/* ---------- reveal on scroll (only once motion.js has marked the page ready) */
+html.fx [data-fx=rise]{opacity:0;transform:translateY(26px);transition:opacity var(--m-slow) var(--m-ease),transform var(--m-slow) var(--m-ease);transition-delay:calc(var(--fx-i,0) * var(--m-stagger))}
+html.fx [data-fx=rise].in{opacity:1;transform:none}
+
+/* ---------- 12 · split text, line by line (whole text nodes stay intact for the translator) */
+.fxLine{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.fxLine>.fxLi{display:inline-block;will-change:transform}
+html.fx .fxSplit .fxLi{transform:translateY(108%) rotate(4deg);transform-origin:0 100%}
+html.fx .fxSplit.play .fxLi{animation:fxLineUp .9s var(--m-ease) both;animation-delay:calc(var(--l,0) * 120ms + 80ms)}
+@keyframes fxLineUp{from{transform:translateY(108%) rotate(4deg)}to{transform:none}}
+h1 .fxLine{display:inline-block}
+h1 .fxLine+br{display:block}
+
+/* ---------- 11 · page wipe between doors / modes */
+.fxWipe{position:fixed;inset:0;z-index:2147483000;display:grid;grid-template-columns:repeat(5,1fr);pointer-events:none}
+.fxWipe i{display:block;transform:translateY(101%);background:var(--wc,#0B1B3F)}
+.fxWipe i:nth-child(even){background:var(--wc2,#123070)}
+.fxWipe[data-to=world]{--wc:#1D4ED8;--wc2:#0B1B3F}
+.fxWipe[data-to=island]{--wc:#0F766E;--wc2:#063B3A}
+.fxWipe[data-to=mice]{--wc:#7C3AED;--wc2:#DB2777}
+.fxWipe[data-to=gate]{--wc:#0B1B3F;--wc2:#1E6BFF}
+.fxWipe .fxWLogo{position:absolute;left:50%;top:50%;width:140px;transform:translate(-50%,-50%);opacity:0}
+
+/* ---------- 15 · glass nav: top bar shrinks into a frosted pill after 60px (desktop) */
+@media (min-width:1100px){
+ .top .topIn{transition:padding var(--m-mid) var(--m-ease)}
+ .top{transition:background var(--m-mid) var(--m-ease),box-shadow var(--m-mid) var(--m-ease)}
+ body.fxScrolled .top{box-shadow:0 10px 30px -18px rgba(8,20,50,.55)}
+ body.fxScrolled .top .topIn{padding-top:6px;padding-bottom:6px}
+ body.fxScrolled .top .brand img{transform:scale(.88);transform-origin:0 50%}
+ .top .brand img{transition:transform var(--m-mid) var(--m-ease)}
+}
+
+/* ---------- 6 · tilt cards (fine pointers only) */
+@media (hover:hover) and (pointer:fine){
+ .fxTilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform var(--m-mid) var(--m-ease);transform-style:preserve-3d}
+ .fxTilt.tilting{transition:transform 80ms linear}
+ .fxGlare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(320px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.16),transparent 40%);opacity:0;transition:opacity var(--m-mid) var(--m-ease);z-index:3}
+ .fxTilt.tilting>.fxGlare{opacity:1}
+ .door.fxTilt .dBody{transform:translateZ(36px)}
+}
+
+/* ---------- 5 · magnetic buttons (fine pointers only) */
+@media (hover:hover) and (pointer:fine){
+ .fxMag{transition:transform 420ms var(--m-spring)}
+ .fxMag.pull{transition:transform 120ms linear}
+}
+
+/* ---------- 1 · parallax layers */
+[data-speed]{will-change:transform}
+
+/* ---------- 8 · image reveal */
+html.fx .fxReveal{clip-path:inset(var(--ri,18%) var(--ri,18%) var(--ri,18%) var(--ri,18%) round 18px);transition:clip-path 1.1s var(--m-ease)}
+html.fx .fxReveal img{transform:scale(1.25);transition:transform 1.4s var(--m-ease)}
+html.fx .fxReveal.in{clip-path:inset(0 0 0 0 round 0)}
+html.fx .fxReveal.in img{transform:none}
+
+/* ---------- 13 · number counter keeps width steady */
+.fxNum{font-variant-numeric:tabular-nums}
+
+/* ---------- 9 · marquee (airline logo rail) driven by scroll velocity */
+.logoRail.fxMarq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logoRail.fxMarq .rail{animation:none!important;will-change:transform}
+
+/* ---------- 10 · bento grid: staggered rise (Why Deima, MICE pillars, know cards) */
+html.fx .fxBento>*{opacity:0;transform:translateY(22px) scale(.98);transition:opacity .7s var(--m-ease),transform .7s var(--m-ease);transition-delay:calc(var(--fx-i,0) * var(--m-stagger))}
+html.fx .fxBento.in>*{opacity:1;transform:none}
+
+/* ---------- 3 · sticky cards: MICE "How we work" steps stack as you scroll */
+@media (min-width:761px){
+ .mcSteps.fxStack{display:block!important}
+ .mcSteps.fxStack>li{position:sticky;top:calc(var(--barH,96px) + 24px + var(--fx-i,0) * 14px);margin:0 auto 22px;max-width:760px;transform-origin:50% 0;transform:scale(var(--sc,1));filter:brightness(var(--br,1));transition:none}
+}
+
+/* ---------- 2 · scroll text fill (MICE statement) — fills top to bottom, translation-safe */
+.fxFill{background:linear-gradient(180deg,currentColor 0 var(--fill,0%),color-mix(in srgb,currentColor 18%,transparent) calc(var(--fill,0%) + 6%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* ---------- 4 · horizontal scroll: signature journey (desktop) */
+@media (min-width:1100px){
+ #signature.fxHz{padding-bottom:0;overflow:clip}
+ #signature.fxHz .fxHzTrack{height:var(--hzH,260vh);position:relative}
+ #signature.fxHz .fxHzStick{position:sticky;top:var(--barH,96px);height:calc(100vh - var(--barH,96px));display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+ #signature.fxHz .tlDays{display:flex!important;gap:28px;margin:30px 0 26px;width:max-content;transform:translateX(var(--hx,0px));will-change:transform}
+ #signature.fxHz .tlDays li{width:min(30vw,380px);flex:none;padding:26px 24px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(94,234,212,.22);animation:none}
+ #signature.fxHz .tlDays::before{left:0;right:0;top:50px;transform-origin:0 50%;transform:scaleX(var(--hp,0))}
+ #signature.fxHz .tlDays li{opacity:.45;transition:opacity .5s var(--m-ease)}
+ #signature.fxHz .tlDays li.on{opacity:1}
+}
+@media (max-width:1099px){
+ #signature .tlDays.fxSwipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ #signature .tlDays.fxSwipe::-webkit-scrollbar{display:none}
+ #signature .tlDays.fxSwipe li{flex:0 0 72%;scroll-snap-align:start;padding:18px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(94,234,212,.22)}
+ #signature .tlDays.fxSwipe::before{display:none}
+}
+
+/* ---------- 7 · cursor spotlight on the dark gala band */
+@media (hover:hover) and (pointer:fine){
+ #mcExp.fxSpot{position:relative;isolation:isolate}
+ #mcExp.fxSpot::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--sx,50%) var(--sy,40%),rgba(219,39,119,.30),rgba(124,58,237,.18) 40%,transparent 70%);opacity:var(--so,0);transition:opacity .4s var(--m-ease)}
+ #mcExp.fxSpot .mcCard{transition:transform var(--m-mid) var(--m-ease),border-color var(--m-mid)}
+}
+
+/* ---------- gate globe (3D) */
+.gGlobe{position:absolute;left:50%;top:40%;width:min(118vmin,1300px);aspect-ratio:1;transform:translateX(-50%);pointer-events:none;z-index:0;opacity:0;transition:opacity 1.2s var(--m-ease)}
+.gGlobe.on{opacity:1}
+.gGlobe{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 12%,#000 21%);mask-image:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 12%,#000 21%)}
+.gGlobe canvas{width:100%;height:100%;display:block}
+.gate>*:not(.gBg):not(.gGlobe):not(.grain){position:relative;z-index:1}
+
+/* ---------- the app ad waits until the hero is read (all screen sizes) */
+.adCard,.adX{transition:opacity var(--m-mid) var(--m-ease),transform var(--m-mid) var(--m-ease)}
+body:not(.fxPastHero) .adCard,body:not(.fxPastHero) .adX{opacity:0!important;pointer-events:none!important;transform:translateY(20px)!important}
+
+/* ---------- one floating element at a time on phones */
+@media (max-width:760px){
+ body[data-mode=world] .dock2,body[data-mode=island] .dock2{transition:transform var(--m-mid) var(--m-ease),opacity var(--m-mid)}
+ body:not(.fxPastHero) .dock2{transform:translateX(-50%) translateY(160%)!important;opacity:0;pointer-events:none}
+ body:not(.fxPast2) .adCard,body.fxDockOn .adCard,body:not(.fxPast2) .adX,body.fxDockOn .adX{opacity:0!important;pointer-events:none!important;transform:translateY(20px)}
+ .welcomeBack{animation:fxToast 7s var(--m-ease) both}
+ @keyframes fxToast{0%{opacity:0;transform:translateY(16px)}6%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(16px);visibility:hidden}}
+}
+
+/* ---------- reduced motion: everything visible, nothing moves */
+@media (prefers-reduced-motion:reduce){
+ html.fx [data-fx=rise],html.fx .fxBento>*{opacity:1!important;transform:none!important}
+ html.fx .fxSplit .fxLi{transform:none!important;animation:none!important}
+ html.fx .fxReveal{clip-path:none!important}html.fx .fxReveal img{transform:none!important}
+ .fxFill{-webkit-text-fill-color:currentColor;background:none}
+ .gGlobe{display:none}
+ .fxWipe{display:none}
+}
+
+/* ---------- seven languages: Sinhala and Tamil fonts in every stack, roomier lines */
+:root{--hf:Montserrat,"Noto Sans Sinhala","Noto Sans Tamil","Noto Sans KR","Noto Serif JP",system-ui,sans-serif;--bf:"DM Sans","Noto Sans Sinhala","Noto Sans Tamil","Noto Sans KR",system-ui,sans-serif}
+html[lang=si] h1,html[lang=si] h2,html[lang=si] h3,html[lang=ta] h1,html[lang=ta] h2,html[lang=ta] h3{line-height:1.3;letter-spacing:0}
+html[lang=si] body,html[lang=ta] body{line-height:1.6}
+html[lang=ta] h1,html[lang=ta] h2,html[lang=si] h1{overflow-wrap:break-word}
+/* long Tamil / Sinhala labels in the top bar */
+@media (max-width:1600px){html[lang=ta] .top .clock,html[lang=si] .top .clock{display:none}html[lang=ta] .top .myTrip span{display:none}}
+html[lang=ta] .top .nav a,html[lang=ta] .top .dirSw span{font-size:12px}
+html[lang=ta] .btn,html[lang=si] .btn{white-space:normal;text-align:center;line-height:1.2}
+html[lang=ta] .top .topR .btn.acc,html[lang=si] .top .topR .btn.acc{max-width:190px;font-size:12px;padding-inline:14px}
+html[lang=ta] .top .nav a{padding-inline:7px}
+html[lang=ta] .dock2,html[lang=si] .dock2{max-width:100vw;overflow:hidden}
+@media (max-width:1600px){html[lang=ta] .top .dirSw span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+html[lang=si] body *,html[lang=ta] body *{letter-spacing:0!important}
+html[lang=si] .appNav span,html[lang=ta] .appNav span{font-size:9.5px;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;padding:0 2px}
+html[lang=si] .appNav>*,html[lang=ta] .appNav>*{min-width:0}
+html[lang=si] .door b,html[lang=ta] .door b{font-size:clamp(19px,1.7vw,28px)!important;line-height:1.25!important}
+html[lang=si] .door .dSub,html[lang=ta] .door .dSub{font-size:12px}
+@media (max-height:820px) and (min-width:761px){html[lang=si] .door .quip,html[lang=ta] .door .quip{display:none}html[lang=si] .gSub,html[lang=ta] .gSub{font-size:14px;line-height:1.45}}
+@media (max-width:600px){html[lang=si] .door .dWay,html[lang=ta] .door .dWay{display:none}}
+html[lang=ta] .gHead h1{font-size:clamp(28px,3.6vw,52px)}
+html[lang=ta] .gHead h1{font-size:clamp(22px,3.2vw,46px)}
+html[lang=ta] .door b{font-size:clamp(15px,1.35vw,22px)!important}
+@media (max-height:820px) and (min-width:761px){html[lang=ta] .door .dSub{display:none}}
+@media (max-width:600px){html[lang=ta] .door b{font-size:15px!important}html[lang=si] .door b{font-size:18px!important}html[lang=si] .dBody,html[lang=ta] .dBody{gap:6px}}
