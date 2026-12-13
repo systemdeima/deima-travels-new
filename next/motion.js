@@ -54,7 +54,7 @@ function wipe(to,swap){
 
 /* ------------------------------------------------ tilt + magnetic */
 function tilt(el){
- if(!FINE||RM||el._fxT)return;el._fxT=1;el.classList.add('fxTilt');
+ if(!FINE||RM||el._fxT)return;el._fxT=1;el.classList.add('fxTilt');const g=document.createElement('i');g.className='fxGlare';g.setAttribute('aria-hidden','true');el.appendChild(g);
  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   el.classList.add('tilting');el.style.setProperty('--ry',((x-.5)*14).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-y)*12).toFixed(2)+'deg');
   el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%')});
