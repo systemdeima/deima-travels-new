@@ -42,7 +42,7 @@ const T={
 "Tell us your dream and we'll shape the trip around it. Free quotes, back the same working day.":["夢を聞かせてください。それに合わせて旅を形にします。見積もりは無料、当日中にお返事します。", "꿈꾸는 여행을 알려 주세요. 그에 맞춰 여행을 만들어 드립니다. 견적은 무료이며 당일 영업일 안에 답변드립니다."],
 "· 23–27 Dec · from LKR 175,000":["· 12月23–27日 · LKR 175,000から", "· 12월 23–27일 · LKR 175,000부터"],
 "Get the app":["アプリを入手", "앱 받기"],
-"English, සිංහල, தமிழ் and more":["English・සිංහල・தமிழ் ほか", "English, සිංහල, தமிழ் 외 다양한 언어"],
+"English, 日本語, 한국어 and more":["English・日本語・한국어 ほか", "English, 日本語, 한국어 외 다양한 언어"],
 "We’ll bring the drummers.":["太鼓隊はお任せください。", "북 치는 사람들은 저희가 모셔 옵니다."],
 "We’re planning an event":["イベントを計画中です", "행사를 준비하고 있어요"],
 "Meetings, incentives, conferences, exhibitions.":["会議、インセンティブ、コンファレンス、展示会。", "회의, 인센티브, 컨퍼런스, 전시회."],
@@ -1234,8 +1234,8 @@ const T={
 };
 
 const MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-let L=0; // 0 en, 1 ja, 2 ko, 3+ language packs (si, ta, es, fr)
-const LANGS=['en','ja','ko','si','ta','es','fr'];
+let L=0; // 0 en, 1 ja, 2 ko, 3+ language packs (es, fr)
+const LANGS=['en','ja','ko','es','fr'];
 let PK=null,PP=null; // active pack + its patterns
 const look=s=>{if(L>=3)return PK&&PK.T[s]!=null?PK.T[s]:null;const e=T[s];return e?e[L-1]:null};
 const tw=s=>look(s)||s; // translate a fragment or keep it
@@ -1355,7 +1355,7 @@ const mo=new MutationObserver(ms=>{
  }
  mo.takeRecords();
 });
-const PACKV=2,loading={};
+const PACKV=3,loading={};
 function loadPack(lang,cb){
  const have=window.DeimaLangPack&&window.DeimaLangPack[lang];if(have){cb();return}
  if(!loading[lang]){loading[lang]=[];const sc=document.createElement('script');sc.src='i18n-'+lang+'.js?v='+PACKV;sc.async=true;

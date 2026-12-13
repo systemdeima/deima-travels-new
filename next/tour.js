@@ -7,7 +7,7 @@ const SETS={
  gate:[
   {t:['.doors'],h:'Three doors. Choose yours.',p:'Flying out of Sri Lanka, flying in, or bringing a whole team for an event? Pick one and the site rearranges itself around it.'},
   {t:['.gQuick'],h:'Short on time?',p:'Go straight to flights, visas, packages or a route of your own. No layovers.'},
-  {t:['.gNav .lang'],h:'English, සිංහල, தமிழ் and more',p:'Switch language here and the whole journey switches with you.'},
+  {t:['.gNav .lang'],h:'English, 日本語, 한국어 and more',p:'Switch language here and the whole journey switches with you.'},
   {t:['.gNav .btn','.appNav [data-sheet]','.appNav'],h:'A real planner, on standby',p:'Stuck at any point? Our Colombo team replies, usually before your tea cools.'}
  ],
  world:[{t:['#world .finder','#plan-world'],h:'Start with the essentials',p:'Tell us where from, where to and when. We handle the fine print: fares, visas and the seat with the better view.'}],
