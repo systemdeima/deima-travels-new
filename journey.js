@@ -104,6 +104,11 @@ const gate=$('#gate'),top=$('#topbar'),shared=$('#shared'),dock=$('#dock');
 let mode='gate';
 {const lk=new URLSearchParams(location.search).get('gate');if(lk)gate.dataset.look=lk}
 function show(m,opts={}){
+ const DM=window.DeimaMotion;
+ if(DM&&!DM.reduced&&!opts.noWipe&&!opts.keepHash&&mode!==m&&document.body.dataset.mode){DM.wipe(m,()=>{show(m,Object.assign({},opts,{noWipe:1}));});return}
+ _show(m,opts);if(DM)DM.playMode(m);if(opts.after)setTimeout(opts.after,30);
+}
+function _show(m,opts={}){
  mode=m;document.body.dataset.mode=m;
  gate.hidden=m!=='gate';top.hidden=m==='gate';shared.hidden=m==='gate'||m==='mice';
  $('#world').hidden=m!=='world';$('#island').hidden=m!=='island';const mc=$('#mice');if(mc)mc.hidden=m!=='mice';
@@ -117,8 +122,8 @@ function show(m,opts={}){
 }
 function choose(m,after){
  const door=$(`.door[data-go="${m}"]`);
- if(mode==='gate'&&door&&!RM){gate.classList.add('going');door.classList.add('pick');setTimeout(()=>{show(m);after&&after()},780)}
- else{show(m);after&&after()}
+ if(mode==='gate'&&door&&!RM){door.classList.add('pick');setTimeout(()=>{show(m,{after})},window.DeimaMotion?160:780);if(!window.DeimaMotion)gate.classList.add('going')}
+ else{show(m,{after})}
 }
 addEventListener('popstate',()=>{const h=location.hash.replace('#','');if(h==='world'||h==='island'||h==='mice')show(h,{keepHash:true});else if(!h)show('gate',{keepHash:true})});
 $$('.door').forEach(d=>d.addEventListener('click',()=>choose(d.dataset.go)));
