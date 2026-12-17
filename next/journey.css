@@ -1643,7 +1643,7 @@ body[data-mode=mice] .appNav .on{color:#7C3AED!important}
  .mcChips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.mcChips button{flex:none}
  .mcSteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mcSteps li{padding:12px}
  .mcRfp fieldset,.mcPartner{grid-template-columns:minmax(0,1fr)}
- .appNav{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ .appNav{grid-template-columns:repeat(7,minmax(0,1fr))!important}
 }
 body[data-mode=mice] .adCard{display:none!important}
 #mice .mHead .kick,#mice .mHead h2{margin:0!important}#mice .mHead h2{line-height:1.15!important}

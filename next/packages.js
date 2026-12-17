@@ -240,9 +240,8 @@ function plan(p){
   ${pp?`<div class="ppEst"><span class="ppL">Travellers</span><div class="ppStep"><button type="button" data-dn aria-label="One less traveller">−</button><b data-n>2</b><button type="button" data-up aria-label="One more traveller">+</button></div>
    <p class="ppTot">Rough total <b data-tot>LKR ${(pp*2).toLocaleString('en-US')}</b><small>At the “from” price. Your planner confirms the exact price.</small></p></div>`:''}
   <div class="ppBtns"><button type="button" class="btn line sm" data-save aria-pressed="${saved}">${saved?'Saved ✓':'Save trip'}</button><a class="btn wa sm" data-share target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(p.title+' · '+p.dates+' · '+p.price+'\n'+shareUrl(p))}">Share on WhatsApp</a><button type="button" class="btn line sm" data-watch aria-pressed="${watched}">${watched?'Watching ✓':'Watch this trip'}</button></div>
-  <form class="ppWatch" hidden novalidate><p>We’ll message you if the price drops or seats run low. No spam, promise.</p>
-   <label><span>Your name</span><input name="nm" autocomplete="name"></label><label><span>WhatsApp number</span><input name="wa" type="tel" autocomplete="tel" placeholder="+94 7X XXX XXXX"></label>
-   <button type="submit" class="btn sm">Notify me</button><p class="ppMsg" role="status"></p></form>
+  <div class="ppWatch" hidden><p>Get an e-mail if the price drops or seats run low. Create a free account, or sign in, to turn on alerts.</p>
+   <button type="button" class="btn sm" data-account="join">Create a free account</button> <button type="button" class="btn line sm" data-account="in">Sign in</button></div>
  </div>`;
 }
 function wirePlan(p){
@@ -251,14 +250,11 @@ function wirePlan(p){
  const dn=m.querySelector('[data-dn]');if(dn){dn.onclick=()=>{n=Math.max(1,n-1);up()};m.querySelector('[data-up]').onclick=()=>{n=Math.min(20,n+1);up()}}
  const sv=m.querySelector('[data-save]');sv.onclick=()=>{let l=getL(SAVED);const on=!l.includes(p.id);l=on?[...l,p.id]:l.filter(x=>x!==p.id);setL(SAVED,l);sv.setAttribute('aria-pressed',on);sv.textContent=window.DeimaLang?DeimaLang.t(on?'Saved ✓':'Save trip'):(on?'Saved ✓':'Save trip');document.dispatchEvent(new Event('deima:saved'))};
  const wb=m.querySelector('[data-watch]'),f=m.querySelector('.ppWatch');
- wb.onclick=()=>{if(getL(WATCH).some(w=>w.id===p.id)){setL(WATCH,getL(WATCH).filter(w=>w.id!==p.id));wb.setAttribute('aria-pressed','false');wb.textContent=window.DeimaLang?DeimaLang.t('Watch this trip'):'Watch this trip';f.hidden=true;document.dispatchEvent(new Event('deima:saved'));return}f.hidden=!f.hidden;if(!f.hidden)f.nm.focus()};
- f.onsubmit=async e=>{e.preventDefault();const msg=f.querySelector('.ppMsg'),nm=f.nm.value.trim(),wa=f.wa.value.trim();const T=s=>window.DeimaLang?DeimaLang.t(s):s;
-  if(!nm||wa.replace(/\D/g,'').length<9){msg.textContent=T('Enter your name and WhatsApp number.');return}
-  const b=f.querySelector('button');b.disabled=true;msg.textContent=T('Saving…');
-  const r=window.DeimaQuote?await DeimaQuote.notify(nm,wa,'Price alert: please message me if the price or seats change.\nTrip: '+p.title+' ('+p.dates+', '+p.price+')\nLink: '+shareUrl(p)):{ok:false};
-  b.disabled=false;
-  if(r.ok){setL(WATCH,[...getL(WATCH).filter(w=>w.id!==p.id),{id:p.id,at:Date.now()}]);wb.setAttribute('aria-pressed','true');wb.textContent=T('Watching ✓');msg.textContent=T('Done. We’ll message you on WhatsApp.');document.dispatchEvent(new Event('deima:saved'));setTimeout(()=>{f.hidden=true},2200)}
-  else msg.textContent=T('That didn’t go through. Please try again or chat with us.')};
+ const T=x=>window.DeimaLang?DeimaLang.t(x):x;
+ wb.onclick=async()=>{const on=!getL(WATCH).some(w=>w.id===p.id);
+  if(window.DeimaAccount&&DeimaAccount.member()){wb.disabled=true;try{await DeimaAccount.watch(p.id,on);setL(WATCH,getL(WATCH).filter(w=>w.id!==p.id).concat(on?[{id:p.id,at:Date.now()}]:[]));wb.setAttribute('aria-pressed',on);wb.textContent=T(on?'Watching ✓':'Watch this trip');document.dispatchEvent(new Event('deima:saved'))}catch(e){}wb.disabled=false;return}
+  if(!on){setL(WATCH,getL(WATCH).filter(w=>w.id!==p.id));wb.setAttribute('aria-pressed','false');wb.textContent=T('Watch this trip');f.hidden=true;document.dispatchEvent(new Event('deima:saved'));return}
+  f.hidden=!f.hidden};
 }
 
 /* ---------- itinerary popup ---------- */
@@ -269,7 +265,7 @@ function loadLeaflet(){
  const css=document.createElement('link');css.rel='stylesheet';css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(css);
  return loadLeaflet.p=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
 }
-function open(p){
+function open(p){try{document.dispatchEvent(new CustomEvent('deima:view',{detail:'pkg:'+p.id}))}catch(e){}
  cur=p;const m=$('#pkm');let n=0;
  m.innerHTML=`<div class="pkBox">
  <div class="pkHero">${art(p)}<div class="pkHeroIn">

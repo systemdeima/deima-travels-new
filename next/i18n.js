@@ -128,7 +128,7 @@ const mo=new MutationObserver(ms=>{
  }
  mo.takeRecords();
 });
-const PACKV=9,loading={};
+const PACKV=10,loading={};
 function loadPack(lang,cb){
  const have=lang==='jako'?window.DeimaJaKo:window.DeimaLangPack&&window.DeimaLangPack[lang];if(have){cb();return}
  if(!loading[lang]){loading[lang]=[];const sc=document.createElement('script');sc.src='i18n-'+lang+'.js?v='+PACKV;sc.async=true;
