@@ -1,0 +1,17 @@
+# deima.travel (Namecheap hosting). GitHub Pages ignores this file.
+DirectoryIndex index.html
+Options -Indexes
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.deima\.travel$ [NC]
+RewriteRule ^ https://deima.travel%{REQUEST_URI} [L,R=301]
+# Build and notes files are not for visitors
+<FilesMatch "(\.py|\.md|^index\.src\.html|^quote-schema\.json)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  <FilesMatch "^sw\.js$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
