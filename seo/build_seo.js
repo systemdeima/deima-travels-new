@@ -48,8 +48,10 @@ const isAbroad = p => (p.zone || 'world') !== 'island';
 const sentence = s => { s = String(s || '').trim(); return s && !/[.!?]$/.test(s) ? s + '.' : s; };
 const PAGES = [];
 const { CHECKED, V: VR, SCHENGEN } = require('./visa_data.js');
+VR.schengen = SCHENGEN;
 const visa = c => { const v = VR[c.id]; return v ? (v.schengen ? SCHENGEN : v) : null; };
-const vslug = c => 'visa/' + slug(c.name) + '/';
+const VNOTE = `<aside class="vnote" role="note"><b>Please note:</b> visa status may change suddenly, without notice. Please check with the relevant embassy, consulate or official visa office for the most accurate and up-to-date information before you apply or travel. This page is a general guide, last checked on ${CHECKED}.</aside>`;
+const vslug = c => 'visa/' + (c.id === 'schengen' ? 'schengen' : slug(c.name)) + '/';
 
 const ORG = { '@type': 'TravelAgency', '@id': SITE + '#agency', name: 'Deima Travels', url: SITE, logo: abs('assets/deima-logo-color.png'),
   image: abs('assets/og/home.jpg'), email: 'travels@deimagroup.com', telephone: '+94 11 236 6966',
@@ -57,9 +59,9 @@ const ORG = { '@type': 'TravelAgency', '@id': SITE + '#agency', name: 'Deima Tra
   address: { '@type': 'PostalAddress', streetAddress: 'No 483, Galle Road', addressLocality: 'Colombo 03', addressRegion: 'Western Province', addressCountry: 'LK' }, areaServed: ['LK', 'Worldwide'],
   parentOrganization: { '@type': 'Organization', name: 'Deima Group' } };
 
-const NAV = [['abroad/', 'Holidays abroad'], ['sri-lanka/', 'Sri Lanka tours'], ['visa/', 'Visas'], ['mice/', 'MICE & events'], ['about/', 'About'], ['contact/', 'Contact']];
+const NAV = [['abroad/', 'Journeys'], ['visa/', 'Visas'], ['sri-lanka/', 'Sri Lanka'], ['mice/', 'MICE'], ['contact/', 'Contact']];
 
-function page({ file, title, desc, h1, kicker, lead, body, crumbs, ld = [], image, plan }) {
+function page({ file, title, desc, h1, h1Html, kicker, lead, body, crumbs, ld = [], image, plan }) {
   const url = abs(file.replace(/index\.html$/, ''));
   const bc = { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Deima Travels', item: SITE }]
     .concat(crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 2, name: c[1], item: abs(c[0]) }))) };
@@ -78,25 +80,26 @@ ${LIVE ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="${u('assets/favicon.png?v=2')}">
 <link rel="stylesheet" href="${u('assets/fonts/fonts.css?v=6545')}">
-<link rel="stylesheet" href="${u('seo/page.css?v=3')}">
+<link rel="stylesheet" href="${u('seo/page.css?v=6')}">
 <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-<header class="sh"><div class="w"><a class="brand" href="${u('')}"><img src="${u('assets/deima-travels-lockup.png')}" alt="Deima Travels" width="150" height="40"></a>
-<nav aria-label="Main">${NAV.map(n => `<a href="${u(n[0])}">${n[1]}</a>`).join('')}</nav>
-<a class="btn" href="${u(plan || '')}">Plan my trip</a></div></header>
+<header class="sh"><div class="pill">
+<a class="brand" href="${u('')}" aria-label="Deima Travels home"><img src="${u('assets/deima-logo-white.png?v=1')}" alt="Deima Travels" width="150" height="48"></a>
+<nav aria-label="Main">${NAV.map(n => `<a href="${u(n[0])}"${file.startsWith(n[0]) && n[0] ? ' aria-current="page"' : ''}>${n[1]}</a>`).join('')}</nav>
+<a class="btn acc sm" href="${u(plan || '')}">Plan my trip</a></div></header>
 <main>
-<div class="w"><nav class="bc" aria-label="Breadcrumb"><a href="${u('')}">Deima Travels</a>${crumbs.map((c, i) => i === crumbs.length - 1 ? `<span>${esc(c[1])}</span>` : `<a href="${u(c[0])}">${esc(c[1])}</a>`).join('')}</nav></div>
 <section class="hero"${image ? ` style="--img:url('${esc(/^https?:/.test(image) ? image : u(image))}')"` : ''}><div class="w">
-${kicker ? `<p class="k">${esc(kicker)}</p>` : ''}<h1>${esc(h1)}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}
-<p class="cta"><a class="btn" href="${u(plan || '')}">Get a free quote</a> <a class="btn line" href="mailto:travels@deimagroup.com">E-mail a planner</a></p></div></section>
+<nav class="bc" aria-label="Breadcrumb"><a href="${u('')}">Deima Travels</a>${crumbs.map((c, i) => i === crumbs.length - 1 ? `<span>${esc(c[1])}</span>` : `<a href="${u(c[0])}">${esc(c[1])}</a>`).join('')}</nav>
+${kicker ? `<p class="kick">${esc(kicker)}</p>` : ''}<h1>${h1Html || esc(h1)}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}
+<p class="cta"><a class="btn acc" href="${u(plan || '')}">Get a free quote</a> <a class="btn glassB" href="mailto:travels@deimagroup.com">E-mail a planner</a></p></div></section>
 <div class="w body">${body}</div>
 </main>
 <footer class="sf"><div class="w">
-<div><b>Deima Travels</b><p>Flights, visas, holidays abroad and Sri Lanka tours, planned by one team in Colombo. A Deima Group company.</p><p><a href="mailto:travels@deimagroup.com">travels@deimagroup.com</a></p></div>
+<div><img class="flogo" src="${u('assets/deima-logo-white.png?v=1')}" alt="Deima Travels" width="150" height="48"><p>Flights, visas, holidays abroad and Sri Lanka tours, planned by one team in Colombo. A Deima Group company.</p><p><a href="mailto:travels@deimagroup.com">travels@deimagroup.com</a></p></div>
 <div><b>Holidays abroad</b>${C.filter(c => c.id !== 'lk').map(c => `<a href="${u('destinations/' + slug(c.name) + '/')}">${esc(c.name)}</a>`).join('')}</div>
 <div><b>Sri Lanka</b><a href="${u('sri-lanka/')}">Sri Lanka tours</a>${P.filter(p => !isAbroad(p)).map(p => `<a href="${u('tours/' + p.id + '/')}">${esc(p.title)}</a>`).join('')}</div>
-<div><b>Services</b><a href="${u('visa/')}">Visa help</a><a href="${u('mice/')}">MICE & corporate events</a><a href="${u('about/')}">About us</a><a href="${u('contact/')}">Contact</a><a href="https://business.deima.travel/">For travel agencies</a></div>
+<div><b>Services</b><a href="${u('visa/')}">Visa guides</a><a href="${u('mice/')}">MICE & corporate events</a><a href="${u('about/')}">About us</a><a href="${u('contact/')}">Contact</a><a href="https://business.deima.travel/">For travel agencies</a></div>
 </div><p class="w fine">© ${new Date().getFullYear()} Deima Travels · Deima Group · Colombo, Sri Lanka</p></footer>
 </body>
 </html>
@@ -144,7 +147,7 @@ C.filter(c => c.id !== 'lk').forEach(c => {
     [`Can Deima Travels arrange the visa, flights and hotels?`, `Yes. One planner in Colombo arranges flights, the visa paperwork, hotels and transfers for ${c.name}, and checks the current visa rules for your passport before you apply.`]];
   const desc = `${c.name} holidays from Sri Lanka: ${c.tag} Best time, flight time from Colombo, top places and tips — with flights, visa and hotels arranged by Deima Travels.`;
   page({ file: `destinations/${s}/index.html`, title: `${c.name} holidays from Sri Lanka · best time, places & visa help | Deima Travels`, desc: desc.slice(0, 300),
-    h1: `${c.name} holidays from Sri Lanka`, kicker: c.area, lead: esc(c.tag), plan: '#world', crumbs: [['abroad/', 'Holidays abroad'], ['destinations/' + s + '/', c.name]],
+    h1: `${c.name} holidays from Sri Lanka`, h1Html: `<em>${esc(c.name)}</em> holidays from Sri Lanka`, kicker: c.area, lead: esc(c.tag), plan: '#world', crumbs: [['abroad/', 'Holidays abroad'], ['destinations/' + s + '/', c.name]],
     image: tours[0] && (tours[0].img || tours[0].photo),
     ld: [{ '@type': 'TouristDestination', name: c.name, description: c.tag, touristType: (c.ideal || []).join(', '),
       includesAttraction: c.p.map(x => ({ '@type': 'TouristAttraction', name: x[1], description: x[2] })) },
@@ -162,7 +165,7 @@ ${tours.length ? `<h2>${esc(c.name)} packages from Colombo</h2><div class="cards
 const lk = C.find(c => c.id === 'lk');
 page({ file: 'abroad/index.html', title: 'Holidays abroad from Sri Lanka · flights, visas & packages | Deima Travels',
   desc: `Holidays abroad from Colombo: ${list(C.filter(c => c.id !== 'lk').map(c => c.name))}. Flights, visas, hotels and ready-made packages, arranged by one team in Colombo.`.slice(0, 300),
-  h1: 'Holidays abroad from Sri Lanka', kicker: 'Going abroad', lead: 'Flights, visas and holidays abroad, arranged by one team in Colombo. Tell us the basics and we ask only what we need.', plan: '#world', crumbs: [['abroad/', 'Holidays abroad']], image: 'assets/og/abroad.jpg',
+  h1: 'Holidays abroad from Sri Lanka', h1Html: 'Holidays <em>abroad</em> from Sri Lanka', kicker: 'Going abroad', lead: 'Flights, visas and holidays abroad, arranged by one team in Colombo. Tell us the basics and we ask only what we need.', plan: '#world', crumbs: [['abroad/', 'Holidays abroad']], image: 'assets/og/abroad.jpg',
   ld: [{ '@type': 'ItemList', name: 'Destinations from Sri Lanka', itemListElement: C.filter(c => c.id !== 'lk').map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: abs('destinations/' + slug(c.name) + '/'), name: c.name })) }],
   body: `<h2>Packages from Colombo</h2><div class="cards">${P.filter(isAbroad).map(tourCard).join('')}</div>
 <h2>Where we send travellers</h2><div class="places">${C.filter(c => c.id !== 'lk').map(c => `<article><h3><a href="${u('destinations/' + slug(c.name) + '/')}">${esc(c.name)}</a></h3><p>${esc(c.tag)}</p><p class="tip">Best time: ${esc(c.bn)} · ${esc(c.fly)} from Colombo</p></article>`).join('')}</div>
@@ -170,7 +173,7 @@ page({ file: 'abroad/index.html', title: 'Holidays abroad from Sri Lanka · flig
 
 page({ file: 'sri-lanka/index.html', title: 'Sri Lanka tours · private driver, hotels & day-by-day plans | Deima Travels',
   desc: `Sri Lanka tours planned in Colombo: ${lk.tag} Private driver-guide, hotels and a day-by-day route — ${P.filter(p => !isAbroad(p)).map(p => p.title).join(', ')}.`.slice(0, 300),
-  h1: 'Sri Lanka tours', kicker: 'Discover Sri Lanka', lead: esc(lk.tag), plan: '#island', crumbs: [['sri-lanka/', 'Sri Lanka tours']], image: 'assets/og/srilanka.jpg',
+  h1: 'Sri Lanka tours', h1Html: '<em>Sri Lanka</em> tours', kicker: 'Discover Sri Lanka', lead: esc(lk.tag), plan: '#island', crumbs: [['sri-lanka/', 'Sri Lanka tours']], image: 'assets/og/srilanka.jpg',
   ld: [{ '@type': 'TouristDestination', name: 'Sri Lanka', description: lk.tag, includesAttraction: lk.p.map(x => ({ '@type': 'TouristAttraction', name: x[1], description: x[2] })) }],
   body: `<h2>Tours</h2><div class="cards">${P.filter(p => !isAbroad(p)).map(tourCard).join('')}</div>
 <h2>Best places in Sri Lanka</h2><div class="places">${lk.p.map(x => `<article><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p><p class="tip"><b>Tip:</b> ${esc(x[3])}</p></article>`).join('')}${LKS.map(x => `<article><h3>${esc(x.name)}</h3><p>${esc(x.tag)}</p><p class="tip">Best time: ${esc(x.bn)}</p></article>`).join('')}</div>
@@ -180,18 +183,22 @@ page({ file: 'sri-lanka/index.html', title: 'Sri Lanka tours · private driver, 
 const PURP = Object.keys(DOCS);
 page({ file: 'visa/index.html', title: 'Visa help for Sri Lankans · documents checklist by purpose | Deima Travels',
   desc: 'Do Sri Lankans need a visa? What to prepare for a holiday, business, family, study or work visa, the mistakes that delay visas, and how a Deima Travels consultant checks the current rules for you.',
-  h1: 'Visa help for Sri Lankan passport holders', kicker: 'Visas', lead: 'Pick where you are going and why. See what to prepare, then let our consultants handle the forms. Visa rules change often, so we always check the current rules for your passport and trip.', plan: '#world', crumbs: [['visa/', 'Visas']],
+  h1: 'Visa guides for Sri Lankan passport holders', h1Html: '<em>Visa guides</em> for Sri Lankan passport holders', kicker: 'Visas', lead: 'Pick where you are going and why. See what to prepare, then let our consultants handle the forms. Visa rules change often, so we always check the current rules for your passport and trip.', plan: '#world', crumbs: [['visa/', 'Visas']],
   ld: [{ '@type': 'Service', name: 'Visa application help', provider: { '@id': SITE + '#agency' }, areaServed: 'LK', serviceType: 'Visa consultancy' },
     { '@type': 'FAQPage', mainEntity: [['Do Sri Lankans need a visa to travel abroad?', 'It depends on the country and the purpose of the trip. Many destinations need a visa or an electronic travel authorisation before you fly. A Deima Travels consultant checks the current rules for your passport and replies with the visa type, time and fees.'],
       ['What are the most common mistakes that delay a visa?', 'A passport that expires within six months of travel, forgetting a transit visa on a layover, bank statements older than the embassy accepts, and photos in the wrong size or background.']].map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }],
-  body: `<h2>What to prepare, by purpose of travel</h2><div class="places">${PURP.map(k => `<article><h3>${esc(k)}</h3><ul>${DOCS[k].map(d => `<li>${esc(d)}</li>`).join('')}</ul></article>`).join('')}</div>
+  body: `${VNOTE}<h2>Pick your <em>destination</em></h2><p>Checked ${CHECKED}. Tap a country for how to apply, how long you can stay and what to prepare.</p>
+<div class="vcards">${C.filter(c => visa(c)).concat([{ id: 'schengen', name: 'Schengen (Europe)' }]).map(c => `<a class="vcard" href="${u(vslug(c))}"><b>${esc(c.name)}</b><span>${esc(visa(c).short)}</span><small>${esc(visa(c).stay)}</small></a>`).join('')}</div>
+<h2>What to prepare, by purpose of travel</h2><div class="places">${PURP.map(k => `<article><h3>${esc(k)}</h3><ul>${DOCS[k].map(d => `<li>${esc(d)}</li>`).join('')}</ul></article>`).join('')}</div>
 <p>This is a general list. Each embassy has its own rules; your consultant confirms the visa type, processing time and fees before you apply.</p>
 <h2>Mistakes that delay visas</h2><ul><li>Passport expiring within six months of travel</li><li>Forgetting a transit visa on a layover</li><li>Bank statements older than the embassy accepts</li><li>Photos in the wrong size or background</li></ul>
 <h2>At a glance: visas for Sri Lankan passport holders</h2><p>Checked ${CHECKED}. Rules change, so we confirm again before you apply.</p>
-<div class="tbl"><table><thead><tr><th>Destination</th><th>What you need</th><th>Stay</th></tr></thead><tbody>${C.filter(c => visa(c)).map(c => `<tr><td><a href="${u(vslug(c))}">${esc(c.name)}</a></td><td>${esc(visa(c).short)}</td><td>${esc(visa(c).stay)}</td></tr>`).join('')}</tbody></table></div>` });
+<div class="tbl"><table><thead><tr><th>Destination</th><th>What you need</th><th>Stay</th></tr></thead><tbody>${C.filter(c => visa(c)).concat([{ id: 'schengen', name: 'Schengen (Europe)' }]).map(c => `<tr><td><a href="${u(vslug(c))}">${esc(c.name)}</a></td><td>${esc(visa(c).short)}</td><td>${esc(visa(c).stay)}</td></tr>`).join('')}</tbody></table></div>` });
 
 /* ---------- one visa guide per destination ---------- */
-C.filter(c => visa(c)).forEach(c => {
+const SCH = { id: 'schengen', name: 'Schengen (Europe)', fly: '≈ 13h with one stop', tag: 'France, Italy, Switzerland and the rest of the Schengen area on one visa.' };
+const VC = C.filter(c => visa(c)).concat([SCH]);
+VC.forEach(c => {
   const v = visa(c), s = slug(c.name), tours = P.filter(p => isAbroad(p) && country(p) === c);
   const faq = [[`Do Sri Lankans need a visa for ${c.name}?`, `${v.short}. ${v.how}`],
     [`How long can Sri Lankans stay in ${c.name}?`, `${v.stay}.`],
@@ -199,17 +206,17 @@ C.filter(c => visa(c)).forEach(c => {
     [`Can Deima Travels apply for my ${c.name} visa?`, `Yes. A Deima Travels consultant in Colombo checks the current rules for your passport, prepares the forms and books the flights and hotels for ${c.name}.`]];
   page({ file: `${vslug(c)}index.html`, title: `${c.name} visa for Sri Lankans (2026) · what you need | Deima Travels`,
     desc: `${c.name} visa for Sri Lankan passport holders: ${v.short.toLowerCase()}. How to apply, how long you can stay and what to prepare. Checked ${CHECKED}.`.slice(0, 300),
-    h1: `${c.name} visa for Sri Lankans`, kicker: 'Visa guide · checked ' + CHECKED, lead: `<b>${esc(v.short)}.</b> ${esc(v.stay)}.`, plan: '#world',
+    h1: `${c.name} visa for Sri Lankans`, h1Html: `<em>${esc(c.name)}</em> visa for Sri Lankans`, kicker: 'Visa guide · checked ' + CHECKED, lead: `<b>${esc(v.short)}.</b> ${esc(v.stay)}.`, plan: '#world',
     crumbs: [['visa/', 'Visas'], [vslug(c), c.name]], image: tours[0] && (tours[0].img || tours[0].photo),
     ld: [{ '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }],
     body: `<dl class="facts"><div><dt>Sri Lankan passport</dt><dd>${esc(v.short)}</dd></div><div><dt>Stay</dt><dd>${esc(v.stay)}</dd></div><div><dt>Flight from Colombo</dt><dd>${esc(c.fly)}</dd></div><div><dt>Checked</dt><dd>${CHECKED}</dd></div></dl>
-<h2>How it works</h2><p>${esc(v.how)}</p>
+${VNOTE}<h2>How it works</h2><p>${esc(v.how)}</p>
 <p>Official source: <a href="${esc(v.src[1])}" rel="noopener">${esc(v.src[0])}</a></p>
 <h2>What to prepare, by purpose of travel</h2><div class="places">${PURP.map(k => `<article><h3>${esc(k)}</h3><ul>${DOCS[k].map(d => `<li>${esc(d)}</li>`).join('')}</ul></article>`).join('')}</div>
 <h2>Questions</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}
 ${tours.length ? `<h2>${esc(c.name)} packages from Colombo</h2><div class="cards">${tours.map(tourCard).join('')}</div>` : ''}
-<p>Plan the trip: <a href="${u('destinations/' + s + '/')}">${esc(c.name)} holidays from Sri Lanka</a> · <a href="${u('visa/')}">all visa guides</a></p>
-<p class="fine">Visa rules can change without notice. This page is general information, not legal advice; a Deima Travels consultant confirms the current rules for your passport before you apply.</p>
+<p>${c.id === 'schengen' ? ['fr', 'it', 'ch'].map(id => C.find(x => x.id === id)).map(x => `<a href="${u('destinations/' + slug(x.name) + '/')}">${esc(x.name)} holidays</a>`).join(' · ') : `Plan the trip: <a href="${u('destinations/' + s + '/')}">${esc(c.name)} holidays from Sri Lanka</a>`} · <a href="${u('visa/')}">all visa guides</a></p>
+<p class="fine">Visa status may change suddenly. Please check the relevant visa office or embassy for accurate information. This page is general information, not legal advice; a Deima Travels consultant also checks the current rules for your passport before you apply.</p>
 <p class="cta"><a class="btn" href="mailto:travels@deimagroup.com?subject=${encodeURIComponent(c.name + ' visa')}">Ask us about a ${esc(c.name)} visa</a></p>` });
 });
 
@@ -240,7 +247,7 @@ ${tours.length ? `<h2>${esc(c.name)} packages from Colombo</h2><div class="cards
   const art = a => `<article><h3>${esc(a[0])}</h3>${a.slice(1).map(x => `<p>${esc(x)}</p>`).join('')}</article>`;
   page({ file: 'mice/index.html', title: 'MICE & corporate events in Sri Lanka · meetings, incentives, conferences | Deima Travels',
     desc: 'Meetings, incentives, conferences and exhibitions in Sri Lanka, run end to end by the Deima Travels MICE desk in Colombo: venues, hotels, coaches, gala nights and 24/7 ground support. Proposal in 24–48 hours.',
-    h1: 'MICE & corporate events in Sri Lanka', kicker: 'Meetings · Incentives · Conferences · Exhibitions', lead: 'Bring the whole team to Sri Lanka. Venues, hotels, coaches, galas and 24/7 ground support, run end to end by our Colombo MICE desk.', plan: '#mice', crumbs: [['mice/', 'MICE & events']], image: 'assets/og/mice.jpg',
+    h1: 'MICE & corporate events in Sri Lanka', h1Html: '<em>MICE</em> &amp; corporate events in Sri Lanka', kicker: 'Meetings · Incentives · Conferences · Exhibitions', lead: 'Bring the whole team to Sri Lanka. Venues, hotels, coaches, galas and 24/7 ground support, run end to end by our Colombo MICE desk.', plan: '#mice', crumbs: [['mice/', 'MICE & events']], image: 'assets/og/mice.jpg',
     ld: [{ '@type': 'Service', name: 'MICE and corporate event management in Sri Lanka', provider: { '@id': SITE + '#agency' }, areaServed: 'LK', serviceType: 'Event management' },
       { '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }],
     body: `<h2>Four kinds of event</h2><div class="places">${types.map(t => `<article><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><p class="tip"><b>${esc(t[2])}</b></p><p class="tip">We arrange: ${esc(t[3])}</p></article>`).join('')}</div>
@@ -257,7 +264,7 @@ page({ file: 'about/index.html', title: 'About Deima Travels · a Colombo travel
   h1: 'About Deima Travels', kicker: 'Colombo, Sri Lanka', lead: 'One team in Colombo, from the first quote to the flight home.', crumbs: [['about/', 'About']],
   body: `<p>Deima Travels plans trips in both directions: Sri Lankans travelling abroad, and visitors coming to Sri Lanka. We book flights on any airline, prepare visa paperwork, arrange hotels, transfers and tours, and run meetings, incentives, conferences and exhibitions for groups.</p>
 <p>Deima Travels is part of the Deima Group, with Deima Consultancy (foreign employment) and Westbrook Campus (language classes).</p>
-<h2>What we do</h2><ul><li><a href="${u('abroad/')}">Holidays abroad from Sri Lanka</a></li><li><a href="${u('sri-lanka/')}">Sri Lanka tours with a private driver-guide</a></li><li><a href="${u('visa/')}">Visa help</a></li><li><a href="${u('mice/')}">MICE and corporate events</a></li><li><a href="https://business.deima.travel/">Ground handling for overseas travel agencies</a></li></ul>` });
+<h2>What we do</h2><ul><li><a href="${u('abroad/')}">Holidays abroad from Sri Lanka</a></li><li><a href="${u('sri-lanka/')}">Sri Lanka tours with a private driver-guide</a></li><li><a href="${u('visa/')}">Visa guides</a></li><li><a href="${u('mice/')}">MICE and corporate events</a></li><li><a href="https://business.deima.travel/">Ground handling for overseas travel agencies</a></li></ul>` });
 
 page({ file: 'contact/index.html', title: 'Contact Deima Travels · Colombo, Sri Lanka',
   desc: 'Contact Deima Travels in Colombo for flights, visas, holidays abroad, Sri Lanka tours and MICE. Free quotes, back the same working day.',
@@ -284,7 +291,7 @@ Prices for packages are given on request; quotes come back the same working day.
 ${[['', 'Home', 'trip planner, packages and quote requests'], ['abroad/', 'Holidays abroad from Sri Lanka'], ['sri-lanka/', 'Sri Lanka tours'], ['visa/', 'Visa help for Sri Lankans', 'documents by purpose and an at-a-glance table'], ['mice/', 'MICE and corporate events in Sri Lanka'], ['about/', 'About Deima Travels'], ['contact/', 'Contact']].map(line).join('\n')}
 
 ## Visa guides for Sri Lankan passport holders
-${C.filter(c => visa(c)).map(c => line([vslug(c), c.name + ' visa', visa(c).short])).join('\n')}
+${VC.map(c => line([vslug(c), c.name + ' visa', visa(c).short])).join('\n')}
 
 ## Destinations (holidays from Sri Lanka)
 ${C.filter(c => c.id !== 'lk').map(c => line(['destinations/' + slug(c.name) + '/', c.name, c.tag])).join('\n')}
@@ -296,4 +303,7 @@ ${P.map(p => line(['tours/' + p.id + '/', p.title, p.len + ', ' + p.where])).joi
 - [Deima Travels Partners](https://business.deima.travel/): Sri Lanka ground handling for overseas travel agencies; rates open with a partner code or a 24-hour pass.
 `);
 }
+{ const MAP = { 'Schengen (Europe)': 'schengen', 'UAE (Dubai)': 'ae' }; const out = {};
+  VC.forEach(c => { const v = visa(c); out[c.id === 'ae' ? 'UAE (Dubai)' : c.name] = { s: v.short, st: v.stay, u: vslug(c) }; });
+  fs.writeFileSync(path.join(OUT, 'visa-guides.js'), `/* built by seo/build_seo.js from seo/visa_data.js */\nwindow.DeimaVisaGuides=${JSON.stringify({ checked: CHECKED, g: out })};\n`); }
 console.log(PAGES.length + ' pages → ' + OUT + ' (base ' + BASE + ')');

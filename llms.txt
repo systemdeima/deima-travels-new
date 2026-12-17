@@ -23,7 +23,7 @@ Prices for packages are given on request; quotes come back the same working day.
 - [Indonesia visa](https://deima.travel/visa/indonesia/): Visa needed before travel
 - [Vietnam visa](https://deima.travel/visa/vietnam/): e-Visa online
 - [Japan visa](https://deima.travel/visa/japan/): Visa needed (apply in Colombo)
-- [South Korea visa](https://deima.travel/visa/south-korea/): Visa needed (Korean Embassy, Colombo)
+- [South Korea visa](https://deima.travel/visa/south-korea/): Visa needed (Korea Visa Application Centre, Colombo)
 - [UAE visa](https://deima.travel/visa/uae/): Visa needed before travel
 - [Türkiye visa](https://deima.travel/visa/turkiye/): Visa needed (e-Visa only with a US, UK, Schengen or Irish visa)
 - [United Kingdom visa](https://deima.travel/visa/united-kingdom/): Visa needed (Standard Visitor visa)
@@ -31,6 +31,7 @@ Prices for packages are given on request; quotes come back the same working day.
 - [Italy visa](https://deima.travel/visa/italy/): Schengen visa needed
 - [Switzerland visa](https://deima.travel/visa/switzerland/): Schengen visa needed
 - [Australia visa](https://deima.travel/visa/australia/): Visa needed (Visitor visa, subclass 600)
+- [Schengen (Europe) visa](https://deima.travel/visa/schengen/): Schengen visa needed
 
 ## Destinations (holidays from Sri Lanka)
 - [Maldives](https://deima.travel/destinations/maldives/): Overwater villas and the clearest reefs in the Indian Ocean — just 80 minutes from Colombo.

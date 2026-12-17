@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=6545">
 <link rel="stylesheet" href="builder.css?v=43">
 <link rel="stylesheet" href="explore.css?v=43">
-<link rel="stylesheet" href="journey.css?v=102">
+<link rel="stylesheet" href="journey.css?v=104">
 <link rel="stylesheet" href="motion.css?v=3">
 </head>
 <body data-mode="gate">
@@ -225,7 +225,7 @@
  </section>
 <section class="band visaB" id="visa-check">
   <div class="wrap vIn">
-   <div class="mHead"><span class="kick">Visa checker</span><h2>Do I need a <em>visa?</em></h2><p>Pick your passport and where you’re going. See what to prepare, then let our consultants handle the forms.</p><span class="quip">Paperwork is our cardio.</span></div>
+   <div class="mHead"><span class="kick">Visa checker</span><h2>Do I need a <em>visa?</em></h2><p>Pick your passport and where you’re going. See what to prepare, then let our consultants handle the forms.</p><span class="quip">Paperwork is our cardio.</span><a class="vAllTop" href="visa/">Visa guides by country →</a></div>
    <form class="vForm" novalidate>
     <label><small>My passport</small><select name="pp"><option>Sri Lanka</option><option>Another passport</option></select></label>
     <label><small>Going to</small><select name="to"><option>Japan</option><option>South Korea</option><option>Schengen (Europe)</option><option>United Kingdom</option><option>Australia</option><option>Canada</option><option>United States</option><option>UAE (Dubai)</option><option>Qatar</option><option>Saudi Arabia</option><option>Thailand</option><option>Singapore</option><option>Malaysia</option><option>Maldives</option><option>India</option><option>China</option></select></label>
@@ -235,12 +235,13 @@
    <div class="vRes" hidden aria-live="polite">
     <div class="vMain">
      <p class="vFor"></p>
+     <div class="vGuide" hidden><small>Sri Lankan passport</small><b class="vgRule"></b><span class="vgDate"></span><span class="vgWarn">Visa status may change suddenly. Please check the relevant visa office or embassy for accurate information.</span><a class="btn line" href="visa/"><span>Read the full guide</span><svg><use href="#i-arrow"/></svg></a></div>
      <h3>Here’s what to prepare</h3>
      <p class="vNote">Visa rules change often, so a consultant checks the current rules for your passport and trip and replies with the visa type, time and fees. Same-day replies, Mon–Sat.</p>
      <ul class="vDocs"></ul>
      <div class="hActs"><button type="button" class="btn acc" data-vgo>Let Deima handle it</button><button type="button" class="btn line" data-vdl>Download this checklist</button></div>
     </div>
-    <aside class="vTips"><h4>Mistakes that delay visas</h4><ul><li>Passport expiring within six months of travel</li><li>Forgetting a transit visa on a layover</li><li>Bank statements older than the embassy accepts</li><li>Photos in the wrong size or background</li></ul></aside>
+    <aside class="vTips"><h4>Mistakes that delay visas</h4><ul><li>Passport expiring within six months of travel</li><li>Forgetting a transit visa on a layover</li><li>Bank statements older than the embassy accepts</li><li>Photos in the wrong size or background</li></ul><a class="vAll" href="visa/">See all visa guides →</a></aside>
    </div>
   </div>
  </section>
@@ -633,7 +634,7 @@
   <div class="fBrand"><img src="assets/deima-logo-white.png?v=1" alt="Deima Travels" width="150" height="48"><p>Flights, visas, holidays and Sri Lanka tours, planned by one team in Colombo.</p></div>
   <div class="fCol"><b>Quick links</b><button type="button" data-app>Get the app</button><button type="button" data-tour>Show me around</button><a href="https://deimagroup.pages.dev/traveller" data-trav-open>My trip</a><button type="button" data-home>Start again</button><button type="button" data-mode-go="world">Going abroad</button><button type="button" data-mode-go="island">Visiting Sri Lanka</button><button type="button" data-sheet="">Get a quote</button></div>
   <div class="fCol"><b>Destinations</b><button type="button" data-guide="mv">Maldives</button><button type="button" data-guide="th">Thailand</button><button type="button" data-guide="ae">Dubai</button><button type="button" data-guide="jp">Japan</button><button type="button" data-guide="lk">Sri Lanka</button></div>
-  <div class="fCol"><b>Guides</b><a href="abroad/">Holidays abroad</a><a href="sri-lanka/">Sri Lanka tours</a><a href="visa/">Visa help</a><a href="mice/">MICE &amp; corporate events</a><a href="about/">About Deima Travels</a><a href="contact/">Contact</a><a href="https://business.deima.travel/">For travel agencies</a></div>
+  <div class="fCol"><b>Guides</b><a href="abroad/">Holidays abroad</a><a href="sri-lanka/">Sri Lanka tours</a><a href="visa/">Visa guides</a><a href="mice/">MICE &amp; corporate events</a><a href="about/">About Deima Travels</a><a href="contact/">Contact</a><a href="https://business.deima.travel/">For travel agencies</a></div>
   <div class="fCol"><b>Contact us</b><span>travels@deimagroup.com</span><span>No 483, Galle Road, Colombo 3</span></div>
  </div>
  <p class="note">© 2026 Deima Travels, a Deima Group company · Colombo, Sri Lanka. Location videos from Pixabay; other photos from Unsplash. Bangkok photo: Chainwit., Wikimedia Commons, CC BY 4.0.</p>
@@ -746,11 +747,12 @@
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="explore.js?v=43"></script>
 <script src="packages.js?v=50"></script>
-<script src="journey.js?v=71"></script><script src="motion.js?v=3"></script>
-<script src="visa.js?v=1" defer></script>
+<script src="journey.js?v=72"></script><script src="motion.js?v=3"></script>
+<script src="visa-guides.js?v=1" defer></script>
+<script src="visa.js?v=2" defer></script>
 <script src="mice.js?v=3" defer></script>
 <script src="mytrip.js?v=5" defer></script>
 <script src="tour.js?v=6" defer></script>
-<script src="i18n.js?v=65"></script>
+<script src="i18n.js?v=67"></script>
 </body>
 </html>

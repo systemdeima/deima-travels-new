@@ -1,5 +1,11 @@
 /* Deima Travels: Japanese and Korean words for i18n.js (English -> [Japanese, Korean]). Loaded only when a visitor picks 日本語 or 한국어. */
 window.DeimaJaKo={
+"Visa status may change suddenly. Please check the relevant visa office or embassy for accurate information.":["ビザの条件は突然変わることがあります。正確な情報は該当するビザ窓口または大使館でご確認ください。", "비자 조건은 갑자기 바뀔 수 있습니다. 정확한 정보는 해당 비자 센터나 대사관에서 확인해 주세요."],
+"Visa guides by country →":["国別ビザガイド →", "국가별 비자 안내 →"],
+"See all visa guides →":["すべてのビザガイドを見る →", "모든 비자 안내 보기 →"],
+"Read the full guide":["ガイドを全部読む", "전체 안내 보기"],
+"Checked":["確認日", "확인일"],
+"Visa guides":["ビザガイド", "비자 안내"],
 "Choose featured place":["注目の場所を選ぶ", "추천 장소 선택"],
 "Choose the view":["景色を選ぶ", "풍경 선택"],
 "Choose your direction":["行き先を選ぶ", "방향 선택"],
