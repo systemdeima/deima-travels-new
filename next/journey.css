@@ -1669,3 +1669,4 @@ body[data-mode=mice] .dirSw{background:rgba(255,255,255,.06)!important;border-co
 .vAll{display:inline-block;margin-top:12px;font-weight:700;color:#8A5A00}
 .vAllTop{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;color:var(--acc);text-decoration:none}
 .vAllTop:hover{text-decoration:underline}
+.vgWarn{font-size:13px;color:#7A5200;margin-top:4px}
