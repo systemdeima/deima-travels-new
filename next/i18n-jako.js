@@ -1,5 +1,10 @@
 /* Deima Travels: Japanese and Korean words for i18n.js (English -> [Japanese, Korean]). Loaded only when a visitor picks 日本語 or 한국어. */
 window.DeimaJaKo={
+"Visa guides by country →":["国別ビザガイド →", "국가별 비자 안내 →"],
+"See all visa guides →":["すべてのビザガイドを見る →", "모든 비자 안내 보기 →"],
+"Read the full guide":["ガイドを全部読む", "전체 안내 보기"],
+"Checked":["確認日", "확인일"],
+"Visa guides":["ビザガイド", "비자 안내"],
 "Choose featured place":["注目の場所を選ぶ", "추천 장소 선택"],
 "Choose the view":["景色を選ぶ", "풍경 선택"],
 "Choose your direction":["行き先を選ぶ", "방향 선택"],

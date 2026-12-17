@@ -1658,3 +1658,14 @@ body[data-mode=mice] .adCard{display:none!important}
 body[data-mode=mice] .top{background:rgba(30,18,56,.94)!important;border-bottom:1px solid rgba(240,171,252,.18)!important}
 body[data-mode=mice] .top .lang{background:rgba(255,255,255,.06)!important;border-color:rgba(240,171,252,.3)!important}
 body[data-mode=mice] .dirSw{background:rgba(255,255,255,.06)!important;border-color:rgba(240,171,252,.25)!important}
+
+/* visa checker → visa guides */
+.vGuide{display:grid;gap:4px;margin:0 0 14px;padding:14px 16px;border-radius:16px;background:#EAF3FF;border:1px solid #DCE6F7}
+.vGuide[hidden]{display:none}
+.vGuide small{font:700 11px var(--bf);letter-spacing:.14em;text-transform:uppercase;color:#4F5D7A}
+.vGuide b{font:800 17px var(--hf);color:#0B1B3F}
+.vgDate{font-size:13px;color:#4F5D7A}
+.vGuide .btn{justify-self:start;margin-top:8px;min-height:44px;font-size:14px;background:#fff;color:#0B1B3F}
+.vAll{display:inline-block;margin-top:12px;font-weight:700;color:#8A5A00}
+.vAllTop{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;color:var(--acc);text-decoration:none}
+.vAllTop:hover{text-decoration:underline}

@@ -624,6 +624,7 @@ flow('world');flow('island');
 $$('.langPick').forEach(s=>s.addEventListener('change',()=>{const main=$('#langSel');if(s!==main){main.value=s.value;main.dispatchEvent(new Event('change'))}$$('.langPick').forEach(x=>x.value=s.value)}));
 const h0=location.hash.replace('#','');
 if(h0==='world'||h0==='island'||h0==='mice')show(h0,{keepHash:true});
+else if(h0==='visa'){show('world',{noScroll:true,keepHash:true});setTimeout(()=>goTo($('#visa-check')),300)}
 else if(['explore','packages','services','contact','tools','isle','plan'].includes(h0)){show(J.mode||'world',{noScroll:true,keepHash:true});setTimeout(()=>goTo($('#'+(h0==='plan'?'plan-'+(J.mode||'world'):h0))),300)}
 else show('gate',{keepHash:true});
 window.DeimaJourney={show,openSheet,tab,state:()=>J};
