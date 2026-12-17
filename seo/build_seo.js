@@ -79,6 +79,7 @@ function page({ file, title, desc, h1, h1Html, kicker, lead, body, crumbs, ld = 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${LIVE ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">'}
@@ -88,7 +89,7 @@ ${LIVE ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="${u('assets/favicon.png?v=2')}">
 <link rel="stylesheet" href="${u('assets/fonts/fonts.css?v=6545')}">
-<link rel="stylesheet" href="${u('seo/page.css?v=8')}">
+<link rel="stylesheet" href="${u('seo/page.css?v=9')}">
 <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
 </head>
 <body>

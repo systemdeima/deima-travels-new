@@ -37,7 +37,7 @@ const hub=buf([...v3(...CMB),26],1);
 let land=null;
 fetch('assets/globe-land.bin?v=1').then(r=>r.arrayBuffer()).then(ab=>{const u=new Uint16Array(ab),o=[];for(let i=0;i<u.length;i+=2){o.push(...v3(u[i]/100-90,u[i+1]/100-180),0)}land=buf(o,o.length/4);box.classList.add('on')}).catch(()=>box.remove());
 // ---------- state
-let mode='idle',t0=performance.now(),cur=0,shown=[],dpr=Math.min(devicePixelRatio||1,1.75);
+let mode='idle',t0=performance.now(),cur=0,shown=[],dpr=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.25:1.75);
 const sel=()=>{const m=mode==='idle'?'out':mode;const L=arcs[m].length;const pick=[];const base=Math.floor((performance.now()-t0)/2600);for(let i=0;i<(mode==='idle'?3:L);i++)pick.push((base+i*3)%L);return{m,pick}};
 gate.querySelectorAll('.door').forEach(d=>{const set=()=>{mode={world:'out',island:'in',mice:'mice'}[d.dataset.go]||'idle';t0=performance.now()};d.addEventListener('pointerenter',set);d.addEventListener('focus',set);d.addEventListener('pointerleave',()=>{mode='idle'});d.addEventListener('blur',()=>{mode='idle'})});
 function place(){const pin=gate.querySelector('.gPin'),g=gate.getBoundingClientRect();if(!pin)return;const p=pin.getBoundingClientRect(),W=box.offsetWidth,cy=p.top+p.height/2-g.top;box.style.top=Math.round(cy+.266*W-W/2)+'px';box.style.bottom='auto'}
@@ -56,6 +56,6 @@ function draw(now){raf=0;if(gate.hidden||document.hidden)return;size();gl.clearC
  bind(hub.b);MODE(2);gl.uniform3fv(U('col'),c);gl.uniform1f(U('dpr'),dpr*(mode==='mice'?2.4:1.6));gl.drawArrays(gl.POINTS,0,1);
  raf=requestAnimationFrame(draw)}
 const go=()=>{if(!raf&&!gate.hidden&&!document.hidden)raf=requestAnimationFrame(draw)};
-new MutationObserver(go).observe(gate,{attributes:true,attributeFilter:['hidden']});document.addEventListener('visibilitychange',go);addEventListener('resize',()=>{dpr=Math.min(devicePixelRatio||1,1.75);go()});
+new MutationObserver(go).observe(gate,{attributes:true,attributeFilter:['hidden']});document.addEventListener('visibilitychange',go);addEventListener('resize',()=>{dpr=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.25:1.75);go()});
 go();
 })();

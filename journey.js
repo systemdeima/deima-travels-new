@@ -7,7 +7,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=(k,st='')=>`<svg aria-hidden="true"${st?` style="${st}"`:''}><use href="#i-${k}"/></svg>`;
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const DESK={wa:'94110000000',show:'+94 11 000 0000',mail:'travels@deimagroup.com'};
+const DESK={wa:'94110000000',show:'+94 11 236 6966',mail:'travels@deimagroup.com'};
 const EX=window.DeimaExplore||{},C=EX.countries||[],AREA=EX.area||{};
 const PK=(window.DeimaPackages&&window.DeimaPackages.list)||[];
 const PL=(window.DeimaTrip&&window.DeimaTrip.places)||[];

@@ -11,7 +11,7 @@
    bands, bright gradient pill buttons, Montserrat headlines with a gradient accent word. NEW: a frosted-glass layer over
    photography and on the navy bands. INBOUND uses the same bright system in turquoise and emerald, with Sri Lankan
    line-art (moonstone, dagoba, Sigiriya, Kandy, Galle) and an Allura "Ayubowan". Photos lean blue and green. */
-:root{color-scheme:light;
+:root{color-scheme:only light;
 --bg:#F5F9FF;--bg2:#EAF3FF;--bg3:#0B1B3F;--ink:#0B1B3F;--soft:#4F5D7A;--mute:#7d8aa6;
 --line:#DCE6F7;--surf:#fff;--surf2:#fff;--tint:#EAF3FF;
 --acc:#1E90FF;--accInk:#fff;--acc2:#22D3EE;--em:#1E90FF;--navy:#0B1B3F;--gold:#38BDF8;
@@ -1677,3 +1677,25 @@ body[data-mode=mice] .dirSw{background:rgba(255,255,255,.06)!important;border-co
 @media(max-width:1180px){.top .nav.open .bizLink{margin:6px 0 0;justify-content:center}}
 .gBiz{display:none;margin:12px auto 0;text-align:center;font-size:14px;color:#4F5D7A}.gBiz a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:700;color:var(--acc);text-decoration:none}
 @media(max-width:1000px){.gBiz{display:block}}
+
+/* ---------- phones: smooth first ----------
+   Frosted-glass blur is the heaviest thing a phone GPU can draw, and Samsung/Android
+   browsers stutter with dozens of blurred layers over video. On touch screens the blur
+   is switched off and each glass surface gets a solid enough tint to stay readable. */
+@media (hover:none) and (pointer:coarse){
+ *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ :root{--glass:rgba(255,255,255,.24);--glassD:rgba(11,27,63,.78)}
+ .glassBar{background:rgba(11,27,63,.82)}
+ .top{background:var(--bg3)}
+ .gPin{background:rgba(11,27,63,.88)}.dNow{background:rgba(8,21,48,.8)}.welcomeBack{background:rgba(11,27,63,.95)}
+ .dc{background:rgba(11,27,63,.72)}.iHero .nowChip{background:rgba(6,59,58,.82)}.mCard .tag{background:rgba(8,21,48,.82)}
+ .match .fly{background:rgba(0,0,0,.72)}.tripsB .pkRibbon{background:rgba(8,21,48,.88)!important}
+ .planForm{background:rgba(11,27,63,.55)}.tlN{background:rgba(255,255,255,.2)}.iHero .hL .quip{background:rgba(0,0,0,.42)}
+ .tlDays li{background:rgba(255,255,255,.12)}.mcStats{background:rgba(11,27,63,.6)!important}.appNav{background:#fff}
+ .sheet{background:rgba(5,15,20,.82)}
+ .xm,.pkm,.studio,.qq,.adM{background:rgba(6,11,28,.78)!important}
+ .xm-box,.pkBox,.studioBox{background:var(--card)!important}.pkCta{background:var(--card)!important}.qq-box{background:#fff!important}
+ .pkX,.mTop span{background:rgba(6,22,57,.85)!important}.gctl button,.dockIn{background:rgba(10,36,99,.95)!important}
+ .tb{background:#F6F8F3!important}.tb-scrim{background:rgba(6,22,57,.6)!important}
+ .glass,.glassB{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+}

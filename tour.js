@@ -17,7 +17,7 @@ const SETS={
 const KEY='deimaTour';
 const done=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
 const mark=k=>{try{const d=done();d[k]=1;localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
-let ov,ring,card,steps=[],i=0,set='',tgt=null;
+let ov,ring,card,steps=[],i=0,set='',tgt=null,shownAt=0;
 function build(){
  ov=document.createElement('div');ov.className='tourOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
  ov.innerHTML='<div class="tourRing"></div><div class="tourCard"><div class="tcTop"><span class="tcKick"></span><span class="tcN"></span></div><h3></h3><p></p><div class="tcBtns"><button type="button" class="tcSkip">Skip the tour</button><button type="button" class="btn acc sm tcNext">Next</button></div></div>';
@@ -30,6 +30,8 @@ function build(){
 function place(){
  if(!ov||ov.hidden||!tgt)return;
  const r=tgt.getBoundingClientRect(),pad=8,vw=innerWidth,vh=innerHeight;
+ // the visitor scrolled away from the highlighted part: close the tip instead of letting it float over other content
+ if(!tgt.isConnected||!vis(tgt)||r.bottom<-40||r.top>vh+40){if(Date.now()-shownAt>900)end(false);return}
  ring.style.cssText=`left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px;border-radius:${Math.min((parseFloat(getComputedStyle(tgt).borderTopLeftRadius)||14)+pad,(r.height+pad*2)/2)}px`;
  const cw=Math.min(340,vw-24);card.style.width=cw+'px';const ch=card.offsetHeight;
  let top=r.bottom+16;
@@ -39,7 +41,7 @@ function place(){
 }
 function go(n){
  if(n>=steps.length)return end(false);i=n;const s=steps[n];
- tgt=s.el;const r=tgt.getBoundingClientRect();
+ tgt=s.el;shownAt=Date.now();const r=tgt.getBoundingClientRect();
  if(r.top<80||r.bottom>innerHeight-20)tgt.scrollIntoView({block:r.height>innerHeight*.6?'start':'center',behavior:'smooth'});
  card.querySelector('.tcKick').textContent=tr(set==='gate'?'Quick tour':'Good to know');
  card.querySelector('.tcN').textContent=steps.length>1?`${n+1} / ${steps.length}`:'';
@@ -56,6 +58,8 @@ function run(k,force){
  if(!ov)build();set=k;ov.hidden=false;document.documentElement.classList.add('touring');go(0);
 }
 function current(){return document.body.dataset.mode||'gate'}
+// switching side (Abroad, Sri Lanka, Events) closes a tip that belongs to the side the visitor left
+new MutationObserver(()=>{if(ov&&!ov.hidden&&set!==current()){ov.hidden=true;document.documentElement.classList.remove('touring')}}).observe(document.body,{attributes:true,attributeFilter:['data-mode']});
 window.DeimaTour={run:(k)=>run(k||current(),true)};
 // first visit on the gate; a single tip the first time each side is opened
 const start=()=>setTimeout(()=>{const m=current();if(m==='gate'||!done().gate)run(m==='gate'?'gate':m)},900);
