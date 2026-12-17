@@ -57,11 +57,19 @@ const ORG = { '@type': 'TravelAgency', '@id': SITE + '#agency', name: 'Deima Tra
   image: abs('assets/og/home.jpg'), email: 'travels@deimagroup.com', telephone: '+94 11 236 6966',
   description: 'Colombo travel agency: flights, visas and holidays abroad for Sri Lankans, tours across Sri Lanka for visitors, and MICE and corporate events.',
   address: { '@type': 'PostalAddress', streetAddress: 'No 483, Galle Road', addressLocality: 'Colombo 03', addressRegion: 'Western Province', addressCountry: 'LK' }, areaServed: ['LK', 'Worldwide'],
-  parentOrganization: { '@type': 'Organization', name: 'Deima Group' } };
+  parentOrganization: { '@type': 'Organization', name: 'Deima Group', url: 'https://deimagroup.com/' },
+  sameAs: ['https://www.facebook.com/DeimaTravels'],
+  subOrganization: { '@id': SITE + '#embilipitiya' } };
+const BRANCH = { '@type': 'TravelAgency', '@id': SITE + '#embilipitiya', name: 'Deima Travels Embilipitiya', url: SITE + 'embilipitiya/', image: abs('assets/og/home.jpg'), email: 'travels@deimagroup.com',
+  address: { '@type': 'PostalAddress', streetAddress: 'No 62, 2nd Floor, Sampath Bank Building, Main Street', addressLocality: 'Embilipitiya', addressRegion: 'Sabaragamuwa Province', addressCountry: 'LK' },
+  parentOrganization: { '@id': SITE + '#agency' } };
+const MAPS = q => 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(q).replace(/%20/g, '+');
 
 const NAV = [['abroad/', 'Journeys'], ['visa/', 'Visas'], ['sri-lanka/', 'Sri Lanka'], ['mice/', 'MICE'], ['contact/', 'Contact'], ['https://business.deima.travel/', 'Business']];
 
+const clamp = d => d.length <= 158 ? d : d.slice(0, d.lastIndexOf(' ', 154)).replace(/[,;:·—–-]+$/, '') + '…';
 function page({ file, title, desc, h1, h1Html, kicker, lead, body, crumbs, ld = [], image, plan }) {
+  desc = clamp(desc);
   const url = abs(file.replace(/index\.html$/, ''));
   const bc = { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Deima Travels', item: SITE }]
     .concat(crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 2, name: c[1], item: abs(c[0]) }))) };
@@ -80,7 +88,7 @@ ${LIVE ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="${u('assets/favicon.png?v=2')}">
 <link rel="stylesheet" href="${u('assets/fonts/fonts.css?v=6545')}">
-<link rel="stylesheet" href="${u('seo/page.css?v=7')}">
+<link rel="stylesheet" href="${u('seo/page.css?v=8')}">
 <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
@@ -99,7 +107,7 @@ ${kicker ? `<p class="kick">${esc(kicker)}</p>` : ''}<h1>${h1Html || esc(h1)}</h
 <div><img class="flogo" src="${u('assets/deima-logo-white.png?v=1')}" alt="Deima Travels" width="150" height="48"><p>Flights, visas, holidays abroad and Sri Lanka tours, planned by one team in Colombo. A Deima Group company.</p><p><a href="mailto:travels@deimagroup.com">travels@deimagroup.com</a></p></div>
 <div><b>Holidays abroad</b>${C.filter(c => c.id !== 'lk').map(c => `<a href="${u('destinations/' + slug(c.name) + '/')}">${esc(c.name)}</a>`).join('')}</div>
 <div><b>Sri Lanka</b><a href="${u('sri-lanka/')}">Sri Lanka tours</a>${P.filter(p => !isAbroad(p)).map(p => `<a href="${u('tours/' + p.id + '/')}">${esc(p.title)}</a>`).join('')}</div>
-<div><b>Services</b><a href="${u('visa/')}">Visa guides</a><a href="https://business.deima.travel/">Business (travel agencies)</a><a href="${u('mice/')}">MICE & corporate events</a><a href="${u('about/')}">About us</a><a href="${u('contact/')}">Contact</a><a href="https://business.deima.travel/">For travel agencies</a></div>
+<div><b>Services</b><a href="${u('visa/')}">Visa guides</a><a href="${u('visa-free-countries-for-sri-lankans/')}">Visa-free countries</a><a href="${u('where-to-go/')}">Where to go, by month</a><a href="${u('faq/')}">FAQ</a><a href="https://business.deima.travel/">Business (travel agencies)</a><a href="${u('mice/')}">MICE & corporate events</a><a href="${u('about/')}">About us</a><a href="${u('contact/')}">Contact</a><a href="https://business.deima.travel/">For travel agencies</a></div>
 </div><p class="w fine">© ${new Date().getFullYear()} Deima Travels · Deima Group · Colombo, Sri Lanka</p></footer>
 </body>
 </html>
@@ -127,7 +135,7 @@ P.forEach(p => {
     image: img(p.img || p.photo), itinerary: { '@type': 'ItemList', itemListElement: (p.days || []).map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: `${d.d}: ${d.t}`, description: (d.s || []).map(s => s[0]).join(', ') })) } },
     { '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }];
   const crumbs = abroad ? [['abroad/', 'Holidays abroad']].concat(c ? [['destinations/' + slug(c.name) + '/', c.name]] : []) : [['sri-lanka/', 'Sri Lanka tours']];
-  page({ file: `tours/${p.id}/index.html`, title: `${p.title} · ${p.len} | Deima Travels`, desc: desc.slice(0, 300), h1: p.title, kicker: `${abroad ? 'Holiday from Colombo' : 'Sri Lanka tour'} · ${p.len}`,
+  page({ file: `tours/${p.id}/index.html`, title: (t => t.length <= 62 ? t : `${p.title} | Deima Travels`)(`${p.title} · ${p.len} | Deima Travels`), desc: desc.slice(0, 300), h1: p.title, kicker: `${abroad ? 'Holiday from Colombo' : 'Sri Lanka tour'} · ${p.len}`,
     lead: esc(`${p.where}. ${(p.tags || []).join(' · ')}`), image: p.img || p.photo, plan: '#trip=' + p.id, crumbs: crumbs.concat([['tours/' + p.id + '/', p.title]]), ld,
     body: `<dl class="facts">${facts.map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
 ${p.note ? `<p>${esc(p.note)}</p>` : ''}
@@ -145,8 +153,8 @@ C.filter(c => c.id !== 'lk').forEach(c => {
     [`How long is the flight from Colombo to ${c.name}?`, `${c.fly.replace(/^≈ ?/, 'About ')} from Colombo.`],
     [`What currency is used in ${c.name}?`, c.cur + '.'],
     [`Can Deima Travels arrange the visa, flights and hotels?`, `Yes. One planner in Colombo arranges flights, the visa paperwork, hotels and transfers for ${c.name}, and checks the current visa rules for your passport before you apply.`]];
-  const desc = `${c.name} holidays from Sri Lanka: ${c.tag} Best time, flight time from Colombo, top places and tips — with flights, visa and hotels arranged by Deima Travels.`;
-  page({ file: `destinations/${s}/index.html`, title: `${c.name} holidays from Sri Lanka · best time, places & visa help | Deima Travels`, desc: desc.slice(0, 300),
+  const desc = `${c.name} tour packages from Sri Lanka: best time to go (${c.bn}), flight time from Colombo, top places and visa help. Flights and hotels arranged by Deima Travels.`;
+  page({ file: `destinations/${s}/index.html`, title: `${c.name} tour packages from Sri Lanka | Deima Travels`, desc: desc.slice(0, 300),
     h1: `${c.name} holidays from Sri Lanka`, h1Html: `<em>${esc(c.name)}</em> holidays from Sri Lanka`, kicker: c.area, lead: esc(c.tag), plan: '#world', crumbs: [['abroad/', 'Holidays abroad'], ['destinations/' + s + '/', c.name]],
     image: tours[0] && (tours[0].img || tours[0].photo),
     ld: [{ '@type': 'TouristDestination', name: c.name, description: c.tag, touristType: (c.ideal || []).join(', '),
@@ -163,7 +171,7 @@ ${tours.length ? `<h2>${esc(c.name)} packages from Colombo</h2><div class="cards
 
 /* ---------- section pages ---------- */
 const lk = C.find(c => c.id === 'lk');
-page({ file: 'abroad/index.html', title: 'Holidays abroad from Sri Lanka · flights, visas & packages | Deima Travels',
+page({ file: 'abroad/index.html', title: 'Tour packages from Sri Lanka · holidays abroad | Deima Travels',
   desc: `Holidays abroad from Colombo: ${list(C.filter(c => c.id !== 'lk').map(c => c.name))}. Flights, visas, hotels and ready-made packages, arranged by one team in Colombo.`.slice(0, 300),
   h1: 'Holidays abroad from Sri Lanka', h1Html: 'Holidays <em>abroad</em> from Sri Lanka', kicker: 'Going abroad', lead: 'Flights, visas and holidays abroad, arranged by one team in Colombo. Tell us the basics and we ask only what we need.', plan: '#world', crumbs: [['abroad/', 'Holidays abroad']], image: 'assets/og/abroad.jpg',
   ld: [{ '@type': 'ItemList', name: 'Destinations from Sri Lanka', itemListElement: C.filter(c => c.id !== 'lk').map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: abs('destinations/' + slug(c.name) + '/'), name: c.name })) }],
@@ -171,7 +179,7 @@ page({ file: 'abroad/index.html', title: 'Holidays abroad from Sri Lanka · flig
 <h2>Where we send travellers</h2><div class="places">${C.filter(c => c.id !== 'lk').map(c => `<article><h3><a href="${u('destinations/' + slug(c.name) + '/')}">${esc(c.name)}</a></h3><p>${esc(c.tag)}</p><p class="tip">Best time: ${esc(c.bn)} · ${esc(c.fly)} from Colombo</p></article>`).join('')}</div>
 <h2>What we arrange</h2><ul><li>Air tickets on any airline, one-way, return and multi-city, with date changes handled</li><li>Visa paperwork, checked against the current rules for your passport</li><li>Hotels, transfers, tours and travel insurance</li><li>Group and family trips, honeymoons, pilgrimages and student travel</li></ul>` });
 
-page({ file: 'sri-lanka/index.html', title: 'Sri Lanka tours · private driver, hotels & day-by-day plans | Deima Travels',
+page({ file: 'sri-lanka/index.html', title: 'Sri Lanka tour packages with a private driver | Deima Travels',
   desc: `Sri Lanka tours planned in Colombo: ${lk.tag} Private driver-guide, hotels and a day-by-day route — ${P.filter(p => !isAbroad(p)).map(p => p.title).join(', ')}.`.slice(0, 300),
   h1: 'Sri Lanka tours', h1Html: '<em>Sri Lanka</em> tours', kicker: 'Discover Sri Lanka', lead: esc(lk.tag), plan: '#island', crumbs: [['sri-lanka/', 'Sri Lanka tours']], image: 'assets/og/srilanka.jpg',
   ld: [{ '@type': 'TouristDestination', name: 'Sri Lanka', description: lk.tag, includesAttraction: lk.p.map(x => ({ '@type': 'TouristAttraction', name: x[1], description: x[2] })) }],
@@ -181,7 +189,7 @@ page({ file: 'sri-lanka/index.html', title: 'Sri Lanka tours · private driver, 
 <h2>How it works</h2><ol><li>Choose your days and interests, or one of the tours above.</li><li>A planner in Colombo draws the route and sends a quote.</li><li>A licensed driver-guide meets you at the airport and stays with you all the way.</li></ol>` });
 
 const PURP = Object.keys(DOCS);
-page({ file: 'visa/index.html', title: 'Visa help for Sri Lankans · documents checklist by purpose | Deima Travels',
+page({ file: 'visa/index.html', title: 'Visa guides for Sri Lankans (2026) | Deima Travels',
   desc: 'Do Sri Lankans need a visa? What to prepare for a holiday, business, family, study or work visa, the mistakes that delay visas, and how a Deima Travels consultant checks the current rules for you.',
   h1: 'Visa guides for Sri Lankan passport holders', h1Html: '<em>Visa guides</em> for Sri Lankan passport holders', kicker: 'Visas', lead: 'Pick where you are going and why. See what to prepare, then let our consultants handle the forms. Visa rules change often, so we always check the current rules for your passport and trip.', plan: '#world', crumbs: [['visa/', 'Visas']],
   ld: [{ '@type': 'Service', name: 'Visa application help', provider: { '@id': SITE + '#agency' }, areaServed: 'LK', serviceType: 'Visa consultancy' },
@@ -204,7 +212,7 @@ VC.forEach(c => {
     [`How long can Sri Lankans stay in ${c.name}?`, `${v.stay}.`],
     [`What documents do I need for a ${c.name} visa from Sri Lanka?`, 'A passport valid for at least six months with blank pages, recent photos, flight and hotel bookings, bank statements and a letter from your employer or school. Each embassy has its own checklist; your consultant gives you the exact one.'],
     [`Can Deima Travels apply for my ${c.name} visa?`, `Yes. A Deima Travels consultant in Colombo checks the current rules for your passport, prepares the forms and books the flights and hotels for ${c.name}.`]];
-  page({ file: `${vslug(c)}index.html`, title: `${c.name} visa for Sri Lankans (2026) · what you need | Deima Travels`,
+  page({ file: `${vslug(c)}index.html`, title: `${c.name} visa for Sri Lankans (2026) | Deima Travels`,
     desc: `${c.name} visa for Sri Lankan passport holders: ${v.short.toLowerCase()}. How to apply, how long you can stay and what to prepare. Checked ${CHECKED}.`.slice(0, 300),
     h1: `${c.name} visa for Sri Lankans`, h1Html: `<em>${esc(c.name)}</em> visa for Sri Lankans`, kicker: 'Visa guide · checked ' + CHECKED, lead: `<b>${esc(v.short)}.</b> ${esc(v.stay)}.`, plan: '#world',
     crumbs: [['visa/', 'Visas'], [vslug(c), c.name]], image: tours[0] && (tours[0].img || tours[0].photo),
@@ -245,7 +253,7 @@ ${tours.length ? `<h2>${esc(c.name)} packages from Colombo</h2><div class="cards
     ['Which languages do your guides speak?', 'Licensed guides and coordinators work in English, Korean, Chinese, Japanese and European languages.'],
     ['Where can large conferences be held in Sri Lanka?', 'Colombo has the convention centres (BMICH, SLECC) and the hotel ballrooms for 500–2,000+ delegates; incentive groups often add Bentota, Kandy or Sigiriya.']];
   const art = a => `<article><h3>${esc(a[0])}</h3>${a.slice(1).map(x => `<p>${esc(x)}</p>`).join('')}</article>`;
-  page({ file: 'mice/index.html', title: 'MICE & corporate events in Sri Lanka · meetings, incentives, conferences | Deima Travels',
+  page({ file: 'mice/index.html', title: 'MICE & corporate events in Sri Lanka | Deima Travels',
     desc: 'Meetings, incentives, conferences and exhibitions in Sri Lanka, run end to end by the Deima Travels MICE desk in Colombo: venues, hotels, coaches, gala nights and 24/7 ground support. Proposal in 24–48 hours.',
     h1: 'MICE & corporate events in Sri Lanka', h1Html: '<em>MICE</em> &amp; corporate events in Sri Lanka', kicker: 'Meetings · Incentives · Conferences · Exhibitions', lead: 'Bring the whole team to Sri Lanka. Venues, hotels, coaches, galas and 24/7 ground support, run end to end by our Colombo MICE desk.', plan: '#mice', crumbs: [['mice/', 'MICE & events']], image: 'assets/og/mice.jpg',
     ld: [{ '@type': 'Service', name: 'MICE and corporate event management in Sri Lanka', provider: { '@id': SITE + '#agency' }, areaServed: 'LK', serviceType: 'Event management' },
@@ -259,18 +267,94 @@ ${tours.length ? `<h2>${esc(c.name)} packages from Colombo</h2><div class="cards
 <p class="cta"><a class="btn" href="${u('#mice')}">Request a proposal</a></p>` });
 })();
 
-page({ file: 'about/index.html', title: 'About Deima Travels · a Colombo travel agency in the Deima Group',
+
+/* ---------- where to go, month by month ---------- */
+(() => {
+  const D = C.filter(c => c.id !== 'lk');
+  const dl = c => `<a href="${u('destinations/' + slug(c.name) + '/')}">${esc(c.name)}</a>`;
+  const faq = MON.map((m, i) => [`Where can I travel from Sri Lanka in ${m}?`, `Good destinations from Colombo in ${m}: ${list(D.filter(c => (c.best || []).includes(i + 1)).map(c => c.name))}.`]);
+  page({ file: 'where-to-go/index.html', title: 'Where to travel from Sri Lanka, month by month | Deima Travels',
+    desc: 'The best places to travel from Sri Lanka in every month of the year: dry seasons, flight times from Colombo and visa type for Sri Lankan passports, in one table.',
+    h1: 'Where to travel from Sri Lanka, month by month', h1Html: 'Where to travel from Sri Lanka, <em>month by month</em>', kicker: 'Travel calendar',
+    lead: 'Pick the month you can get away. These destinations are in their best season then, with flight time from Colombo and the visa you will need.', plan: '#world', crumbs: [['abroad/', 'Holidays abroad'], ['where-to-go/', 'Where to go']],
+    ld: [{ '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }],
+    body: `<h2>Best destinations by <em>month</em></h2><div class="places">${MON.map((m, i) => `<article id="${m.toLowerCase()}"><h3>${m}</h3><p>${D.filter(c => (c.best || []).includes(i + 1)).map(dl).join(' · ') || 'Ask us for ideas.'}</p></article>`).join('')}</div>
+<h2>Season, flight time and visa at a glance</h2><div class="tbl"><table><thead><tr><th>Destination</th><th>Best time</th><th>Flight from Colombo</th><th>Sri Lankan passport</th></tr></thead><tbody>${D.map(c => `<tr><td>${dl(c)}</td><td>${esc(c.bn)}</td><td>${esc(c.fly)}</td><td>${visa(c) ? `<a href="${u(vslug(c))}">${esc(visa(c).short)}</a>` : 'Ask us'}</td></tr>`).join('')}</tbody></table></div>
+${VNOTE}
+<h2>Questions</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}
+<p class="cta"><a class="btn" href="${u('#world')}">Plan a trip with us</a></p>` });
+})();
+
+/* ---------- visa-free and easy-visa destinations for Sri Lankans ---------- */
+(() => {
+  const VC2 = C.filter(c => visa(c) && !['fr', 'it', 'ch'].includes(c.id)).concat([{ id: 'schengen', name: 'Schengen (Europe)' }]);
+  const grp = [['No visa needed', c => /^No visa/.test(visa(c).short)], ['Visa on arrival', c => /visa on arrival/i.test(visa(c).short)], ['Apply online (e-Visa)', c => /e-?Visa|eVISA/.test(visa(c).short) && !/^Visa needed/.test(visa(c).short)], ['Visa needed before you travel', c => /^Visa needed|^Schengen visa/.test(visa(c).short)]];
+  const row = c => `<a class="vcard" href="${u(vslug(c))}"><b>${esc(c.name)}</b><span>${esc(visa(c).short)}</span><small>${esc(visa(c).stay)}</small></a>`;
+  const easy = VC2.filter(c => grp[0][1](c) || grp[1][1](c)).map(c => c.name);
+  const faq = [['Which countries can Sri Lankans visit without a visa?', `Among the destinations we sell, ${list(easy)} let Sri Lankan passport holders in without applying for a visa in advance (no visa, or a visa on arrival). This is not a complete list of every country.`],
+    ['Which countries give Sri Lankans an online e-Visa?', `${list(VC2.filter(c => grp[2][1](c)).map(c => c.name))} let Sri Lankans apply online before travel.`],
+    ['Is Thailand visa-free for Sri Lankans?', visa(C.find(c => c.id === 'th')).how]];
+  page({ file: 'visa-free-countries-for-sri-lankans/index.html', title: 'Visa-free countries for Sri Lankans (2026) | Deima Travels',
+    desc: `Where Sri Lankan passport holders can travel with no visa, a visa on arrival or an online e-Visa, and where a visa is needed first. Checked ${CHECKED}.`,
+    h1: 'Visa-free and easy-visa countries for Sri Lankans', h1Html: '<em>Visa-free</em> and easy-visa countries for Sri Lankans', kicker: 'Visa guide · checked ' + CHECKED,
+    lead: 'Grouped from easiest to hardest for a Sri Lankan passport, for the destinations Deima Travels sells.', plan: '#world', crumbs: [['visa/', 'Visas'], ['visa-free-countries-for-sri-lankans/', 'Visa-free countries']],
+    ld: [{ '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }],
+    body: `${VNOTE}${grp.map(g => { const l = VC2.filter(g[1]); return l.length ? `<h2>${g[0]}</h2><div class="vcards">${l.map(row).join('')}</div>` : ''; }).join('')}
+<p class="fine">This page covers the destinations Deima Travels sells, not every country in the world. Ask us about any other country.</p>
+<h2>Questions</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}
+<p class="cta"><a class="btn" href="${u('visa/')}">All visa guides</a></p>` });
+})();
+
+/* ---------- company FAQ (what people and AI assistants ask about us) ---------- */
+const CFAQ = [
+  ['What is Deima Travels?', 'Deima Travels is a travel agency in Colombo, Sri Lanka, and part of the Deima Group. It books flights on any airline, prepares visa applications, sells holiday packages abroad, plans Sri Lanka tours with a private driver-guide, and runs MICE and corporate events in Sri Lanka.'],
+  ['Where are the Deima Travels offices?', 'The head office is at No 483, Galle Road, Colombo 03. The branch is at No 62, 2nd Floor, Sampath Bank Building, Main Street, Embilipitiya. Both offices are shared with the Deima Group and Deima Consultancy.'],
+  ['How do I contact Deima Travels?', 'E-mail travels@deimagroup.com or call +94 11 236 6966 or +94 71 332 1321. Travel agencies can write to inboundtravel@deimagroup.com.'],
+  ['Does Deima Travels sell tour packages from Sri Lanka?', `Yes. Ready-made and tailor-made holidays from Colombo to ${list(C.filter(c => c.id !== 'lk').map(c => c.name))}, with flights, visa help and hotels arranged by one planner.`],
+  ['Can Deima Travels help with my visa?', 'Yes. A consultant checks the current rules for your passport and trip, gives you the document checklist and prepares the forms. Visa rules can change suddenly, so the relevant embassy or visa office always has the final word.'],
+  ['How much do the packages cost?', 'Prices are given on request, because they depend on dates, flights and hotels. Ask for a free quote on the website or by e-mail.'],
+  ['Does Deima Travels arrange Sri Lanka tours for visitors?', 'Yes. Private Sri Lanka tours with a driver-guide, hotels and a day-by-day route, from the Cultural Triangle to the hill country and the south coast.'],
+  ['Does Deima Travels organise corporate events?', 'Yes. The Deima Travels MICE desk runs meetings, incentive trips, conferences and exhibitions in Sri Lanka, with venues, hotels, coaches, gala nights and ground support.'],
+  ['Does Deima Travels work with overseas travel agencies?', 'Yes. Travel agencies and tour operators can see Deima Travels’ Sri Lanka ground-handling rates and packages at business.deima.travel, with a partner code or a 24-hour pass.'],
+];
+page({ file: 'faq/index.html', title: 'Deima Travels FAQ · questions about our travel agency',
+  desc: 'Answers about Deima Travels in Colombo: what we do, where the office is, how to contact us, visa help, tour packages from Sri Lanka, Sri Lanka tours and MICE.',
+  h1: 'Deima Travels: frequently asked questions', h1Html: 'Deima Travels: <em>frequently asked</em> questions', kicker: 'FAQ', lead: 'Quick answers about who we are and what we do.', crumbs: [['faq/', 'FAQ']],
+  ld: [{ '@type': 'FAQPage', mainEntity: CFAQ.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }],
+  body: `${CFAQ.map(q => `<details open><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}
+<p class="cta"><a class="btn" href="${u('contact/')}">Contact us</a></p>` });
+
+page({ file: 'about/index.html', title: 'About Deima Travels · travel agency in Colombo',
   desc: 'Deima Travels is a travel agency in Colombo, Sri Lanka, and part of the Deima Group: flights, visas and holidays abroad for Sri Lankans, Sri Lanka tours for visitors, and MICE and corporate events.',
   h1: 'About Deima Travels', kicker: 'Colombo, Sri Lanka', lead: 'One team in Colombo, from the first quote to the flight home.', crumbs: [['about/', 'About']],
   body: `<p>Deima Travels plans trips in both directions: Sri Lankans travelling abroad, and visitors coming to Sri Lanka. We book flights on any airline, prepare visa paperwork, arrange hotels, transfers and tours, and run meetings, incentives, conferences and exhibitions for groups.</p>
-<p>Deima Travels is part of the Deima Group, with Deima Consultancy (foreign employment) and Westbrook Campus (language classes).</p>
-<h2>What we do</h2><ul><li><a href="${u('abroad/')}">Holidays abroad from Sri Lanka</a></li><li><a href="${u('sri-lanka/')}">Sri Lanka tours with a private driver-guide</a></li><li><a href="${u('visa/')}">Visa guides</a></li><li><a href="${u('mice/')}">MICE and corporate events</a></li><li><a href="https://business.deima.travel/">Ground handling for overseas travel agencies</a></li></ul>` });
+<p>Deima Travels is part of the <a href="https://deimagroup.com/" rel="noopener">Deima Group</a>, with Deima Consultancy (foreign employment, licensed by the SLBFE) and Westbrook Campus (language classes). The group has its head office in Colombo and a branch in Embilipitiya.</p>
+<h2>What we do</h2><ul><li><a href="${u('abroad/')}">Holidays abroad from Sri Lanka</a></li><li><a href="${u('sri-lanka/')}">Sri Lanka tours with a private driver-guide</a></li><li><a href="${u('visa/')}">Visa guides</a></li><li><a href="${u('mice/')}">MICE and corporate events</a></li><li><a href="https://business.deima.travel/">Ground handling for overseas travel agencies</a></li></ul>
+<h2>Where we travel</h2><p>${C.filter(c => c.id !== 'lk').map(c => `<a href="${u('destinations/' + slug(c.name) + '/')}">${esc(c.name)}</a>`).join(' · ')}</p>
+<h2>Useful guides</h2><ul><li><a href="${u('where-to-go/')}">Where to travel from Sri Lanka, month by month</a></li><li><a href="${u('visa-free-countries-for-sri-lankans/')}">Visa-free and easy-visa countries for Sri Lankans</a></li><li><a href="${u('faq/')}">Frequently asked questions</a></li></ul>
+<h2>Visit us</h2><p><b>Head office, Colombo:</b> No 483, Galle Road, Colombo 03 · <a href="${MAPS('No 483 Galle Road Colombo 03 Sri Lanka')}" rel="noopener">Google Maps</a></p><p><b>Branch, Embilipitiya:</b> No 62, 2nd Floor, Sampath Bank Building, Main Street, Embilipitiya · <a href="${MAPS('Sampath Bank Building Main Street Embilipitiya')}" rel="noopener">Google Maps</a> · <a href="${u('embilipitiya/')}">Embilipitiya office page</a></p><p>Follow us on <a href="https://www.facebook.com/DeimaTravels" rel="noopener">Facebook</a>.</p>
+<h2>Questions</h2>${CFAQ.slice(0, 5).map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}` });
+
+
+page({ file: 'embilipitiya/index.html', title: 'Travel agency in Embilipitiya · Deima Travels',
+  desc: 'Deima Travels in Embilipitiya: air tickets, visa help and tour packages from Sri Lanka, at No 62, Sampath Bank Building, Main Street, Embilipitiya.',
+  h1: 'Deima Travels in Embilipitiya', h1Html: 'Deima Travels in <em>Embilipitiya</em>', kicker: 'Branch office', lead: 'Air tickets, visas and holidays abroad, arranged close to home, with the same team as our Colombo head office.',
+  crumbs: [['contact/', 'Contact'], ['embilipitiya/', 'Embilipitiya']], ld: [BRANCH],
+  body: `<dl class="facts"><div><dt>Address</dt><dd>No 62, 2nd Floor, Sampath Bank Building, Main Street, Embilipitiya</dd></div><div><dt>E-mail</dt><dd><a href="mailto:travels@deimagroup.com">travels@deimagroup.com</a></dd></div><div><dt>Head office</dt><dd>No 483, Galle Road, Colombo 03</dd></div></dl>
+<p><a href="${MAPS('Sampath Bank Building Main Street Embilipitiya')}" rel="noopener">Open the Embilipitiya office in Google Maps</a></p>
+<h2>What you can do at the Embilipitiya office</h2><ul><li><a href="${u('abroad/')}">Tour packages from Sri Lanka</a> to ${list(C.filter(c => c.id !== 'lk').slice(0, 6).map(c => c.name))} and more</li><li>Air tickets on any airline</li><li><a href="${u('visa/')}">Visa applications</a> and document checks for Sri Lankan passport holders</li><li><a href="${u('sri-lanka/')}">Sri Lanka tours</a> for visiting friends and family</li></ul>
+<p>The office is shared with Deima Consultancy, the Deima Group’s licensed foreign employment agency.</p>
+<h2>Questions</h2>${[['Is there a travel agency in Embilipitiya?', 'Yes. Deima Travels has a branch at No 62, 2nd Floor, Sampath Bank Building, Main Street, Embilipitiya.'], ['Can I get visa help in Embilipitiya?', 'Yes. Bring your passport and documents to the Embilipitiya office; a consultant checks the current rules and prepares the forms. Visa rules can change suddenly, so the embassy or visa office always has the final word.']].map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}
+<p class="cta"><a class="btn" href="${u('')}">Get a free quote</a></p>` });
 
 page({ file: 'contact/index.html', title: 'Contact Deima Travels · Colombo, Sri Lanka',
   desc: 'Contact Deima Travels in Colombo for flights, visas, holidays abroad, Sri Lanka tours and MICE. Free quotes, back the same working day.',
   h1: 'Contact Deima Travels', kicker: 'Colombo, Sri Lanka', lead: 'Tell us your dream and we’ll shape the trip around it. Free quotes, back the same working day.', crumbs: [['contact/', 'Contact']],
-  ld: [{ '@type': 'ContactPage', name: 'Contact Deima Travels', about: { '@id': SITE + '#agency' } }],
-  body: `<dl class="facts"><div><dt>E-mail</dt><dd><a href="mailto:travels@deimagroup.com">travels@deimagroup.com</a></dd></div><div><dt>Office</dt><dd>No 483, Galle Road, Colombo 03, Sri Lanka</dd></div><div><dt>Phone</dt><dd><a href="tel:+94112366966">+94 11 236 6966</a> · <a href="tel:+94713321321">+94 71 332 1321</a></dd></div><div><dt>Travel agencies</dt><dd><a href="mailto:inboundtravel@deimagroup.com">inboundtravel@deimagroup.com</a></dd></div></dl>
+  ld: [{ '@type': 'ContactPage', name: 'Contact Deima Travels', about: { '@id': SITE + '#agency' } }, BRANCH],
+  body: `<dl class="facts"><div><dt>E-mail</dt><dd><a href="mailto:travels@deimagroup.com">travels@deimagroup.com</a></dd></div><div><dt>Head office</dt><dd>No 483, Galle Road, Colombo 03</dd></div><div><dt>Branch</dt><dd>No 62, 2nd Floor, Sampath Bank Building, Main Street, Embilipitiya</dd></div><div><dt>Phone</dt><dd><a href="tel:+94112366966">+94 11 236 6966</a> · <a href="tel:+94713321321">+94 71 332 1321</a></dd></div><div><dt>Travel agencies</dt><dd><a href="mailto:inboundtravel@deimagroup.com">inboundtravel@deimagroup.com</a></dd></div></dl>
+<h2>Find our offices</h2><p><b>Colombo:</b> Galle Road, Colombo 03 · <a href="${MAPS('No 483 Galle Road Colombo 03 Sri Lanka')}" rel="noopener">Google Maps</a></p><p><b>Embilipitiya:</b> Sampath Bank Building, Main Street · <a href="${MAPS('Sampath Bank Building Main Street Embilipitiya')}" rel="noopener">Google Maps</a> · <a href="${u('embilipitiya/')}">more about this office</a></p><p>Follow Deima Travels on <a href="https://www.facebook.com/DeimaTravels" rel="noopener">Facebook</a>.</p>
+<h2>What we can help with</h2><ul><li><a href="${u('abroad/')}">Tour packages from Sri Lanka</a> and flights on any airline</li><li><a href="${u('visa/')}">Visa applications</a> for Sri Lankan passport holders</li><li><a href="${u('sri-lanka/')}">Sri Lanka tours</a> with a private driver-guide</li><li><a href="${u('mice/')}">MICE and corporate events</a> in Sri Lanka</li><li><a href="https://business.deima.travel/">Partner rates for travel agencies</a></li></ul>
+<h2>Questions</h2>${CFAQ.slice(1, 3).concat(CFAQ.slice(5, 6)).map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}
 <p class="cta"><a class="btn" href="${u('')}">Send a quote request</a></p>` });
 
 /* ---------- sitemap and robots ---------- */
@@ -283,12 +367,12 @@ if (LIVE) {
   const line = p => `- [${p[1]}](${abs(p[0])})${p[2] ? ': ' + p[2] : ''}`;
   fs.writeFileSync(path.join(OUT, 'llms.txt'), `# Deima Travels
 
-> Deima Travels is a travel agency at No 483, Galle Road, Colombo 03, Sri Lanka, and part of the Deima Group. It books flights on any airline, prepares visa applications for Sri Lankan passport holders, sells holiday packages abroad, runs private Sri Lanka tours with a driver-guide, and organises MICE and corporate events in Sri Lanka. Contact: travels@deimagroup.com, +94 11 236 6966.
+> Deima Travels is a travel agency with a head office at No 483, Galle Road, Colombo 03, Sri Lanka, and a branch at No 62, 2nd Floor, Sampath Bank Building, Main Street, Embilipitiya. It is part of the Deima Group (https://deimagroup.com/). It books flights on any airline, prepares visa applications for Sri Lankan passport holders, sells holiday packages abroad, runs private Sri Lanka tours with a driver-guide, and organises MICE and corporate events in Sri Lanka. Contact: travels@deimagroup.com, +94 11 236 6966.
 
 Prices for packages are given on request; quotes come back the same working day. Visa information below was checked on ${CHECKED}; rules change, and Deima Travels confirms them before every application.
 
 ## Main pages
-${[['', 'Home', 'trip planner, packages and quote requests'], ['abroad/', 'Holidays abroad from Sri Lanka'], ['sri-lanka/', 'Sri Lanka tours'], ['visa/', 'Visa help for Sri Lankans', 'documents by purpose and an at-a-glance table'], ['mice/', 'MICE and corporate events in Sri Lanka'], ['about/', 'About Deima Travels'], ['contact/', 'Contact']].map(line).join('\n')}
+${[['', 'Home', 'trip planner, packages and quote requests'], ['abroad/', 'Holidays abroad from Sri Lanka'], ['sri-lanka/', 'Sri Lanka tours'], ['visa/', 'Visa help for Sri Lankans', 'documents by purpose and an at-a-glance table'], ['mice/', 'MICE and corporate events in Sri Lanka'], ['about/', 'About Deima Travels'], ['contact/', 'Contact'], ['faq/', 'Frequently asked questions'], ['embilipitiya/', 'Embilipitiya branch'], ['where-to-go/', 'Where to travel from Sri Lanka, month by month'], ['visa-free-countries-for-sri-lankans/', 'Visa-free and easy-visa countries for Sri Lankans']].map(line).join('\n')}
 
 ## Visa guides for Sri Lankan passport holders
 ${VC.map(c => line([vslug(c), c.name + ' visa', visa(c).short])).join('\n')}
