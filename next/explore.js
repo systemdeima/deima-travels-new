@@ -255,7 +255,7 @@ function showMonitor(c){
  const v=c.video||VID[c.id],g=AREA[c.area],inT=R.stops.includes(c.id);
  const places=c.p?c.p.slice(0,3).map(x=>x[1]):[];
  $('#monitor').innerHTML=`<div class="mScreen" style="--a:${g[0]};--b:${g[1]}">
-  ${v?`<video muted loop playsinline autoplay preload="auto" poster="../videos/${v}.jpg" aria-hidden="true"><source src="../videos/${v}.mp4" type="video/mp4"></video>`:`<div class="mArt">${ico(c.p?c.p[0][0]:'nature')}</div>`}
+  ${v?`<video muted loop playsinline preload="none" data-inview poster="../videos/${v}.jpg" aria-hidden="true"><source src="../videos/${v}.mp4" type="video/mp4"></video>`:`<div class="mArt">${ico(c.p?c.p[0][0]:'nature')}</div>`}
   <div class="mTop"><span class="mTag">${c.parent?'Sri Lanka':c.area}</span><span class="mFly">${ico('plane')}${flyFrom(c)}</span></div>
   <div class="mInfo"><h3>${c.name}</h3><p>${c.tag}</p>
    <div class="mMonths" aria-label="Best months">${MON.map((m,j)=>`<i class="${c.best.includes(j+1)?'on':''}"><b>${m[0]}</b></i>`).join('')}</div>
@@ -567,7 +567,7 @@ function setActive(id){$$('.pbn[data-sec]').forEach(x=>x.classList.toggle('act',
 /* tips rail */
 if($('#tipRail'))$('#tipRail').innerHTML=STEPS.map((t,i)=>`<div class="tipCard"><span class="tipN">${String(i+1).padStart(2,'0')}</span><b>${t.t}</b><p>${t.tip}</p></div>`).join('');
 /* videos that play only while visible */
-{const io2=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.3});$$('video[data-inview]').forEach(v=>io2.observe(v));window.DeimaInview=v=>io2.observe(v)}
+{const io2=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload!=='auto')v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.3});const watch=v=>{if(!v._io){v._io=1;io2.observe(v)}};$$('video[data-inview]').forEach(watch);new MutationObserver(()=>$$('video[data-inview]').forEach(watch)).observe(document.body,{childList:true,subtree:true});window.DeimaInview=watch}
 /* custom quote */
 {const f=$('#cq');if(f){
  const now=new Date(),opts=['Flexible'];for(let k=0;k<12;k++){const d=new Date(now.getFullYear(),now.getMonth()+k,1);opts.push(`${MON[d.getMonth()]} ${d.getFullYear()}`)}
@@ -604,7 +604,7 @@ const adC=$('#adCard'),adX=$('#adX'),adM=$('#adM'),adV=$('#adVideo');
 let adClosed=false;try{adClosed=sessionStorage.getItem('deimaAdClosed')==='1'}catch(e){}
 if(adC){
  if(adClosed){adC.hidden=true;adX.hidden=true}
- const pv=adC.querySelector('video');pv.play().catch(()=>{});
+ const pv=adC.querySelector('video');pv.preload='none';const pvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!adC.hidden&&adM.hidden){pv.play().catch(()=>{})}else pv.pause()}),{threshold:.5});pvIO.observe(adC);
  const openAd=()=>{adM.hidden=false;document.body.style.overflow='hidden';adV.currentTime=0;adV.muted=false;adV.play().catch(()=>{adV.muted=true;adV.play().catch(()=>{})});pv.pause();adM.querySelector('.adClose').focus()};
  adC.onclick=openAd;document.addEventListener('click',e=>{if(e.target.closest('[data-ad]'))openAd()});
  const closeAd=()=>{adM.hidden=true;adV.pause();document.body.style.overflow='';pv.play().catch(()=>{})};

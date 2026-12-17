@@ -89,7 +89,7 @@ function frame(){
  document.body.classList.toggle('fxPast2',y>vh*2);
  const dk=$('#dock');document.body.classList.toggle('fxDockOn',!!(dk&&!dk.hidden&&y>vh*.9&&innerWidth<=760));
  if(RM)return;
- for(const el of par){if(!vis(el))continue;const r=el.parentElement.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;el.style.transform=`translate3d(0,${(-r.top*parseFloat(el.dataset.speed)).toFixed(1)}px,0)`}
+ if(FINE)for(const el of par){if(!vis(el))continue;const r=el.parentElement.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;el.style.transform=`translate3d(0,${(-r.top*parseFloat(el.dataset.speed)).toFixed(1)}px,0)`}
  // sticky cards
  const st=$('.mcSteps.fxStack');if(st&&vis(st)&&innerWidth>760){const li=[...st.children];li.forEach((c,i)=>{const nx=li[i+1];if(!nx){c.style.setProperty('--sc',1);c.style.setProperty('--br',1);return}
   const a=c.getBoundingClientRect(),b=nx.getBoundingClientRect(),cover=Math.min(1,Math.max(0,1-(b.top-a.top)/Math.max(1,a.height)));c.style.setProperty('--sc',(1-cover*.08).toFixed(3));c.style.setProperty('--br',(1-cover*.35).toFixed(3))})}
@@ -152,7 +152,7 @@ function wantGlobe(){
  try{const cv=document.createElement('canvas');if(!(cv.getContext('webgl')||cv.getContext('experimental-webgl')))return false}catch(e){return false}
  return true;
 }
-function loadGlobe(){if(!wantGlobe()||window.__gGlobe)return;window.__gGlobe=1;const s=document.createElement('script');s.src='globe3d.js?v=1';s.async=true;document.body.appendChild(s)}
+function loadGlobe(){if(!wantGlobe()||window.__gGlobe)return;window.__gGlobe=1;const s=document.createElement('script');s.src='globe3d.js?v=2';s.async=true;document.body.appendChild(s)}
 {let fired=0;const kick=()=>{if(fired++)return;(window.requestIdleCallback||(f=>setTimeout(f,600)))(loadGlobe,{timeout:2000})};addEventListener('load',kick);setTimeout(kick,2500)}
 
 window.DeimaMotion={wipe,playMode,wire,reduced:RM};

@@ -1,7 +1,7 @@
 /* Deima Travels · guide pages (tours, destinations, visas, services).
    Same design language as the main site: journey.css tokens, Montserrat 800 headings
    with gradient accents, DM Sans text, glass pill header, rounded cards. */
-:root{--bg:#F5F9FF;--bg2:#EAF3FF;--ink:#0B1B3F;--soft:#4F5D7A;--line:#DCE6F7;--acc:#1E90FF;--navy:#0B1B3F;
+:root{color-scheme:only light;--bg:#F5F9FF;--bg2:#EAF3FF;--ink:#0B1B3F;--soft:#4F5D7A;--line:#DCE6F7;--acc:#1E90FF;--navy:#0B1B3F;
 --grad:linear-gradient(90deg,#1E6BFF 0%,#1E90FF 45%,#22D3EE 100%);--gradT:linear-gradient(90deg,#1E90FF,#22D3EE);--onDark:#67E8F9;
 --hf:Montserrat,"Noto Sans KR",system-ui,sans-serif;--bf:"DM Sans","Noto Sans KR",system-ui,sans-serif;
 --r:22px;--sh:0 18px 40px rgba(11,42,111,.12);--blur:blur(16px) saturate(1.4);--ease:cubic-bezier(.22,1,.36,1)}
@@ -88,3 +88,4 @@ details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:
 .facts+.vnote{margin-top:22px}
 .pill nav a.biz{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);margin-left:4px;font-weight:600}
 .facts dd{overflow-wrap:anywhere}
+@media (hover:none) and (pointer:coarse){*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.pill{background:rgba(11,27,63,.9)}.btn.glassB{background:rgba(255,255,255,.18)}}
