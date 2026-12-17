@@ -555,7 +555,7 @@ $$('.tabs2 [data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 document.addEventListener('click',e=>{if(e.target.closest('[data-xmas]')&&window.DeimaPackages)window.DeimaPackages.open('bkk')});
 
 /* =================================================================== CHRISTMAS (December only, quiet) */
-const XD=new Date(NOW.getFullYear(),11,23),isXmas=NOW.getMonth()===11&&NOW.getDate()<=27;
+const XD=new Date(NOW.getFullYear(),11,23),isXmas=NOW.getMonth()===11&&NOW.getDate()<=22&&PK.some(p=>p.id==='bkk');
 const daysTo=Math.ceil((XD-new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()))/864e5);
 const xCount=daysTo>1?`${daysTo} <span>days to departure</span>`:daysTo===1?'<span>Departs tomorrow</span>':'<span>Now travelling</span>';
 function xmas(){

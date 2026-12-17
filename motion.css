@@ -118,6 +118,10 @@ html.fx .fxBento.in>*{opacity:1;transform:none}
 .gGlobe canvas{width:100%;height:100%;display:block}
 .gate>*:not(.gBg):not(.gGlobe):not(.grain){position:relative;z-index:1}
 
+/* ---------- the app ad waits until the hero is read (all screen sizes) */
+.adCard,.adX{transition:opacity var(--m-mid) var(--m-ease),transform var(--m-mid) var(--m-ease)}
+body:not(.fxPastHero) .adCard,body:not(.fxPastHero) .adX{opacity:0!important;pointer-events:none!important;transform:translateY(20px)!important}
+
 /* ---------- one floating element at a time on phones */
 @media (max-width:760px){
  body[data-mode=world] .dock2,body[data-mode=island] .dock2{transition:transform var(--m-mid) var(--m-ease),opacity var(--m-mid)}
