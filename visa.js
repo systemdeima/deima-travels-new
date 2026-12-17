@@ -20,6 +20,6 @@ f.addEventListener('submit',e=>{e.preventDefault();
 res.querySelector('[data-vgo]').onclick=()=>{if(window.DeimaQQ&&last)DeimaQQ(last.to+' visa',{kind:'visa'})};
 res.querySelector('[data-vdl]').onclick=()=>{if(!last)return;
  const items=[...res.querySelectorAll('.vDocs li')].map(li=>(li.querySelector('input').checked?'[x] ':'[ ] ')+li.textContent.trim());
- const txt=['Deima Travels · Visa checklist',res.querySelector('.vFor').textContent,'',...items,'','Your consultant confirms the visa type, time and fees before you apply.','systemdeima.github.io/deima-travels-new'].join('\n');
+ const txt=['Deima Travels · Visa checklist',res.querySelector('.vFor').textContent,'',...items,'','Your consultant confirms the visa type, time and fees before you apply.','deima.travel'].join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='Visa checklist - '+last.to.replace(/[^\w ]/g,'')+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 })();
