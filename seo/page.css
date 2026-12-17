@@ -86,3 +86,4 @@ details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:
 .vnote::before{content:"!";position:absolute;left:18px;top:16px;width:22px;height:22px;border-radius:50%;background:#E8A317;color:#fff;font:800 14px/22px var(--hf);text-align:center}
 .vnote b{color:#3D2C00}
 .facts+.vnote{margin-top:22px}
+.pill nav a.biz{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);margin-left:4px;font-weight:600}

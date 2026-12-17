@@ -59,7 +59,7 @@ const ORG = { '@type': 'TravelAgency', '@id': SITE + '#agency', name: 'Deima Tra
   address: { '@type': 'PostalAddress', streetAddress: 'No 483, Galle Road', addressLocality: 'Colombo 03', addressRegion: 'Western Province', addressCountry: 'LK' }, areaServed: ['LK', 'Worldwide'],
   parentOrganization: { '@type': 'Organization', name: 'Deima Group' } };
 
-const NAV = [['abroad/', 'Journeys'], ['visa/', 'Visas'], ['sri-lanka/', 'Sri Lanka'], ['mice/', 'MICE'], ['contact/', 'Contact']];
+const NAV = [['abroad/', 'Journeys'], ['visa/', 'Visas'], ['sri-lanka/', 'Sri Lanka'], ['mice/', 'MICE'], ['contact/', 'Contact'], ['https://business.deima.travel/', 'Business']];
 
 function page({ file, title, desc, h1, h1Html, kicker, lead, body, crumbs, ld = [], image, plan }) {
   const url = abs(file.replace(/index\.html$/, ''));
@@ -80,13 +80,13 @@ ${LIVE ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="${u('assets/favicon.png?v=2')}">
 <link rel="stylesheet" href="${u('assets/fonts/fonts.css?v=6545')}">
-<link rel="stylesheet" href="${u('seo/page.css?v=6')}">
+<link rel="stylesheet" href="${u('seo/page.css?v=7')}">
 <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
 <header class="sh"><div class="pill">
 <a class="brand" href="${u('')}" aria-label="Deima Travels home"><img src="${u('assets/deima-logo-white.png?v=1')}" alt="Deima Travels" width="150" height="48"></a>
-<nav aria-label="Main">${NAV.map(n => `<a href="${u(n[0])}"${file.startsWith(n[0]) && n[0] ? ' aria-current="page"' : ''}>${n[1]}</a>`).join('')}</nav>
+<nav aria-label="Main">${NAV.map(n => /^https?:/.test(n[0]) ? `<a class="biz" href="${n[0]}">${n[1]}</a>` : `<a href="${u(n[0])}"${file.startsWith(n[0]) && n[0] ? ' aria-current="page"' : ''}>${n[1]}</a>`).join('')}</nav>
 <a class="btn acc sm" href="${u(plan || '')}">Plan my trip</a></div></header>
 <main>
 <section class="hero"${image ? ` style="--img:url('${esc(/^https?:/.test(image) ? image : u(image))}')"` : ''}><div class="w">
@@ -99,7 +99,7 @@ ${kicker ? `<p class="kick">${esc(kicker)}</p>` : ''}<h1>${h1Html || esc(h1)}</h
 <div><img class="flogo" src="${u('assets/deima-logo-white.png?v=1')}" alt="Deima Travels" width="150" height="48"><p>Flights, visas, holidays abroad and Sri Lanka tours, planned by one team in Colombo. A Deima Group company.</p><p><a href="mailto:travels@deimagroup.com">travels@deimagroup.com</a></p></div>
 <div><b>Holidays abroad</b>${C.filter(c => c.id !== 'lk').map(c => `<a href="${u('destinations/' + slug(c.name) + '/')}">${esc(c.name)}</a>`).join('')}</div>
 <div><b>Sri Lanka</b><a href="${u('sri-lanka/')}">Sri Lanka tours</a>${P.filter(p => !isAbroad(p)).map(p => `<a href="${u('tours/' + p.id + '/')}">${esc(p.title)}</a>`).join('')}</div>
-<div><b>Services</b><a href="${u('visa/')}">Visa guides</a><a href="${u('mice/')}">MICE & corporate events</a><a href="${u('about/')}">About us</a><a href="${u('contact/')}">Contact</a><a href="https://business.deima.travel/">For travel agencies</a></div>
+<div><b>Services</b><a href="${u('visa/')}">Visa guides</a><a href="https://business.deima.travel/">Business (travel agencies)</a><a href="${u('mice/')}">MICE & corporate events</a><a href="${u('about/')}">About us</a><a href="${u('contact/')}">Contact</a><a href="https://business.deima.travel/">For travel agencies</a></div>
 </div><p class="w fine">© ${new Date().getFullYear()} Deima Travels · Deima Group · Colombo, Sri Lanka</p></footer>
 </body>
 </html>

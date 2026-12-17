@@ -1670,3 +1670,10 @@ body[data-mode=mice] .dirSw{background:rgba(255,255,255,.06)!important;border-co
 .vAllTop{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;color:var(--acc);text-decoration:none}
 .vAllTop:hover{text-decoration:underline}
 .vgWarn{font-size:13px;color:#7A5200;margin-top:4px}
+.bizLink{display:inline-flex;align-items:center;min-height:44px;padding:0 14px!important;margin-left:6px;border-radius:999px;text-decoration:none;font:600 14px var(--bf);color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);white-space:nowrap}
+.bizLink:hover{background:rgba(255,255,255,.12)}
+.gate:not([data-look=dark]) .gLinks .bizLink{color:#0B1B3F!important;box-shadow:inset 0 0 0 1px #C9D6EE}
+.top.solid .bizLink,.top.light .bizLink{color:inherit!important}
+@media(max-width:1180px){.top .nav.open .bizLink{margin:6px 0 0;justify-content:center}}
+.gBiz{display:none;margin:12px auto 0;text-align:center;font-size:14px;color:#4F5D7A}.gBiz a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:700;color:var(--acc);text-decoration:none}
+@media(max-width:1000px){.gBiz{display:block}}
