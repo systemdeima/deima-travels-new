@@ -47,6 +47,9 @@ const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and 
 const isAbroad = p => (p.zone || 'world') !== 'island';
 const sentence = s => { s = String(s || '').trim(); return s && !/[.!?]$/.test(s) ? s + '.' : s; };
 const PAGES = [];
+const { CHECKED, V: VR, SCHENGEN } = require('./visa_data.js');
+const visa = c => { const v = VR[c.id]; return v ? (v.schengen ? SCHENGEN : v) : null; };
+const vslug = c => 'visa/' + slug(c.name) + '/';
 
 const ORG = { '@type': 'TravelAgency', '@id': SITE + '#agency', name: 'Deima Travels', url: SITE, logo: abs('assets/deima-logo-color.png'),
   image: abs('assets/og/home.jpg'), email: 'travels@deimagroup.com', telephone: '+94 11 236 6966',
@@ -75,7 +78,7 @@ ${LIVE ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="${u('assets/favicon.png?v=2')}">
 <link rel="stylesheet" href="${u('assets/fonts/fonts.css?v=6545')}">
-<link rel="stylesheet" href="${u('seo/page.css?v=1')}">
+<link rel="stylesheet" href="${u('seo/page.css?v=3')}">
 <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
@@ -150,7 +153,7 @@ C.filter(c => c.id !== 'lk').forEach(c => {
 <h2>Best places to visit in ${esc(c.name)}, and why</h2>
 <div class="places">${c.p.map(x => `<article><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p><p class="tip"><b>Tip:</b> ${esc(x[3])}</p></article>`).join('')}</div>
 ${tours.length ? `<h2>${esc(c.name)} packages from Colombo</h2><div class="cards">${tours.map(tourCard).join('')}</div>` : ''}
-<h2>Visa for ${esc(c.name)}</h2><p>Visa rules change often. Tell us your passport and the purpose of the trip and a Deima Travels consultant checks the current rules and the documents you need. See <a href="${u('visa/')}">visa help</a>.</p>
+<h2>Visa for ${esc(c.name)}</h2>${visa(c) ? `<p><b>Sri Lankan passport: ${esc(visa(c).short)}.</b> ${esc(visa(c).how)} <i>Checked ${CHECKED}.</i></p><p><a href="${u(vslug(c))}">${esc(c.name)} visa guide for Sri Lankans</a></p>` : `<p>Visa rules change often. Tell us your passport and the purpose of the trip and a Deima Travels consultant checks the current rules and the documents you need. See <a href="${u('visa/')}">visa help</a>.</p>`}
 <h2>Questions</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}
 <p class="cta"><a class="btn" href="${u('#world')}">Plan ${esc(c.name)} with a planner</a></p>` });
 });
@@ -184,7 +187,31 @@ page({ file: 'visa/index.html', title: 'Visa help for Sri Lankans · documents c
   body: `<h2>What to prepare, by purpose of travel</h2><div class="places">${PURP.map(k => `<article><h3>${esc(k)}</h3><ul>${DOCS[k].map(d => `<li>${esc(d)}</li>`).join('')}</ul></article>`).join('')}</div>
 <p>This is a general list. Each embassy has its own rules; your consultant confirms the visa type, processing time and fees before you apply.</p>
 <h2>Mistakes that delay visas</h2><ul><li>Passport expiring within six months of travel</li><li>Forgetting a transit visa on a layover</li><li>Bank statements older than the embassy accepts</li><li>Photos in the wrong size or background</li></ul>
-<h2>Visa guides by destination</h2><p>${C.filter(c => c.id !== 'lk').map(c => `<a href="${u('destinations/' + slug(c.name) + '/')}">${esc(c.name)}</a>`).join(' · ')}</p>` });
+<h2>At a glance: visas for Sri Lankan passport holders</h2><p>Checked ${CHECKED}. Rules change, so we confirm again before you apply.</p>
+<div class="tbl"><table><thead><tr><th>Destination</th><th>What you need</th><th>Stay</th></tr></thead><tbody>${C.filter(c => visa(c)).map(c => `<tr><td><a href="${u(vslug(c))}">${esc(c.name)}</a></td><td>${esc(visa(c).short)}</td><td>${esc(visa(c).stay)}</td></tr>`).join('')}</tbody></table></div>` });
+
+/* ---------- one visa guide per destination ---------- */
+C.filter(c => visa(c)).forEach(c => {
+  const v = visa(c), s = slug(c.name), tours = P.filter(p => isAbroad(p) && country(p) === c);
+  const faq = [[`Do Sri Lankans need a visa for ${c.name}?`, `${v.short}. ${v.how}`],
+    [`How long can Sri Lankans stay in ${c.name}?`, `${v.stay}.`],
+    [`What documents do I need for a ${c.name} visa from Sri Lanka?`, 'A passport valid for at least six months with blank pages, recent photos, flight and hotel bookings, bank statements and a letter from your employer or school. Each embassy has its own checklist; your consultant gives you the exact one.'],
+    [`Can Deima Travels apply for my ${c.name} visa?`, `Yes. A Deima Travels consultant in Colombo checks the current rules for your passport, prepares the forms and books the flights and hotels for ${c.name}.`]];
+  page({ file: `${vslug(c)}index.html`, title: `${c.name} visa for Sri Lankans (2026) · what you need | Deima Travels`,
+    desc: `${c.name} visa for Sri Lankan passport holders: ${v.short.toLowerCase()}. How to apply, how long you can stay and what to prepare. Checked ${CHECKED}.`.slice(0, 300),
+    h1: `${c.name} visa for Sri Lankans`, kicker: 'Visa guide · checked ' + CHECKED, lead: `<b>${esc(v.short)}.</b> ${esc(v.stay)}.`, plan: '#world',
+    crumbs: [['visa/', 'Visas'], [vslug(c), c.name]], image: tours[0] && (tours[0].img || tours[0].photo),
+    ld: [{ '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }],
+    body: `<dl class="facts"><div><dt>Sri Lankan passport</dt><dd>${esc(v.short)}</dd></div><div><dt>Stay</dt><dd>${esc(v.stay)}</dd></div><div><dt>Flight from Colombo</dt><dd>${esc(c.fly)}</dd></div><div><dt>Checked</dt><dd>${CHECKED}</dd></div></dl>
+<h2>How it works</h2><p>${esc(v.how)}</p>
+<p>Official source: <a href="${esc(v.src[1])}" rel="noopener">${esc(v.src[0])}</a></p>
+<h2>What to prepare, by purpose of travel</h2><div class="places">${PURP.map(k => `<article><h3>${esc(k)}</h3><ul>${DOCS[k].map(d => `<li>${esc(d)}</li>`).join('')}</ul></article>`).join('')}</div>
+<h2>Questions</h2>${faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}
+${tours.length ? `<h2>${esc(c.name)} packages from Colombo</h2><div class="cards">${tours.map(tourCard).join('')}</div>` : ''}
+<p>Plan the trip: <a href="${u('destinations/' + s + '/')}">${esc(c.name)} holidays from Sri Lanka</a> · <a href="${u('visa/')}">all visa guides</a></p>
+<p class="fine">Visa rules can change without notice. This page is general information, not legal advice; a Deima Travels consultant confirms the current rules for your passport before you apply.</p>
+<p class="cta"><a class="btn" href="mailto:travels@deimagroup.com?subject=${encodeURIComponent(c.name + ' visa')}">Ask us about a ${esc(c.name)} visa</a></p>` });
+});
 
 /* MICE: the same facts as the MICE section of the home page */
 (function () {
@@ -244,5 +271,29 @@ if (LIVE) {
   const urls = [''].concat(PAGES);
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(p => `  <url><loc>${abs(p)}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `# Deima Travels · search engines and AI assistants are welcome\nUser-agent: *\nAllow: /\nDisallow: /next/\n\n# AI search and assistants (named so it is clear they are allowed)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nUser-agent: bingbot\nAllow: /\nDisallow: /next/\n\nSitemap: ${SITE}sitemap.xml\n`);
+}
+if (LIVE) {
+  const line = p => `- [${p[1]}](${abs(p[0])})${p[2] ? ': ' + p[2] : ''}`;
+  fs.writeFileSync(path.join(OUT, 'llms.txt'), `# Deima Travels
+
+> Deima Travels is a travel agency at No 483, Galle Road, Colombo 03, Sri Lanka, and part of the Deima Group. It books flights on any airline, prepares visa applications for Sri Lankan passport holders, sells holiday packages abroad, runs private Sri Lanka tours with a driver-guide, and organises MICE and corporate events in Sri Lanka. Contact: travels@deimagroup.com, +94 11 236 6966.
+
+Prices for packages are given on request; quotes come back the same working day. Visa information below was checked on ${CHECKED}; rules change, and Deima Travels confirms them before every application.
+
+## Main pages
+${[['', 'Home', 'trip planner, packages and quote requests'], ['abroad/', 'Holidays abroad from Sri Lanka'], ['sri-lanka/', 'Sri Lanka tours'], ['visa/', 'Visa help for Sri Lankans', 'documents by purpose and an at-a-glance table'], ['mice/', 'MICE and corporate events in Sri Lanka'], ['about/', 'About Deima Travels'], ['contact/', 'Contact']].map(line).join('\n')}
+
+## Visa guides for Sri Lankan passport holders
+${C.filter(c => visa(c)).map(c => line([vslug(c), c.name + ' visa', visa(c).short])).join('\n')}
+
+## Destinations (holidays from Sri Lanka)
+${C.filter(c => c.id !== 'lk').map(c => line(['destinations/' + slug(c.name) + '/', c.name, c.tag])).join('\n')}
+
+## Tours and packages
+${P.map(p => line(['tours/' + p.id + '/', p.title, p.len + ', ' + p.where])).join('\n')}
+
+## For travel agencies (B2B)
+- [Deima Travels Partners](https://business.deima.travel/): Sri Lanka ground handling for overseas travel agencies; rates open with a partner code or a 24-hour pass.
+`);
 }
 console.log(PAGES.length + ' pages → ' + OUT + ' (base ' + BASE + ')');
