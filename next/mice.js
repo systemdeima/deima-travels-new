@@ -58,7 +58,7 @@ form.addEventListener('submit',async e=>{
   trip:{services:['MICE',...cats],origin:f.market.value,destination:'Sri Lanka'+(dest.length?' ('+dest.join(', ')+')':''),travelDate:f.arr.value,flexibleDays:f.flex.checked?3:0,nights,adults:parseInt(f.pax.value)||0,travellersNote:f.pax.value+' pax',style:f.stars.value,budget:{amount:0,currency:'USD'},notes:lines.slice(1).join('\n')},
   summaryText:lines.join('\n')};
  const b=$('button[type=submit]',f);b.disabled=true;
- if(!window.DeimaQuote){st.hidden=false;st.textContent=T('That didn’t go through. Please try again or WhatsApp us.');b.disabled=false;return}
+ if(!window.DeimaQuote){st.hidden=false;st.textContent=T('That didn’t go through. Please try again or chat with us.');b.disabled=false;return}
  const r=await DeimaQuote.submit('mice-rfp',input,st);b.disabled=false;
  if(r.result&&r.result.ok){st.textContent=T('Sent. Your reference is')+' '+r.payload.reference+'. '+T('Our MICE desk will send your proposal within 24–48 hours.')}
 });
@@ -72,6 +72,6 @@ pf.addEventListener('submit',async e=>{
  const b=$('button',pf);b.disabled=true;st.dataset.state='busy';st.textContent=T('Sending…');
  const r=window.DeimaQuote?await DeimaQuote.notify(pf.nm.value.trim()+' · '+pf.co.value.trim(),pf.ph.value.trim(),'MICE PARTNER REQUEST\nAgency: '+pf.co.value.trim()+'\nWants: '+(want.join(', ')||'information')+'\nE-mail: '+pf.em.value.trim(),pf.em.value.trim()):{ok:false};
  b.disabled=false;st.dataset.state=r.ok?'ok':'bad';
- st.textContent=r.ok?T('Thank you. Our MICE desk will e-mail you within one working day.'):T('That didn’t go through. Please try again or WhatsApp us.');
+ st.textContent=r.ok?T('Thank you. Our MICE desk will e-mail you within one working day.'):T('That didn’t go through. Please try again or chat with us.');
 });
 })();

@@ -587,7 +587,7 @@ if($('#tipRail'))$('#tipRail').innerHTML=STEPS.map((t,i)=>`<div class="tipCard">
    summaryText:txt0},$('#cqStat'));
   btn.disabled=false;if(result.invalid){(name?(phone||email?$('#cqEmail'):$('#cqPhone')):$('#cqName')).focus();return}
   const txt=`Reference: ${payload.reference}\n`+txt0;
-  $('#cqText').textContent=txt;$('#cqWa').href='https://wa.me/?text='+encodeURIComponent(txt);$('#cqOut').hidden=false;$('#cqCopied').textContent='';$('#cqOut').scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})});
+  $('#cqText').textContent=txt;$('#cqWa').onclick=()=>{window.DeimaChat?DeimaChat.open({topic:'Quick quote',msg:txt}):alert(txt)};$('#cqOut').hidden=false;$('#cqCopied').textContent='';$('#cqOut').scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})});
  $('#cqCopy').onclick=()=>navigator.clipboard.writeText($('#cqText').textContent).then(()=>$('#cqCopied').textContent='Copied').catch(()=>$('#cqCopied').textContent='Select the text to copy it')}}
 /* ---------- init ---------- */
 buildSearch();initGlobe();renderTray();syncMarks();pick(DEST.find(d=>d.id==='mv'));

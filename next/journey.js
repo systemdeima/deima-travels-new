@@ -456,20 +456,20 @@ function request(f,ctx){
 }
 async function send(f,ctx,box){
  const stat=f.querySelector('.stat'),btn=f.querySelector('[type=submit]');
- if(!window.DeimaQuote){stat.hidden=false;stat.textContent='The form could not load. Please WhatsApp us on '+DESK.show;return}
+ if(!window.DeimaQuote){stat.hidden=false;stat.textContent='The form could not load. Please call us on '+DESK.show+' or use the chat.';return}
  const {source,input}=request(f,ctx);btn.disabled=true;
  const {payload,result}=await window.DeimaQuote.submit(source,input,stat);btn.disabled=false;
  if(result.invalid){const n=f.elements.name;if(!n.value)n.focus();else f.elements.phone.focus();return}
- const wa=ctx.wa||null,waNum=wa?wa.wa:DESK.wa,waName=wa?wa.name:'Deima Travels';
+ const wa=ctx.wa||null;
  const waText=`Hi ${wa?wa.name:'Deima Travels'}, I just sent a request (${payload.reference}).\n`+payload.summaryText.split('\n').slice(1,6).join('\n');
  const sent=result.ok,demo=result.demo;
  box.innerHTML=`<div class="done2"><div class="stamp"><span>${sent?'SENT':'READY'}<small>${esc(payload.reference)}</small></span></div>
   <h4>${sent?'You\'re on the list!':'Almost there!'}</h4>
-  <p>${sent?`Your reference is <b>${esc(payload.reference)}</b>. A Deima travel planner will reply the same working day, by ${esc(J.me.reach)}.`:demo?`This preview isn't connected to Deima's system yet, so nothing was sent. Send it on WhatsApp or copy it below (reference ${esc(payload.reference)}).`:`We couldn't send it automatically. Send it on WhatsApp or copy it below (reference ${esc(payload.reference)}).`}</p>
+  <p>${sent?`Your reference is <b>${esc(payload.reference)}</b>. A Deima travel planner will reply the same working day, by ${esc(J.me.reach)}.`:demo?`This preview isn't connected to Deima's system yet, so nothing was sent. Send it in our chat or copy it below (reference ${esc(payload.reference)}).`:`We couldn't send it automatically. Send it in our chat or copy it below (reference ${esc(payload.reference)}).`}</p>
   <pre>${esc(`Reference: ${payload.reference}\n`+payload.summaryText)}</pre>
-  <div class="sAct"><a class="btn wa" href="https://wa.me/${waNum}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">${ic('wa')} ${sent?'Continue':'Send'} on WhatsApp${wa?' with '+esc(waName):''}</a><button type="button" class="btn line" data-copy>Copy</button><button type="button" class="btn line" data-again>Plan another trip</button></div>
-  <p class="small" data-copied style="margin-top:8px">WhatsApp ${DESK.show} · ${DESK.mail}</p></div>`;
- box.querySelector('[data-copy]').onclick=()=>{const t=box.querySelector('pre').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>box.querySelector('[data-copied]').textContent='Copied. Paste it into WhatsApp or email.').catch(()=>box.querySelector('[data-copied]').textContent='Select the text above to copy it.')};
+  <div class="sAct"><button type="button" class="btn wa" data-chat data-chat-topic="${esc(payload.reference)}" data-chat-msg="${esc(waText)}">${ic('chat')} ${sent?'Continue in chat':'Send in chat'}</button><button type="button" class="btn line" data-copy>Copy</button><button type="button" class="btn line" data-again>Plan another trip</button></div>
+  <p class="small" data-copied style="margin-top:8px">${DESK.show} · ${DESK.mail}</p></div>`;
+ box.querySelector('[data-copy]').onclick=()=>{const t=box.querySelector('pre').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>box.querySelector('[data-copied]').textContent='Copied. Paste it into our chat or an e-mail.').catch(()=>box.querySelector('[data-copied]').textContent='Select the text above to copy it.')};
  box.querySelector('[data-again]').onclick=()=>{closeSheet();const side=ctx.side||mode;if(side==='world'||side==='island'){J[side]=fresh()[side];save();renderMissions();flow(side);renderPass();goTo($('#'+side)||document.body)}};
  reveal(box);
 }
